@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>綠色金融與 ESG 永續投資：8 大財務決策與計算分析互動小工具 | Master Portal 財務計算</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --accent-blue: #2563eb;
+      --accent-blue-light: #eff6ff;
+      --accent-amber: #d97706;
+      --accent-amber-light: #fffbeb;
+      --accent-rose: #e11d48;
+      --accent-rose-light: #fff1f2;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --bg: #0b1320;
+      --card-bg: #152238;
+      --card-border: #223758;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.25);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.35);
+      --shadow-lg: 0 16px 40px rgba(0,0,0,0.45);
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(5, 150, 105, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(13, 148, 136, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.06) 0%, transparent 60%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* Top Sticky Navigation */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 19, 32, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+    }
+    .top-header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 15px rgba(5,150,105,0.4);
+    }
+    .brand-info h1 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-portal:hover {
+      background: rgba(56, 189, 248, 0.22);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--primary);
+    }
+    .btn-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #059669, #0d9488);
+      border: none;
+      color: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(5,150,105,0.3);
+      transition: all 0.2s;
+    }
+    .btn-emerald:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* Sub-nav quick pill track */
+    .quick-track-bar {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--card-border);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 8px 24px;
+      scrollbar-width: thin;
+    }
+    .quick-track-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .quick-pill:hover, .quick-pill.active {
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 32px 24px 80px 24px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.2) 0%, rgba(13, 148, 136, 0.15) 50%, rgba(30, 41, 59, 0.5) 100%);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .hero-subtitle {
+      font-size: 16px;
+      color: #cbd5e1;
+      max-width: 900px;
+      margin-bottom: 24px;
+    }
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .hero-stat-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-stat-icon {
+      font-size: 28px;
+    }
+    .hero-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Core Question Callout */
+    .question-callout {
+      background: linear-gradient(90deg, rgba(217, 119, 6, 0.15), rgba(15, 23, 42, 0.7));
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 18px 24px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .question-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .question-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .question-text p {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    /* Section Headers */
+    .section-head {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-num-badge {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(5,150,105,0.4);
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Activities Overview Table Card */
+    .overview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 44px;
+      box-shadow: var(--shadow-md);
+    }
+    .overview-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+    }
+    .overview-table th {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--slate-300);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--card-border);
+    }
+    .overview-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: var(--slate-200);
+      vertical-align: middle;
+    }
+    .overview-table tr:hover td {
+      background: rgba(255,255,255,0.02);
+    }
+    .act-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .act-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .act-link:hover {
+      text-decoration: underline;
+      color: #7dd3fc;
+    }
+
+    /* Interactive Activity Block */
+    .activity-block {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      scroll-margin-top: 130px;
+    }
+    .activity-block.active-focus {
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.15);
+    }
+    .act-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 20px;
+    }
+    .act-title-box h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .act-target-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #6ee7b7;
+      background: rgba(5, 150, 105, 0.18);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .act-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta-time-badge {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--slate-300);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Grid layout inside activity */
+    .act-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .act-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Simulator / Calculator Box */
+    .sim-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sim-box-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--slate-300);
+      font-weight: 600;
+    }
+    .form-val-display {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #34d399;
+      font-size: 15px;
+    }
+    .slider-input {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: #334155;
+      outline: none;
+      transition: background 0.2s;
+    }
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #10b981;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+      transition: transform 0.1s;
+    }
+    .slider-input::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    .slider-marks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    /* Metric KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .kpi-title {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .kpi-val.success { color: #34d399; }
+    .kpi-val.warning { color: #fbbf24; }
+    .kpi-val.danger { color: #f87171; }
+    .kpi-val.info { color: #38bdf8; }
+
+    /* Product comparison cards for Act 1 */
+    .product-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+    .product-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-normal { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+    .badge-eco { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .product-img-box {
+      width: 100%;
+      height: 140px;
+      background: #1e293b;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: var(--slate-400);
+      border: 1px dashed rgba(255,255,255,0.1);
+    }
+    .product-price {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fff;
+      font-family: var(--font-mono);
+    }
+
+    /* Discussion / Questions Box */
+    .discussion-box {
+      background: rgba(30, 41, 59, 0.4);
+      border-left: 3px solid #38bdf8;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 18px 22px;
+      margin-top: 20px;
+    }
+    .discussion-head {
+      font-size: 14px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .discussion-list {
+      list-style-type: decimal;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--slate-300);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Teacher guidance drawer */
+    .teacher-box {
+      background: rgba(5, 150, 105, 0.1);
+      border: 1px dashed rgba(5, 150, 105, 0.4);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #a7f3d0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* AI Prompt Box */
+    .ai-prompt-box {
+      background: #0d1522;
+      border: 1px solid #1e3a5f;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .ai-prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .ai-prompt-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-copy-prompt {
+      background: rgba(96, 165, 250, 0.15);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: #93c5fd;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy-prompt:hover {
+      background: rgba(96, 165, 250, 0.25);
+    }
+    .ai-prompt-text {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      background: rgba(0,0,0,0.3);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+    }
+
+    /* Enterprise Selector Pills */
+    .ent-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .ent-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--slate-300);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .ent-pill.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #34d399;
+    }
+
+    /* Radar Chart & Score Box */
+    .radar-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 16px;
+      background: rgba(0,0,0,0.25);
+      border-radius: var(--radius-md);
+    }
+
+    /* Case Quiz Cards for Act 7 */
+    .quiz-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+    .quiz-card.answered-correct {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .quiz-card.answered-wrong {
+      border-color: rgba(244, 63, 94, 0.5);
+    }
+    .quiz-q-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quiz-q-desc {
+      font-size: 13px;
+      color: var(--slate-300);
+      margin-bottom: 14px;
+    }
+    .quiz-options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .quiz-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .quiz-btn:hover {
+      background: rgba(255,255,255,0.12);
+    }
+    .quiz-btn.selected-credible {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #34d399;
+    }
+    .quiz-btn.selected-risk {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      line-height: 1.5;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+    .quiz-feedback.wrong {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #fda4af;
+    }
+
+    /* Checklist for Act 8 */
+    .habit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .habit-item:hover {
+      background: rgba(30, 41, 59, 0.6);
+    }
+    .habit-item.checked {
+      background: rgba(5, 150, 105, 0.15);
+      border-color: rgba(5, 150, 105, 0.4);
+    }
+    .habit-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate-200);
+    }
+    .habit-save-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    /* Comparison Table for ETF (Act 6) */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--card-border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    .compare-table th {
+      background: rgba(15, 23, 42, 0.9);
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    .compare-table td {
+      background: rgba(15, 23, 42, 0.5);
+      color: var(--slate-200);
+    }
+
+    /* Homework Report Drawer / Modal */
+    .homework-section {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-top: 50px;
+      box-shadow: var(--shadow-lg);
+    }
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 30px 0;
+    }
+    .rubric-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border-top: 3px solid #38bdf8;
+    }
+    .rubric-score {
+      font-size: 24px;
+      font-weight: 900;
+      color: #38bdf8;
+      font-family: var(--font-mono);
+      margin-bottom: 6px;
+    }
+    .rubric-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .rubric-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Print styling */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .top-header, .quick-track-bar, .nav-buttons, .btn-emerald, .btn-outline { display: none !important; }
+      .activity-block, .overview-card, .homework-section { border: 1px solid #ccc !important; box-shadow: none !important; color: #000 !important; page-break-inside: avoid; }
+      .slider-input { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="W15_綠色金融ESG永續投資與碳定價經濟學.html" class="brand-wrap">
+        <div class="brand-badge" style="background: linear-gradient(135deg, #059669, #0284c7);">財務計算</div>
+        <div class="brand-info">
+          <h1>綠色金融與 ESG 永續投資：8 大財務決策與計算分析互動小工具</h1>
+          <p>Master Portal ‧ 115學年度 商管教學、實務個案與財務運算總門戶</p>
+        </div>
+      </a>
+
+      <div class="nav-buttons">
+        <a href="../../index.html" class="btn-portal" title="返回 Master Portal 全門戶總頁面">
+          <span>🏛️</span>
+          <span>Master Portal 總門戶</span>
+        </a>
+        <a href="https://williamslchang-blip.github.io/11501-management-discovery-2/W15_%E7%B6%A0%E8%89%B2%E9%87%91%E8%9E%8DESG%E6%B0%B8%E7%BA%8C%E6%8A%95%E8%B3%87%E8%88%87%E7%A2%B3%E5%AE%9A%E5%83%B9%E7%B6%93%E6%BF%9F%E5%AD%B8.html" class="btn-outline" title="前往管理探索二 第15週教學網站與完整簡報">
+          <span>🌱</span>
+          <span>管理探索二 W15</span>
+        </a>
+        <button class="btn-emerald" onclick="window.print()" title="列印或儲存小組決策分析學習單">
+          <span>🖨️</span>
+          <span>列印/匯出學習單</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Activity Jump Pills -->
+  <div class="quick-track-bar">
+    <div class="quick-track-inner">
+      <a href="#overview" class="quick-pill active">📋 八大活動總覽</a>
+      <a href="#act1" class="quick-pill">活動 1：永續商品支付意願</a>
+      <a href="#act2" class="quick-pill">活動 2：企業 ESG 評分員</a>
+      <a href="#act3" class="quick-pill">活動 3：企業碳費試算</a>
+      <a href="#act4" class="quick-pill">活動 4：減碳投資效益(NPV)</a>
+      <a href="#act5" class="quick-pill">活動 5：國際競爭力(CBAM)</a>
+      <a href="#act6" class="quick-pill">活動 6：ESG ETF 投資分析</a>
+      <a href="#act7" class="quick-pill">活動 7：漂綠偵探大挑戰</a>
+      <a href="#act8" class="quick-pill">活動 8：大學四年綠色理財</a>
+      <a href="#schedule" class="quick-pill">📅 3小時配時表</a>
+      <a href="#homework" class="quick-pill">📝 成果學習單評分規準</a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Hero Introduction -->
+    <section class="hero-banner">
+      <div class="hero-tag">🌱 115學年度 ‧ 管理探索二 數位互動教具</div>
+      <h2 class="hero-title">綠色金融與 ESG 永續投資：8 個課堂實戰活動平台</h2>
+      <p class="hero-subtitle">
+        考量本課程對象為<strong>非財金專業的大一學生</strong>，活動不只是讓學生「認同」ESG，而是學會透過 AI 自主學習、實務財務運算、企業真實案例及小組思辨討論，從成本、效益與風險三大維度，客觀分析環境永續與商業價值之間的深刻關聯。
+      </p>
+
+      <div class="hero-stats-grid">
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon">⏱️</div>
+          <div>
+            <div class="hero-stat-val">150 分鐘</div>
+            <div class="hero-stat-label">三節課模組化彈性配時</div>
+          </div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon">🧩</div>
+          <div>
+            <div class="hero-stat-val">8 個實作</div>
+            <div class="hero-stat-label">動態滑桿、雷達圖與試算器</div>
+          </div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon">🎯</div>
+          <div>
+            <div class="hero-stat-val">1 份學習單</div>
+            <div class="hero-stat-label">小組綜合成果評分規準</div>
+          </div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon">🔍</div>
+          <div>
+            <div class="hero-stat-val">批判性思考</div>
+            <div class="hero-stat-label">防範漂綠與理性資產配置</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Question Callout -->
+    <div class="question-callout">
+      <div class="question-icon">💡</div>
+      <div class="question-text">
+        <h4>本週核心思辨大哉問 (Core Inquiry)</h4>
+        <p>「永續究竟是企業與個人被迫承擔的額外負擔成本，還是一項能夠在未來創造長期財務與競爭價值的策略性投資？」</p>
+      </div>
+    </div>
+
+    <!-- Section 1: Overview Table -->
+    <section id="overview" class="overview-card">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <div class="section-num-badge">一</div>
+          <div>
+            <h3 class="section-title">八個課堂活動總覽儀表板</h3>
+            <p class="section-subtitle">點擊各活動名稱即可直接平滑跳轉至該互動模組</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="overview-table">
+          <thead>
+            <tr>
+              <th style="width: 70px;">編號</th>
+              <th>活動名稱與主題</th>
+              <th>核心學習內容與財金素養</th>
+              <th style="width: 100px;">規劃時間</th>
+              <th style="width: 120px;">互動形式</th>
+              <th style="width: 100px;">操作操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="act-badge">1</span></td>
+              <td><strong>永續商品值得多付錢嗎？</strong></td>
+              <td>綠色消費、支付意願（WTP）、綠色溢價與價格彈性</td>
+              <td>10 分鐘</td>
+              <td>綠色溢價滑桿比較</td>
+              <td><a href="#act1" class="act-link">立即前往 ➔</a></td>
+            </tr>
+            <tr>
+              <td><span class="act-badge">2</span></td>
+              <td><strong>擔任企業 ESG 評分員</strong></td>
+              <td>ESG 三大面向（E/S/G）、跨產業重大永續議題差異</td>
+              <td>15 分鐘</td>
+              <td>動態三角雷達圖評分</td>
+              <td><a href="#act2" class="act-link">立即前往 ➔</a></td>
+            </tr>
+            <tr>
+              <td><span class="act-badge">3</span></td>
+              <td><strong>如果排碳需要付錢：企業碳費試算</strong></td>
+              <td>碳定價機制、負外部性內部化、污染者付費衝擊</td>
+              <td>15 分鐘</td>
+              <td>碳費費率與獲利衝擊滑桿</td>
+              <td><a href="#act3" class="act-link">立即前往 ➔</a></td>
+            </tr>
+            <tr>
+              <td><span class="act-badge">4</span></td>
+              <td><strong>企業減碳到底划不划算？</strong></td>
+              <td>減碳資本支出、年淨節省、回收期與折現淨現值（NPV）</td>
+              <td>20 分鐘</td>
+              <td>4 維度投資效益計算器</td>
+              <td><a href="#act4" class="act-link">立即前往 ➔</a></td>
+            </tr>
+            <tr>
+              <td><span class="act-badge">5</span></td>
+              <td><strong>ESG 如何影響企業的國際競爭力？</strong></td>
+              <td>歐盟 CBAM 碳邊境稅、RE100 供應鏈剔除風險</td>
+              <td>20 分鐘</td>
+              <td>供應鏈傳導圖與思辨</td>
+              <td><a href="#act5" class="act-link">立即前往 ➔</a></td>
+            </tr>
+            <tr>
+              <td><span class="act-badge">6</span></td>
+              <td><strong>ESG ETF 真的比較值得投資嗎？</strong></td>
+              <td>0050 市值型 vs 00878 ESG 高股息全方位比較與辯論</td>
+              <td>20 分鐘</td>
+              <td>資產配置複利模擬器</td>
+              <td><a href="#act6" class="act-link">立即前往 ➔</a></td>
+            </tr>
+            <tr>
+              <td><span class="act-badge">7</span></td>
+              <td><strong>我是企業漂綠偵探（Greenwashing Detective）</strong></td>
+              <td>永續資訊揭露透明度、假環保真詐騙金融警訊</td>
+              <td>15 分鐘</td>
+              <td>5 大案例實戰辨識檢驗</td>
+              <td><a href="#act7" class="act-link">立即前往 ➔</a></td>
+            </tr>
+            <tr>
+              <td><span class="act-badge">8</span></td>
+              <td><strong>我的大學四年綠色理財計畫</strong></td>
+              <td>生活減法開銷節流、定期定額複利與個人退休準備</td>
+              <td>15 分鐘</td>
+              <td>校園綠色生活理財試算</td>
+              <td><a href="#act8" class="act-link">立即前往 ➔</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 1 ==================== -->
+    <article id="act1" class="activity-block">
+      <div class="act-header">
+        <div class="act-title-box">
+          <h3><span>🏷️</span> 活動 1｜永續商品值得多付錢嗎？</h3>
+          <span class="act-target-pill">學習目標：了解綠色消費、消費者支付意願（Willingness to Pay, WTP）與價格彈性</span>
+        </div>
+        <div class="act-meta-badges">
+          <span class="meta-time-badge">⏱️ 建議時間：10 分鐘</span>
+        </div>
+      </div>
+
+      <div class="act-grid-2">
+        <!-- Products comparison -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="product-card">
+            <span class="product-badge badge-normal">一般商品</span>
+            <div class="product-img-box">👕</div>
+            <h4>商品 A：一般純棉 T 恤</h4>
+            <div class="product-price">NT$ 399 元</div>
+            <p style="font-size: 13px; color: var(--text-muted);">
+              標準平價棉質材料製造，未提供碳足跡標籤、材料來源查證與任何環境認證資訊。
+            </p>
+          </div>
+
+          <div class="product-card">
+            <span class="product-badge badge-eco">🌿 永續認證</span>
+            <div class="product-img-box" style="border-color: rgba(16,185,129,0.4); background: rgba(5,150,105,0.15);">♻️</div>
+            <h4>商品 B：永續回收纖維 T 恤</h4>
+            <div class="product-price" style="color: #34d399;">NT$ 599 元</div>
+            <p style="font-size: 13px; color: var(--text-muted);">
+              採用 100% 廢舊紡織回收纖維，製程節水 70%、減碳 45%，具備可公開查證之國際環保第三方認證。
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Simulator -->
+        <div class="sim-box">
+          <div class="sim-box-title">
+            <span>🎚️ 假設品質與版型完全相同，你願為永續多付多少？</span>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>額外願付金額（綠色溢價）</span>
+              <span id="act1_premium_val" class="form-val-display">+50 元</span>
+            </div>
+            <input type="range" id="act1_slider" class="slider-input" min="0" max="400" step="10" value="50" oninput="updateAct1()">
+            <div class="slider-marks">
+              <span>0 元 (無感)</span>
+              <span>100 元</span>
+              <span>200 元 (打平)</span>
+              <span>300 元</span>
+              <span>400 元 (鐵粉)</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-title">你願付最高價格</div>
+              <div id="act1_max_price" class="kpi-val info">449 元</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">願意支付綠色溢價率</div>
+              <div id="act1_premium_rate" class="kpi-val warning">+12.5%</div>
+            </div>
+          </div>
+
+          <div id="act1_status_msg" style="padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5;">
+            ⚠️ 商品 B 售價 599 元（高出 200 元），超過了您的最高願付價格 449 元！在市場中您將傾向購買一般商品 A。
+          </div>
+
+          <div class="discussion-box" style="margin-top: 0;">
+            <div class="discussion-head">💬 課堂提問與小組思辨</div>
+            <ol class="discussion-list">
+              <li>全班同學平均願意多付多少錢？最高與最低差距為何？</li>
+              <li>為什麼標榜環保永續的商品通常成本與售價都較高？</li>
+              <li>如果永續商品價格比一般商品高出 50%，對主流市場需求會產生什麼影響？</li>
+              <li>如果企業只是口頭宣稱「愛地球」，卻未出示具體數據與第三方查證，你還願意支付溢價嗎？</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-box">
+        <span>👨‍🏫</span>
+        <div>
+          <strong>教師引導重點：</strong> 消費者「在口頭調查中表達支持永續」並不保證「在貨架前會掏出錢包」。環保意識（Attitude）與實質購買行動（Behavior）之間常存在巨大落差。企業若無法克服綠色溢價門檻，永續產品往往只能侷限於小眾市場。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== ACTIVITY 2 ==================== -->
+    <article id="act2" class="activity-block">
+      <div class="act-header">
+        <div class="act-title-box">
+          <h3><span>📊</span> 活動 2｜擔任企業 ESG 評分員</h3>
+          <span class="act-target-pill">學習目標：理解 ESG 三大面向核心，以及不同產業所面臨的永續重大議題差異</span>
+        </div>
+        <div class="act-meta-badges">
+          <span class="meta-time-badge">⏱️ 建議時間：15 分鐘</span>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--slate-300); margin-bottom: 16px;">
+        請各組點選一家受評企業，利用 AI 工具與企業公開永續報告書（ESG Report），深入剖析該企業在環境、社會與治理各面向之實績，並滑動給予 0~10 分客觀評等。
+      </p>
+
+      <div class="ent-pills">
+        <button class="ent-pill active" onclick="selectCompany('tsmc', this)">🔷 台積電 (半導體製造)</button>
+        <button class="ent-pill" onclick="selectCompany('evergreen', this)">🚢 長榮海運 (國際航運)</button>
+        <button class="ent-pill" onclick="selectCompany('seven', this)">🏪 統一超商 (連鎖零售)</button>
+        <button class="ent-pill" onclick="selectCompany('starbucks', this)">☕ 星巴克 (跨國餐飲)</button>
+        <button class="ent-pill" onclick="selectCompany('nike', this)">👟 Nike (運動休閒製造)</button>
+        <button class="ent-pill" onclick="selectCompany('cathay', this)">🏦 國泰金控 (金融保險)</button>
+      </div>
+
+      <div class="act-grid-2">
+        <!-- Sliders and Criteria -->
+        <div class="sim-box">
+          <div class="sim-box-title">
+            <span id="act2_comp_title">台積電 (TSMC) ‧ ESG 評分表</span>
+            <span id="act2_comp_sector" style="font-size: 12px; color: var(--text-muted);">半導體龍頭</span>
+          </div>
+
+          <!-- E -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <span style="color: #34d399;">E｜環境保護 (碳排、水電耗能、廢棄物再生)</span>
+              <span id="act2_score_e_val" class="form-val-display">8 / 10</span>
+            </div>
+            <input type="range" id="act2_slider_e" class="slider-input" min="0" max="10" step="1" value="8" oninput="updateAct2()">
+            <div style="font-size: 12px; color: var(--text-muted);" id="act2_focus_e">重大議題：用水回收率、RE100 綠電採購承諾與先進製程高耗能挑戰。</div>
+          </div>
+
+          <!-- S -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <span style="color: #60a5fa;">S｜社會責任 (員工福利、職場安全、供應鏈人權)</span>
+              <span id="act2_score_s_val" class="form-val-display">7 / 10</span>
+            </div>
+            <input type="range" id="act2_slider_s" class="slider-input" min="0" max="10" step="1" value="7" oninput="updateAct2()">
+            <div style="font-size: 12px; color: var(--text-muted);" id="act2_focus_s">重大議題：高強度工時、全球攬才跨文化融合、女性主管比例。</div>
+          </div>
+
+          <!-- G -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <span style="color: #fbbf24;">G｜公司治理 (獨立董事比重、資訊透明度、企業誠信)</span>
+              <span id="act2_score_g_val" class="form-val-display">9 / 10</span>
+            </div>
+            <input type="range" id="act2_slider_g" class="slider-input" min="0" max="10" step="1" value="9" oninput="updateAct2()">
+            <div style="font-size: 12px; color: var(--text-muted);" id="act2_focus_g">重大議題：董事會獨立性、雙首長交接架構、智財權與商業機密防護。</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Radar Canvas and Summary -->
+        <div class="sim-box" style="justify-content: center;">
+          <div class="radar-wrapper">
+            <!-- SVG Radar -->
+            <svg id="esgRadarSvg" width="220" height="200" viewBox="0 0 220 200">
+              <!-- Radar Background Circles / Triangles -->
+              <polygon points="110,25 195,160 25,160" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <polygon points="110,50 167,140 53,140" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <polygon points="110,75 138,120 82,120" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <!-- Axis lines -->
+              <line x1="110" y1="100" x2="110" y2="25" stroke="rgba(255,255,255,0.15)"/>
+              <line x1="110" y1="100" x2="195" y2="160" stroke="rgba(255,255,255,0.15)"/>
+              <line x1="110" y1="100" x2="25" y2="160" stroke="rgba(255,255,255,0.15)"/>
+              <!-- Dynamic Filled Polygon -->
+              <polygon id="radarPolygon" points="110,40 178,148 42,148" fill="rgba(16, 185, 129, 0.35)" stroke="#10b981" stroke-width="2.5"/>
+              <!-- Labels -->
+              <text x="110" y="16" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">E (環境)</text>
+              <text x="200" y="175" fill="#60a5fa" font-size="12" font-weight="bold" text-anchor="middle">S (社會)</text>
+              <text x="20" y="175" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">G (治理)</text>
+            </svg>
+
+            <div style="text-align: center;">
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">小組 ESG 綜合評分</div>
+              <div id="act2_total_score" style="font-family: var(--font-mono); font-size: 38px; font-weight: 900; color: #34d399;">80.0</div>
+              <div id="act2_grade_badge" style="display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(16,185,129,0.2); color: #34d399; margin-top: 6px;">
+                🏅 領先級 (Leader)
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Learning Prompt block -->
+          <div class="ai-prompt-box">
+            <div class="ai-prompt-header">
+              <span class="ai-prompt-title">🤖 AI 輔助分析 Prompt 提示詞</span>
+              <button class="btn-copy-prompt" onclick="copyAiPrompt()">📋 複製指令</button>
+            </div>
+            <div class="ai-prompt-text" id="aiPromptContent">
+              請分析「台積電」在環境（E）、社會（S）及公司治理（G）三面向的具體表現。每個面向請條列 2 項值得肯定的具體做法，以及 2 項仍遭外界質疑或需改善的問題。請引用客觀第三方查證或政府監管公開數據，不要只引用企業本身的公關稿，並指出該企業未來 3 年最核心的 ESG 風險。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-box">
+        <span>👨‍🏫</span>
+        <div>
+          <strong>教師引導重點：</strong> ESG 評分絕非「做善事比賽」，更不具備單一客觀絕對值。半導體業面臨極高水電碳排壓力（E），運動製造業重在海外供應鏈人權（S），金融控股公司則關鍵在於綠色授信與責任投資（G與E）。學生打分時，必須言之成理、提出佐證依據。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== ACTIVITY 3 ==================== -->
+    <article id="act3" class="activity-block">
+      <div class="act-header">
+        <div class="act-title-box">
+          <h3><span>💰</span> 活動 3｜如果排碳需要付錢：企業碳費試算</h3>
+          <span class="act-target-pill">學習目標：理解碳定價經濟學原理、負外部性內部化及「污染者付費原則」</span>
+        </div>
+        <div class="act-meta-badges">
+          <span class="meta-time-badge">⏱️ 建議時間：15 分鐘</span>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--slate-300); margin-bottom: 20px;">
+        以往企業排放溫室氣體無需支付代價，造成全球暖化由全社會承擔（外部成本）。當政府推動碳定價，企業排碳必須實質繳費。假設以下三家不同規模之製造業公司，請滑動調整碳費費率，觀察對各公司淨利潤之侵蝕程度。
+      </p>
+
+      <!-- Slider for carbon tax rate -->
+      <div class="sim-box" style="margin-bottom: 24px;">
+        <div class="form-group">
+          <div class="form-label-row">
+            <span style="font-size: 15px; color: #fff;">每公噸溫室氣體假設碳費費率（新台幣）</span>
+            <span id="act3_rate_val" class="form-val-display" style="font-size: 20px;">300 元 / 噸</span>
+          </div>
+          <input type="range" id="act3_slider" class="slider-input" min="100" max="1000" step="50" value="300" oninput="updateAct3()">
+          <div class="slider-marks">
+            <span>100 元 (優惠底線)</span>
+            <span>300 元 (台灣起徵基本率)</span>
+            <span>600 元</span>
+            <span>1,000 元 (國際高標)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Companies comparison cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 20px;">
+        <!-- Company A -->
+        <div class="sim-box">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="color: #fff; font-size: 16px;">🏢 A 公司 (輕度排放企業)</h4>
+            <span style="font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(56,189,248,0.2); color: #38bdf8;">低衝擊</span>
+          </div>
+          <div style="font-size: 13px; color: var(--slate-400);">年碳排放量：<strong>30,000 噸</strong></div>
+          <div style="font-size: 13px; color: var(--slate-400);">年度稅前利潤：<strong>3,000 萬元</strong></div>
+          <div style="border-top: 1px solid var(--card-border); padding-top: 12px; margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 12px; color: var(--text-muted);">應繳納碳費總額</span>
+              <strong id="act3_fee_a" style="color: #f87171; font-family: var(--font-mono);">900 萬元</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="font-size: 12px; color: var(--text-muted);">侵蝕利潤比例</span>
+              <strong id="act3_ratio_a" style="color: #fbbf24; font-family: var(--font-mono);">30.0%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Company B -->
+        <div class="sim-box">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="color: #fff; font-size: 16px;">🏭 B 公司 (中度排放企業)</h4>
+            <span style="font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(251,191,36,0.2); color: #fbbf24;">中衝擊</span>
+          </div>
+          <div style="font-size: 13px; color: var(--slate-400);">年碳排放量：<strong>80,000 噸</strong></div>
+          <div style="font-size: 13px; color: var(--slate-400);">年度稅前利潤：<strong>8,000 萬元</strong></div>
+          <div style="border-top: 1px solid var(--card-border); padding-top: 12px; margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 12px; color: var(--text-muted);">應繳納碳費總額</span>
+              <strong id="act3_fee_b" style="color: #f87171; font-family: var(--font-mono);">2,400 萬元</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="font-size: 12px; color: var(--text-muted);">侵蝕利潤比例</span>
+              <strong id="act3_ratio_b" style="color: #fbbf24; font-family: var(--font-mono);">30.0%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Company C -->
+        <div class="sim-box">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="color: #fff; font-size: 16px;">🏭 C 公司 (高碳耗能企業)</h4>
+            <span style="font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(239,68,68,0.2); color: #f87171;">重度衝擊</span>
+          </div>
+          <div style="font-size: 13px; color: var(--slate-400);">年碳排放量：<strong>150,000 噸</strong></div>
+          <div style="font-size: 13px; color: var(--slate-400);">年度稅前利潤：<strong>12,000 萬元</strong></div>
+          <div style="border-top: 1px solid var(--card-border); padding-top: 12px; margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 12px; color: var(--text-muted);">應繳納碳費總額</span>
+              <strong id="act3_fee_c" style="color: #f87171; font-family: var(--font-mono);">4,500 萬元</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="font-size: 12px; color: var(--text-muted);">侵蝕利潤比例</span>
+              <strong id="act3_ratio_c" style="color: #ef4444; font-family: var(--font-mono); font-size: 16px;">37.5%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="discussion-box">
+        <div class="discussion-head">💬 課堂提問與小組思辨</div>
+        <ol class="discussion-list">
+          <li>哪一家公司受到的衝擊最大？為什麼排放強度越高的企業，每股盈餘（EPS）被壓縮得越嚴重？</li>
+          <li>企業如果不想自行吸收碳費，最直接的手段是什麼？若轉嫁給下游與消費者，會面臨什麼市場競爭風險？</li>
+          <li>政府設立碳費機制的目的真的是為了「收稅充裕國庫」，還是為了「迫使企業計算減碳與繳費哪一個更划算」？</li>
+        </ol>
+      </div>
+
+      <div class="teacher-box">
+        <span>👨‍🏫</span>
+        <div>
+          <strong>教師引導重點：</strong> 在傳統會計裡，煙囪排放是免錢的；一旦碳定價啟動，排碳就變成白紙黑字的生產成本。這正是綠色金融與氣候政策的核心機制——將負外部性內部化。完成本活動後，亦可引導學生點擊原教案之「企業碳費與 CBAM 試算器」，觀察免徵額度與自主減量優惠費率之制度細節。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== ACTIVITY 4 ==================== -->
+    <article id="act4" class="activity-block">
+      <div class="act-header">
+        <div class="act-title-box">
+          <h3><span>📈</span> 活動 4｜企業減碳到底划不划算？（投資效益計算器）</h3>
+          <span class="act-target-pill">學習目標：將環境永續與財務管理核心概念（資本支出、現金流折現、回收期、NPV）完美接軌</span>
+        </div>
+        <div class="act-meta-badges">
+          <span class="meta-time-badge">⏱️ 建議時間：20 分鐘</span>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--slate-300); margin-bottom: 20px;">
+        假設某製造企業正在評估是否投資一套現代化節能減碳冷卻系統。已知每年可節省電費 200 萬元，但需額外增加維護保養費 50 萬元（即每年運營淨節省 150 萬元）。請滑動調整以下 4 大關鍵財務與碳排變數，觀察投資回收年限與淨現值（NPV）。
+      </p>
+
+      <div class="act-grid-2">
+        <!-- 4 Input Sliders -->
+        <div class="sim-box">
+          <div class="sim-box-title">
+            <span>⚙️ 投資與市場參數調整</span>
+          </div>
+
+          <!-- CapEx -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>設備投資金額 (Capital Expenditure)</span>
+              <span id="act4_capex_val" class="form-val-display">3,000 萬元</span>
+            </div>
+            <input type="range" id="act4_slider_capex" class="slider-input" min="1000" max="6000" step="200" value="3000" oninput="updateAct4()">
+          </div>
+
+          <!-- Abatement -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>每年減少碳排放量</span>
+              <span id="act4_abate_val" class="form-val-display">10,000 噸 / 年</span>
+            </div>
+            <input type="range" id="act4_slider_abate" class="slider-input" min="1000" max="20000" step="1000" value="10000" oninput="updateAct4()">
+          </div>
+
+          <!-- Carbon Price -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>每公噸假設碳費費率</span>
+              <span id="act4_price_val" class="form-val-display">300 元 / 噸</span>
+            </div>
+            <input type="range" id="act4_slider_price" class="slider-input" min="0" max="1500" step="50" value="300" oninput="updateAct4()">
+          </div>
+
+          <!-- Discount Rate -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>資金折現率 (WACC)</span>
+              <span id="act4_discount_val" class="form-val-display">5.0 %</span>
+            </div>
+            <input type="range" id="act4_slider_discount" class="slider-input" min="1" max="15" step="0.5" value="5" oninput="updateAct4()">
+          </div>
+        </div>
+
+        <!-- Output KPI Grid and Decision verdict -->
+        <div class="sim-box">
+          <div class="sim-box-title">
+            <span>📊 10 年期財務效益評估結果</span>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="kpi-card">
+              <div class="kpi-title">每年省下碳費</div>
+              <div id="act4_annual_carbon_save" class="kpi-val success">300 萬元</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">每年淨節省現金流</div>
+              <div id="act4_annual_net_cash" class="kpi-val success">450 萬元</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">簡單投資回收期</div>
+              <div id="act4_payback_years" class="kpi-val info">6.67 年</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">淨現值 (NPV 10年)</div>
+              <div id="act4_npv_val" class="kpi-val success">+475 萬元</div>
+            </div>
+          </div>
+
+          <div id="act4_decision_box" style="padding: 16px; border-radius: var(--radius-sm); font-size: 14px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7;">
+            <strong>✅ 財務評估結論：具備可行性！</strong><br>
+            在碳費 300 元條件下，10 年現金流折現後 NPV 大於 0，且簡單回收期（6.67 年）低於設備年限 10 年，該減碳專案具備明確的商業獲利合理性！
+          </div>
+
+          <div class="discussion-box" style="margin-top: 0;">
+            <div class="discussion-head">💬 課堂提問與小組思辨</div>
+            <ol class="discussion-list">
+              <li>若政府碳費降為 0 元（不徵收），這項設備的 NPV 會變成多少？企業董事會還會批准投資嗎？</li>
+              <li>如果未來碳費逐步調高至每噸 800 元，該投資的回收速度會提升多少？</li>
+              <li>「減碳投資」除了省碳費與電費，還能為公司爭取到哪些更低利率的「綠色貸款（Sustainability-Linked Loan）」？</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-box">
+        <span>👨‍🏫</span>
+        <div>
+          <strong>教師引導重點：</strong> 本活動是全堂課最具財管啟發性的亮點！它讓大一學生親眼看見：<strong>「碳定價」能將原本虧損的環保善行，轉化為具有商業回報（NPV > 0）的理性財務投資</strong>。這正是綠色金融如何驅動實體產業減碳的根本機制。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== ACTIVITY 5 ==================== -->
+    <article id="act5" class="activity-block">
+      <div class="act-header">
+        <div class="act-title-box">
+          <h3><span>🌐</span> 活動 5｜ESG 如何影響企業的國際競爭力？</h3>
+          <span class="act-target-pill">學習目標：理解歐盟 CBAM 碳關稅機制、RE100 與國際品牌供應鏈綠色要求之連鎖衝擊</span>
+        </div>
+        <div class="act-meta-badges">
+          <span class="meta-time-badge">⏱️ 建議時間：20 分鐘</span>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--slate-300); margin-bottom: 20px;">
+        台灣是以出口為核心命脈的經濟體。許多大一學生常誤以為「只要公司不賣歐洲，CBAM 就與我無關；只要公司不是 Apple，就不需要理會 RE100」。透過本互動架構圖，剖析國際市場減碳壓力如何從歐盟與國際品牌，層層傳導到台灣中小製造業。
+      </p>
+
+      <!-- Visual Flow Chart -->
+      <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+          <!-- Column 1 -->
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 18px;">
+            <div style="font-size: 12px; color: #38bdf8; font-weight: 700; margin-bottom: 8px;">LEVEL 1 ‧ 國際貿易與法規端</div>
+            <h4 style="color: #fff; font-size: 16px; margin-bottom: 8px;">🇪🇺 歐盟 CBAM 碳邊境稅</h4>
+            <p style="font-size: 13px; color: var(--slate-300);">
+              鋼鐵、鋁、水泥、化肥、電力與氫能出口歐盟，若在原產國未繳納同等碳費，進口商必須購買 CBAM 憑證抵消碳差額。不減碳就面臨巨額實質關稅。
+            </p>
+          </div>
+
+          <!-- Column 2 -->
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 18px;">
+            <div style="font-size: 12px; color: #34d399; font-weight: 700; margin-bottom: 8px;">LEVEL 2 ‧ 國際品牌客戶端</div>
+            <h4 style="color: #fff; font-size: 16px; margin-bottom: 8px;">🍎 Apple / Google RE100</h4>
+            <p style="font-size: 13px; color: var(--slate-300);">
+              國際品牌承諾 2030 全價值鏈淨零。品牌直接對台灣供應鏈（台積電、鴻海、日月光等）下達通牒：未達綠電比例與碳足跡標準，將直接剔除供應商資格！
+            </p>
+          </div>
+
+          <!-- Column 3 -->
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 18px;">
+            <div style="font-size: 12px; color: #fbbf24; font-weight: 700; margin-bottom: 8px;">LEVEL 3 ‧ 台灣中小企業端</div>
+            <h4 style="color: #fff; font-size: 16px; margin-bottom: 8px;">⚙️ Tier 2 / Tier 3 零組件廠</h4>
+            <p style="font-size: 13px; color: var(--slate-300);">
+              雖然年營收只有數億，但作為一級大廠的螺絲、電路板、散熱片供應商，被要求完成 ISO 碳盤查與減碳路徑，否則「連報價的資格都沒有」。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="discussion-box">
+        <div class="discussion-head">💬 課堂提問與小組思辨</div>
+        <ol class="discussion-list">
+          <li>台灣中小企業如果不做碳盤查，面臨的最大風險是「被政府罰款」還是「直接被國際客戶抽單」？</li>
+          <li>購買綠電成本比一般工業用電高（例如每度多 2~3 元），企業多付這筆錢，如何從國際競爭力角度獲得補償？</li>
+          <li>如果歐盟啟動 CBAM，而台灣本地有徵收碳費，台灣收到的碳費可以扣抵歐盟碳憑證嗎？這對台灣政府財政有何啟示？</li>
+        </ol>
+      </div>
+
+      <div class="teacher-box">
+        <span>👨‍🏫</span>
+        <div>
+          <strong>教師引導重點：</strong> 讓學生明白「ESG 已經不是公關部門的文宣，而是業務部門的生死存亡」。當全球供應鏈將碳排放視為品管與成本要素時，低碳能力就等同於國際訂單的通行證。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== ACTIVITY 6 ==================== -->
+    <article id="act6" class="activity-block">
+      <div class="act-header">
+        <div class="act-title-box">
+          <h3><span>⚖️</span> 活動 6｜ESG ETF 真的比較值得投資嗎？</h3>
+          <span class="act-target-pill">學習目標：建立理性被動投資觀念，避免將「ESG 標籤」與「保證較高報酬」畫上等號</span>
+        </div>
+        <div class="act-meta-badges">
+          <span class="meta-time-badge">⏱️ 建議時間：20 分鐘</span>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--slate-300); margin-bottom: 20px;">
+        許多大一新鮮人常看到報章宣稱「ESG 基金績效打敗大盤」，或誤以為買了 ESG 標籤就穩賺不賠。我們選取原教材中兩檔最具代表性的標的進行實質對比與模擬。
+      </p>
+
+      <div style="overflow-x: auto; margin-bottom: 24px;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="width: 150px;">比較項目</th>
+              <th>元大台灣50 (0050)</th>
+              <th>國泰永續高股息 (00878)</th>
+              <th style="width: 280px;">觀念解析與學生觀察點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>投資策略核心</strong></td>
+              <td>市值型純被動投資</td>
+              <td>MSCI ESG 評級篩選 ＋ 高股息策略</td>
+              <td>0050 緊扣台股總市值龍頭；00878 兼具氣候評等與殖利率。</td>
+            </tr>
+            <tr>
+              <td><strong>前五大持股特徵</strong></td>
+              <td>台積電佔比高達 50% 以上</td>
+              <td>聯發科、廣達、華碩、緯創、金融股（分散持股）</td>
+              <td>0050 績效高度取決於半導體單一龍頭；00878 具備平滑防禦性。</td>
+            </tr>
+            <tr>
+              <td><strong>經理與管理費用</strong></td>
+              <td>約 0.43%</td>
+              <td>約 0.38%</td>
+              <td>兩者內扣費用率相近，但在國際市場部分 ESG 基金費用顯著偏高。</td>
+            </tr>
+            <tr>
+              <td><strong>波動度與防禦力</strong></td>
+              <td>Beta 值接近 1.0 (牛市漲勢兇猛)</td>
+              <td>Beta 值相對較低 (熊市具高抗跌性)</td>
+              <td>不同市場週期兩者互有勝負，不可只看單一多頭年度。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Portfolio Simulator -->
+      <div class="sim-box" style="margin-bottom: 24px;">
+        <div class="sim-box-title">
+          <span>📈 永續投資組合模擬器 (0050 vs 00878 定期定額)</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>每月投資預算</span>
+              <span id="act6_budget_val" class="form-val-display">5,000 元</span>
+            </div>
+            <input type="range" id="act6_slider_budget" class="slider-input" min="1000" max="20000" step="1000" value="5000" oninput="updateAct6()">
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <span style="color: #60a5fa;">0050 佔比: <span id="act6_ratio_0050">60%</span></span>
+              <span style="color: #34d399;">00878 佔比: <span id="act6_ratio_878">40%</span></span>
+            </div>
+            <input type="range" id="act6_slider_ratio" class="slider-input" min="0" max="100" step="5" value="60" oninput="updateAct6()">
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>投資年限 (年)</span>
+              <span id="act6_years_val" class="form-val-display">10 年</span>
+            </div>
+            <input type="range" id="act6_slider_years" class="slider-input" min="1" max="30" step="1" value="10" oninput="updateAct6()">
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-title">假設組合年化報酬</div>
+            <div id="act6_expected_ret" class="kpi-val info">7.4%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">累積投入總本金</div>
+            <div id="act6_total_principal" class="kpi-val">600,000 元</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">預估資產累積終值</div>
+            <div id="act6_future_val" class="kpi-val success">873,100 元</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">預估複利投資獲利</div>
+            <div id="act6_total_profit" class="kpi-val success">+273,100 元</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Debate Box -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 16px;">
+          <h4 style="color: #34d399; font-size: 14px; margin-bottom: 8px;">👍 正方觀點：支持 ESG 永續投資</h4>
+          <ul style="font-size: 13px; color: var(--slate-300); padding-left: 18px; line-height: 1.6;">
+            <li>過濾掉具重大氣候罰款、勞資糾紛與治理舞弊風險的「地雷企業」。</li>
+            <li>引導資本流向重視減碳的優質企業，兼顧財務報酬與社會影響力。</li>
+            <li>歐美主權基金與退休基金強制配置，具備長期資金護盤力道。</li>
+          </ul>
+        </div>
+
+        <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: var(--radius-sm); padding: 16px;">
+          <h4 style="color: #f87171; font-size: 14px; margin-bottom: 8px;">🤔 反方觀點：質疑 ESG 投資迷思</h4>
+          <ul style="font-size: 13px; color: var(--slate-300); padding-left: 18px; line-height: 1.6;">
+            <li>ESG 評分標準缺乏全球統一，不同機構（MSCI vs S&P）給分常相互矛盾。</li>
+            <li>可能排除部分高獲利但傳統排碳之能源類股，錯失週期性爆發報酬。</li>
+            <li>金融業恐透過華麗包裝推出高管理費產品，存在「漂綠」疑慮。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="teacher-box">
+        <span>👨‍🏫</span>
+        <div>
+          <strong>教師引導重點：</strong> ESG ETF 與一般 ETF 報酬率的差異，往往來自於<strong>產業配置權重與選股因子（例如科技股 vs 金融傳產）</strong>的不同，絕不能未經檢驗直接武斷認定是「因為具備 ESG 標籤所以賺更多」。理性投資人應穿透底層持股與費用率做決策。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== ACTIVITY 7 ==================== -->
+    <article id="act7" class="activity-block">
+      <div class="act-header">
+        <div class="act-title-box">
+          <h3><span>🕵️</span> 活動 7｜我是企業漂綠偵探（Greenwashing Detective）</h3>
+          <span class="act-target-pill">學習目標：培養對企業公關話術與永續金融產品之批判性思考與識毒能力</span>
+        </div>
+        <div class="act-meta-badges">
+          <span class="meta-time-badge">⏱️ 建議時間：15 分鐘</span>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--slate-300); margin-bottom: 20px;">
+        「漂綠（Greenwashing）」是指企業誇大、虛構或誤導其環保成果，藉此獲取市場商譽或溢價。請擔任專業查核員，針對以下 5 個實務情境做出判斷：是「資訊較可信」還是「需要高度警覺」？
+      </p>
+
+      <!-- Quiz Questions Container -->
+      <div id="quizContainer">
+        <!-- Q1 -->
+        <div class="quiz-card" id="qcard_0">
+          <div class="quiz-q-title">
+            <span>🥤 案例 A｜環保文青飲料杯</span>
+          </div>
+          <p class="quiz-q-desc">
+            連鎖咖啡品牌大力宣傳「全面改用 100% 生物可分解環保杯」，但在官網與杯身均未註明材料成分、未出示任何 PLA 或工業堆肥認證標章，且門市直接將其丟入一般垃圾焚化。
+          </p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="submitQuiz(0, 'credible')">✅ 資訊較可信</button>
+            <button class="quiz-btn" onclick="submitQuiz(0, 'risk')">⚠️ 需要警覺 (可能漂綠)</button>
+          </div>
+          <div class="quiz-feedback" id="qfb_0"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-card" id="qcard_1">
+          <div class="quiz-q-title">
+            <span>🏭 案例 B｜半導體大廠減碳成果報告</span>
+          </div>
+          <p class="quiz-q-desc">
+            企業完整公布碳排放基準年（2020）、盤查範疇（Scope 1 直接排放、Scope 2 外購電力、Scope 3 供應鏈），並同步附上第三方法人機構查證聲明書與碳盤查數據查驗字號。
+          </p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="submitQuiz(1, 'credible')">✅ 資訊較可信</button>
+            <button class="quiz-btn" onclick="submitQuiz(1, 'risk')">⚠️ 需要警覺 (可能漂綠)</button>
+          </div>
+          <div class="quiz-feedback" id="qfb_1"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-card" id="qcard_2">
+          <div class="quiz-q-title">
+            <span>📈 案例 C｜海外碳權投資理財講座</span>
+          </div>
+          <p class="quiz-q-desc">
+            某顧問公司在社群廣發廣告，宣稱「保證年化報酬率 15%，低門檻認購南美洲雨林碳權，穩賺不賠且零風險，未來各國政府搶著買！」。
+          </p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="submitQuiz(2, 'credible')">✅ 資訊較可信</button>
+            <button class="quiz-btn" onclick="submitQuiz(2, 'risk')">⚠️ 需要警覺 (可能漂綠/詐騙)</button>
+          </div>
+          <div class="quiz-feedback" id="qfb_2"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quiz-card" id="qcard_3">
+          <div class="quiz-q-title">
+            <span>✈️ 案例 D｜碳中和豪華飛航行程</span>
+          </div>
+          <p class="quiz-q-desc">
+            航空公司大肆主打「搭乘本航線保證 100% 碳中和」，然而細查其做法，航空公司並未進行任何燃油節能或 SAF 生物航空燃油替代，而是僅透過海外不知名專案購買廉價林業碳權進行帳面抵換。
+          </p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="submitQuiz(3, 'credible')">✅ 資訊較可信</button>
+            <button class="quiz-btn" onclick="submitQuiz(3, 'risk')">⚠️ 需要警覺 (品質存疑)</button>
+          </div>
+          <div class="quiz-feedback" id="qfb_3"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="quiz-card" id="qcard_4">
+          <div class="quiz-q-title">
+            <span>☀️ 案例 E｜製造業自建屋頂綠電廠</span>
+          </div>
+          <p class="quiz-q-desc">
+            傳產金屬工廠揭露於廠房屋頂建置 2MW 太陽能光電，並將台電併聯發電數據公開於能源署網站，完整公布每月自發自用比例與剩餘市電用量，具備高度資訊透明度。
+          </p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="submitQuiz(4, 'credible')">✅ 資訊較可信</button>
+            <button class="quiz-btn" onclick="submitQuiz(4, 'risk')">⚠️ 需要警覺 (可能漂綠)</button>
+          </div>
+          <div class="quiz-feedback" id="qfb_4"></div>
+        </div>
+      </div>
+
+      <!-- Score card -->
+      <div id="quizSummaryCard" style="display: none; background: rgba(5, 150, 105, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: var(--radius-md); padding: 20px; text-align: center; margin-top: 16px;">
+        <div style="font-size: 13px; color: #a7f3d0; margin-bottom: 4px;">🎯 漂綠辨識挑戰完成</div>
+        <div id="quizScoreVal" style="font-family: var(--font-mono); font-size: 36px; font-weight: 900; color: #34d399;">100 / 100</div>
+        <p id="quizScoreFeedback" style="font-size: 14px; color: #f1f5f9; margin-top: 6px;">太優秀了！您具備精準的綠色金融風險識讀眼光，能看穿公關花招與金融詐騙警訊！</p>
+        <button class="btn-outline" onclick="resetQuiz()" style="margin-top: 14px;">🔄 重新挑戰</button>
+      </div>
+
+      <div class="discussion-box">
+        <div class="discussion-head">💬 延伸實戰任務</div>
+        <p style="font-size: 13px; color: var(--slate-300);">
+          請每組在課堂中上網搜尋一則真實發生過的「國內外企業漂綠爭議新聞」（如福斯汽車柴油門事件、H&M 回收服飾爭議、或金融機構基金漂綠受罰案例），條列其「企業宣稱」、「外界質疑證據」與「主管機關處置」。
+        </p>
+      </div>
+    </article>
+
+    <!-- ==================== ACTIVITY 8 ==================== -->
+    <article id="act8" class="activity-block">
+      <div class="act-header">
+        <div class="act-title-box">
+          <h3><span>🌱</span> 活動 8｜我的大學四年綠色理財計畫</h3>
+          <span class="act-target-pill">學習目標：將永續生活減法消費、個人現金流管理與定期定額複利投資緊密結合</span>
+        </div>
+        <div class="act-meta-badges">
+          <span class="meta-time-badge">⏱️ 建議時間：15 分鐘</span>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--slate-300); margin-bottom: 20px;">
+        做環保不一定要多花錢！大學生活中有許多「減少浪費」的永續行為，本身就是最直接的「生活節流」。勾選你願意在大學四年落實的生活習慣，並將每月省下的零錢定期定額投入永續指數基金，計算畢業時你能累積出多少人生的「第一桶綠色資本」！
+      </p>
+
+      <div class="act-grid-2">
+        <!-- Checklist -->
+        <div>
+          <div style="font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 12px;">
+            請勾選自己願意在大學生活中落實的行動：
+          </div>
+
+          <div class="habit-item checked" onclick="toggleHabit(0, this, event)">
+            <div class="habit-label">
+              <input type="checkbox" checked>
+              <span>🥤 減少外帶手搖飲 (自煮茶水)</span>
+            </div>
+            <div class="habit-save-val">+400 元/月</div>
+          </div>
+
+          <div class="habit-item checked" onclick="toggleHabit(1, this, event)">
+            <div class="habit-label">
+              <input type="checkbox" checked>
+              <span>🍵 購買飲品自備環保杯 (享店家折抵)</span>
+            </div>
+            <div class="habit-save-val">+100 元/月</div>
+          </div>
+
+          <div class="habit-item" onclick="toggleHabit(2, this, event)">
+            <div class="habit-label">
+              <input type="checkbox">
+              <span>👕 減少購買非必要快時尚衣物 (簡約穿搭)</span>
+            </div>
+            <div class="habit-save-val">+500 元/月</div>
+          </div>
+
+          <div class="habit-item" onclick="toggleHabit(3, this, event)">
+            <div class="habit-label">
+              <input type="checkbox">
+              <span>🚇 以大眾運輸/YouBike 取代部分計程車</span>
+            </div>
+            <div class="habit-save-val">+600 元/月</div>
+          </div>
+
+          <div class="habit-item" onclick="toggleHabit(4, this, event)">
+            <div class="habit-label">
+              <input type="checkbox">
+              <span>🍱 減少食物浪費、落實惜食吃光光</span>
+            </div>
+            <div class="habit-save-val">+300 元/月</div>
+          </div>
+
+          <div class="habit-item" onclick="toggleHabit(5, this, event)">
+            <div class="habit-label">
+              <input type="checkbox">
+              <span>📚 購買二手教科書與共用校園資源</span>
+            </div>
+            <div class="habit-save-val">+200 元/月</div>
+          </div>
+        </div>
+
+        <!-- Investment Calculator for 4 years -->
+        <div class="sim-box">
+          <div class="sim-box-title">
+            <span>💰 大學 4 年 (48 個月) 複利資產積累試算</span>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>每月永續生活省下本金</span>
+              <span id="act8_monthly_save" class="form-val-display">500 元 / 月</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>定期定額假設年化投資報酬率</span>
+              <span id="act8_ret_val" class="form-val-display">6.0 %</span>
+            </div>
+            <input type="range" id="act8_slider_ret" class="slider-input" min="0" max="12" step="0.5" value="6" oninput="updateAct8()">
+            <div class="slider-marks">
+              <span>0% (純儲蓄)</span>
+              <span>4% (保守防禦)</span>
+              <span>6% (穩健指數)</span>
+              <span>10% (積極成長)</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-title">4年累積省下本金</div>
+              <div id="act8_principal_4y" class="kpi-val">24,000 元</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">4年複利獲利收益</div>
+              <div id="act8_profit_4y" class="kpi-val success">+2,962 元</div>
+            </div>
+            <div class="kpi-card" style="grid-column: span 2; background: rgba(5, 150, 105, 0.15); border-color: rgba(5,150,105,0.3);">
+              <div class="kpi-title" style="color: #6ee7b7;">大學畢業時累積資產總額</div>
+              <div id="act8_future_4y" class="kpi-val success" style="font-size: 26px;">26,962 元</div>
+            </div>
+          </div>
+
+          <div class="discussion-box" style="margin-top: 0;">
+            <div class="discussion-head">💬 課堂提問與小組思辨</div>
+            <ol class="discussion-list">
+              <li>哪些永續行為可以同時省錢？哪些行為反而需要增加支出？</li>
+              <li>如果畢業後將這筆習慣擴大為每月定期定額 5,000 元，持續 20 年，複利會發揮多大威力？</li>
+              <li>從大學養成「理性減法消費」的生活型態，對未來的財務自由有哪些深遠影響？</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-box">
+        <span>👨‍🏫</span>
+        <div>
+          <strong>教師引導重點：</strong> 永續不是遙不可及的口號，它完全可以落實在大一學生的每筆小額消費上。將「生活開銷節流」與「定期定額投資」掛鉤，讓學生體會：愛護地球的同時，也是在為自己的未來累積第一桶金。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SECTION 2: 3-HOUR SCHEDULE ==================== -->
+    <section id="schedule" class="overview-card" style="margin-top: 50px;">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <div class="section-num-badge">二</div>
+          <div>
+            <h3 class="section-title">三小時課程時間彈性規劃建議表 (共 150 分鐘)</h3>
+            <p class="section-subtitle">配合原網站每節 50 分鐘的標準三聯堂架構，講授與活動無縫串聯</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="overview-table">
+          <thead>
+            <tr>
+              <th style="width: 100px;">課程時段</th>
+              <th>單元主題名稱</th>
+              <th>教學內容與活動詳細安排</th>
+              <th style="width: 120px;">時間分配</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="4" style="background: rgba(15,23,42,0.6); font-weight: 700; color: #38bdf8;">第一節 (50分)</td>
+              <td rowspan="4"><strong>ESG 與碳定價經濟學</strong></td>
+              <td>• 核心概念講授：環境外部成本與氣候變遷的市場失靈</td>
+              <td>10 分鐘</td>
+            </tr>
+            <tr>
+              <td>• <strong>活動 1</strong>：永續商品支付意願調查（WTP 與綠色溢價）</td>
+              <td>10 分鐘</td>
+            </tr>
+            <tr>
+              <td>• <strong>活動 2</strong>：擔任企業 ESG 評分員（AI 輔助研究與雷達圖）</td>
+              <td>15 分鐘</td>
+            </tr>
+            <tr>
+              <td>• <strong>活動 3</strong>：如果排碳需要付錢（企業碳費試算器）</td>
+              <td>15 分鐘</td>
+            </tr>
+            <tr style="border-top: 2px solid var(--card-border);">
+              <td rowspan="3" style="background: rgba(15,23,42,0.6); font-weight: 700; color: #34d399;">第二節 (50分)</td>
+              <td rowspan="3"><strong>企業永續經營與財務決策</strong></td>
+              <td>• 核心概念講授：資本預算、現金流折現與全球供應鏈規範</td>
+              <td>10 分鐘</td>
+            </tr>
+            <tr>
+              <td>• <strong>活動 4</strong>：企業減碳到底划不划算？（設備 NPV 與回收期計算）</td>
+              <td>20 分鐘</td>
+            </tr>
+            <tr>
+              <td>• <strong>活動 5</strong>：ESG 如何影響企業的國際競爭力？（CBAM 與 RE100 衝擊）</td>
+              <td>20 分鐘</td>
+            </tr>
+            <tr style="border-top: 2px solid var(--card-border);">
+              <td rowspan="3" style="background: rgba(15,23,42,0.6); font-weight: 700; color: #fbbf24;">第三節 (50分)</td>
+              <td rowspan="3"><strong>ESG 投資與個人永續金融</strong></td>
+              <td>• <strong>活動 6</strong>：ESG ETF 真的比較值得投資嗎？（0050 vs 00878 辯論與模擬）</td>
+              <td>20 分鐘</td>
+            </tr>
+            <tr>
+              <td>• <strong>活動 7</strong>：我是企業漂綠偵探（案例檢驗與真實爭議新聞分析）</td>
+              <td>15 分鐘</td>
+            </tr>
+            <tr>
+              <td>• <strong>活動 8</strong>：我的大學四年綠色理財計畫（減法生活與複利累積）</td>
+              <td>15 分鐘</td>
+            </tr>
+            <tr style="background: rgba(5,150,105,0.15); font-weight: 800;">
+              <td colspan="3" style="text-align: right; color: #fff;">3 節課合計總時間：</td>
+              <td style="color: #34d399; font-family: var(--font-mono); font-size: 16px;">150 分鐘</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: HOMEWORK & RUBRICS ==================== -->
+    <section id="homework" class="homework-section">
+      <div class="section-head" style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px;">
+        <div class="section-title-wrap">
+          <div class="section-num-badge" style="background: linear-gradient(135deg, #0284c7, #2563eb);">三</div>
+          <div>
+            <h3 class="section-title">建議小組課堂成果學習單 (Rubrics 評分規準)</h3>
+            <p class="section-subtitle">課堂後無需撰寫冗長個人報告，每組整合輸出一份「永續財務小組綜合決策書」</p>
+          </div>
+        </div>
+        <button class="btn-emerald" onclick="window.print()">
+          <span>📄</span>
+          <span>產生/列印小組學習單</span>
+        </button>
+      </div>
+
+      <div class="rubric-grid">
+        <div class="rubric-card">
+          <div class="rubric-score">20%</div>
+          <div class="rubric-name">企業 ESG 優勢與風險分析</div>
+          <div class="rubric-desc">自選一家企業，分析 E/S/G 各項表現，提出 2 項具體佐證之風險評估。</div>
+        </div>
+        <div class="rubric-card">
+          <div class="rubric-score">25%</div>
+          <div class="rubric-name">碳費試算與減碳 NPV 報告</div>
+          <div class="rubric-desc">精確計算不同碳費下之利潤侵蝕比，並試算減碳設備之回收期與淨現值。</div>
+        </div>
+        <div class="rubric-card">
+          <div class="rubric-score">25%</div>
+          <div class="rubric-name">ESG ETF 投資配置規劃</div>
+          <div class="rubric-desc">比較 0050 與 00878 之差異，設定小組定期定額配置比例並說明論據。</div>
+        </div>
+        <div class="rubric-card">
+          <div class="rubric-score">15%</div>
+          <div class="rubric-name">漂綠案例批判辨識</div>
+          <div class="rubric-desc">找出一則國內外涉及漂綠爭議的真實案例，分析企業宣稱與質疑焦點。</div>
+        </div>
+        <div class="rubric-card">
+          <div class="rubric-score">15%</div>
+          <div class="rubric-name">大學四年綠色理財承諾</div>
+          <div class="rubric-desc">提出組員個人願意落實的節流生活行動，並以定期定額試算資產累積。</div>
+        </div>
+      </div>
+
+      <!-- Quick Interactive Workspace for Students -->
+      <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 24px;">
+        <h4 style="color: #fff; font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+          <span>✍️</span> 課堂小組在線摘要紀錄板 (可直接打字輸入後列印)
+        </h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+          <div>
+            <label style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 6px;">組別 / 組長及成員姓名</label>
+            <input type="text" placeholder="第 ___ 組：姓名 (學號)" style="width: 100%; padding: 10px 12px; border-radius: 6px; background: #0f172a; border: 1px solid var(--card-border); color: #fff; font-size: 14px;">
+          </div>
+          <div>
+            <label style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 6px;">活動 2 受評選定企業</label>
+            <input type="text" placeholder="例如：台積電 / 長榮海運" style="width: 100%; padding: 10px 12px; border-radius: 6px; background: #0f172a; border: 1px solid var(--card-border); color: #fff; font-size: 14px;">
+          </div>
+        </div>
+        <div style="margin-top: 14px;">
+          <label style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 6px;">本週大哉問核心結論：「永續是企業的負擔，還是創造長期價值的投資？」</label>
+          <textarea rows="3" placeholder="請以 100~200 字綜合今日 8 大活動之計算與分析，闡述您們小組的共同結論..." style="width: 100%; padding: 10px 12px; border-radius: 6px; background: #0f172a; border: 1px solid var(--card-border); color: #fff; font-size: 14px; resize: vertical;"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript Interaction Logic -->
+  <script>
+    // State Data
+    const COMPANY_DATA = {
+      'tsmc': {
+        name: '台積電 (TSMC)',
+        sector: '半導體製造',
+        scores: [8, 7, 9],
+        eDesc: '重大議題：用水回收率高達85%、RE100承諾2040達標、極紫外光(EUV)高耗能。',
+        sDesc: '重大議題：工程師高壓工時福利、全球攬才跨文化管理、女性主管比例提升。',
+        gDesc: '重大議題：外資持股7成以上董事會高度獨立、雙首長制無縫交接、智財機密防護。',
+        promptText: '請分析「台積電」在環境（E）、社會（S）及公司治理（G）三面向的具體表現。每個面向條列 2 項值得肯定之做法與 2 項外界質疑之處。請引用客觀第三方查證數據，不要只引用公關稿，並剖析其未來最核心之 ESG 轉型風險。'
+      },
+      'evergreen': {
+        name: '長榮海運 (Evergreen)',
+        sector: '全球貨櫃航運',
+        scores: [6, 7, 7],
+        eDesc: '重大議題：船舶重油燃料碳排、國際海事組織(IMO)減碳新規、甲醇雙燃料新船汰換。',
+        sDesc: '重大議題：船員海上安全福利、年終獎金分潤爭議、港口勞動人權。',
+        gDesc: '重大議題：家族經營持股架構變動、股東權益保障、船隊資本支出決策透明度。',
+        promptText: '請分析「長榮海運」在國際海事組織(IMO)減碳標準下的 ESG 表現，重點剖析其船舶燃料轉型（E）、船員職場福利（S）與股東治理透明度（G），提出 2 項優勢與 2 項隱憂。'
+      },
+      'seven': {
+        name: '統一超商 (7-Eleven)',
+        sector: '綜合零售通路',
+        scores: [7, 8, 8],
+        eDesc: '重大議題：鮮食即期減廢(i珍食折價)、全台門市節能認證、一次性塑膠包材減量。',
+        sDesc: '重大議題：加盟主夥伴利益分潤、超商門市店員職場安全、弱勢友善門市。',
+        gDesc: '重大議題：食品安全溯源監管委員會、永續委員會獨立運作、誠信經營評鑑。',
+        promptText: '請分析「統一超商」如何透過 i珍食即期品折扣解決食物浪費（E）、超商加盟勞動權益（S）與食安溯源治理（G），提出客觀優劣勢各 2 項。'
+      },
+      'starbucks': {
+        name: '星巴克 (Starbucks)',
+        sector: '跨國餐飲連鎖',
+        scores: [7, 6, 8],
+        eDesc: '重大議題：自備杯優惠折抵、循環杯租借系統、產地水資源與廢棄咖啡渣堆肥。',
+        sDesc: '重大議題：咖啡豆公平貿易認證(C.A.F.E.)、歐美門市工會組建勞動爭議。',
+        gDesc: '重大議題：跨國供應鏈採購倫理審計、反賄賂政策、高管薪酬與ESG指標連動。',
+        promptText: '請分析「星巴克」在全球推廣循環杯之減廢成效（E）、海外門市工會勞資關係爭議（S）與公平貿易咖啡豆採購政策（G），指出其最具爭議之 ESG 痛點。'
+      },
+      'nike': {
+        name: 'Nike',
+        sector: '運動用品製造',
+        scores: [8, 5, 8],
+        eDesc: '重大議題：Move to Zero 循環鞋款再生材料、低碳染整技術、物流運輸碳足跡。',
+        sDesc: '重大議題：東南亞代工廠供應鏈勞工人權、最低工資標準、童工嚴格稽核。',
+        gDesc: '重大議題：供應商黑名單退出機制、公開審計工廠名單、股東利益衝突控管。',
+        promptText: '請分析「Nike」在循環再生材料科技（E）、跨國代工廠勞工人權與薪資透明度（S）及供應商管理治理（G）之表現，著重檢視其供應鏈人權監督機制。'
+      },
+      'cathay': {
+        name: '國泰金控 (Cathay)',
+        sector: '金融與保險業',
+        scores: [8, 8, 9],
+        eDesc: '重大議題：自身營運全面轉綠電、赤道原則責任授信審查、排除高碳排煤礦融資。',
+        sDesc: '重大議題：微型保險推廣、偏鄉普惠金融、金融消費者保護與友善高齡化。',
+        gDesc: '重大議題：責任投資原則(PRI)全面落實、氣候風險壓力測試、董事會性別多元化。',
+        promptText: '請分析「國泰金控」作為台灣永續金融領導機構，在綠色授信與責任投資（E/G）方面的標準，以及如何利用資本力量迫使被投資企業實施減碳。'
+      }
+    };
+
+    let currentCompany = 'tsmc';
+
+    // Activity 1: Willingness to Pay
+    function updateAct1() {
+      const premium = parseInt(document.getElementById('act1_slider').value);
+      document.getElementById('act1_premium_val').textContent = `+${premium} 元`;
+      
+      const maxPrice = 399 + premium;
+      document.getElementById('act1_max_price').textContent = `${maxPrice} 元`;
+      
+      const rate = ((premium / 399) * 100).toFixed(1);
+      document.getElementById('act1_premium_rate').textContent = `+${rate}%`;
+      
+      const msgBox = document.getElementById('act1_status_msg');
+      if (premium >= 200) {
+        msgBox.style.background = 'rgba(16, 185, 129, 0.15)';
+        msgBox.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+        msgBox.style.color = '#6ee7b7';
+        msgBox.innerHTML = `🎉 <strong>您的願付溢價為 +${premium} 元 (最高願付 ${maxPrice} 元)</strong>！足以涵蓋商品 B 的 599 元售價！在市場中您具有高度綠色消費偏好，願意用實際金錢支持永續認證！`;
+      } else {
+        msgBox.style.background = 'rgba(239, 68, 68, 0.15)';
+        msgBox.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+        msgBox.style.color = '#fca5a5';
+        msgBox.innerHTML = `⚠️ <strong>永續商品 B 售價 599 元 (高出 200 元)</strong>，超過了您的最高願付價格 ${maxPrice} 元！在市場中您仍會選擇購買一般商品 A。這代表該企業若想打入主流市場，必須透過技術創新降低生產成本！`;
+      }
+    }
+
+    // Activity 2: ESG Radar & Scoring
+    function selectCompany(key, btn) {
+      currentCompany = key;
+      document.querySelectorAll('.ent-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+
+      const data = COMPANY_DATA[key];
+      document.getElementById('act2_comp_title').textContent = `${data.name} ‧ ESG 評分表`;
+      document.getElementById('act2_comp_sector').textContent = data.sector;
+      document.getElementById('act2_focus_e').textContent = data.eDesc;
+      document.getElementById('act2_focus_s').textContent = data.sDesc;
+      document.getElementById('act2_focus_g').textContent = data.gDesc;
+      document.getElementById('aiPromptContent').textContent = data.promptText;
+
+      document.getElementById('act2_slider_e').value = data.scores[0];
+      document.getElementById('act2_slider_s').value = data.scores[1];
+      document.getElementById('act2_slider_g').value = data.scores[2];
+
+      updateAct2();
+    }
+
+    function updateAct2() {
+      const e = parseInt(document.getElementById('act2_slider_e').value);
+      const s = parseInt(document.getElementById('act2_slider_s').value);
+      const g = parseInt(document.getElementById('act2_slider_g').value);
+
+      document.getElementById('act2_score_e_val').textContent = `${e} / 10`;
+      document.getElementById('act2_score_s_val').textContent = `${s} / 10`;
+      document.getElementById('act2_score_g_val').textContent = `${g} / 10`;
+
+      // Update Radar SVG
+      // Center: (110, 100). E top: (110, 25) length 75. S right-down: (195, 160) dx=85, dy=60. G left-down: (25, 160) dx=-85, dy=60.
+      const ex = 110;
+      const ey = 100 - (75 * (e / 10));
+
+      const sx = 110 + (85 * (s / 10));
+      const sy = 100 + (60 * (s / 10));
+
+      const gx = 110 - (85 * (g / 10));
+      const gy = 100 + (60 * (g / 10));
+
+      document.getElementById('radarPolygon').setAttribute('points', `${ex},${ey} ${sx},${sy} ${gx},${gy}`);
+
+      const totalPct = (((e + s + g) / 30) * 100).toFixed(1);
+      document.getElementById('act2_total_score').textContent = totalPct;
+
+      const badge = document.getElementById('act2_grade_badge');
+      if (totalPct >= 80) {
+        badge.textContent = '🏅 領先級 (Leader)';
+        badge.style.background = 'rgba(16,185,129,0.2)';
+        badge.style.color = '#34d399';
+      } else if (totalPct >= 60) {
+        badge.textContent = '🥈 平均級 (Average)';
+        badge.style.background = 'rgba(251,191,36,0.2)';
+        badge.style.color = '#fbbf24';
+      } else {
+        badge.textContent = '⚠️ 落後級 (Laggard)';
+        badge.style.background = 'rgba(239,68,68,0.2)';
+        badge.style.color = '#f87171';
+      }
+    }
+
+    function copyAiPrompt() {
+      const text = document.getElementById('aiPromptContent').textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        alert('✅ 已成功複製 AI 提示詞！您可以直接貼到 ChatGPT 或 Gemini 中開始研究該企業。');
+      }).catch(() => {
+        alert('請手動選取並複製文字框中的提示詞。');
+      });
+    }
+
+    // Activity 3: Carbon Fee
+    function updateAct3() {
+      const rate = parseInt(document.getElementById('act3_slider').value);
+      document.getElementById('act3_rate_val').textContent = `${rate} 元 / 噸`;
+
+      // Company A: 30,000 tons, profit 30,000,000
+      const feeA = (30000 * rate) / 10000;
+      const ratioA = ((feeA / 3000) * 100).toFixed(1);
+      document.getElementById('act3_fee_a').textContent = `${Math.round(feeA).toLocaleString()} 萬元`;
+      document.getElementById('act3_ratio_a').textContent = `${ratioA}%`;
+
+      // Company B: 80,000 tons, profit 80,000,000
+      const feeB = (80000 * rate) / 10000;
+      const ratioB = ((feeB / 8000) * 100).toFixed(1);
+      document.getElementById('act3_fee_b').textContent = `${Math.round(feeB).toLocaleString()} 萬元`;
+      document.getElementById('act3_ratio_b').textContent = `${ratioB}%`;
+
+      // Company C: 150,000 tons, profit 120,000,000
+      const feeC = (150000 * rate) / 10000;
+      const ratioC = ((feeC / 12000) * 100).toFixed(1);
+      document.getElementById('act3_fee_c').textContent = `${Math.round(feeC).toLocaleString()} 萬元`;
+      document.getElementById('act3_ratio_c').textContent = `${ratioC}%`;
+    }
+
+    // Activity 4: Abatement NPV & Payback
+    function updateAct4() {
+      const capex = parseInt(document.getElementById('act4_slider_capex').value);
+      const abate = parseInt(document.getElementById('act4_slider_abate').value);
+      const price = parseInt(document.getElementById('act4_slider_price').value);
+      const discount = parseFloat(document.getElementById('act4_slider_discount').value);
+
+      document.getElementById('act4_capex_val').textContent = `${capex.toLocaleString()} 萬元`;
+      document.getElementById('act4_abate_val').textContent = `${abate.toLocaleString()} 噸 / 年`;
+      document.getElementById('act4_price_val').textContent = `${price} 元 / 噸`;
+      document.getElementById('act4_discount_val').textContent = `${discount.toFixed(1)} %`;
+
+      // Annual savings from carbon fee
+      const carbonSave = (abate * price) / 10000;
+      document.getElementById('act4_annual_carbon_save').textContent = `${Math.round(carbonSave)} 萬元`;
+
+      // Net annual cash flow = carbonSave + 200 (electricity) - 50 (maintenance)
+      const annualNet = carbonSave + 150;
+      document.getElementById('act4_annual_net_cash').textContent = `${Math.round(annualNet)} 萬元`;
+
+      // Simple payback period
+      const payback = (capex / annualNet).toFixed(2);
+      document.getElementById('act4_payback_years').textContent = `${payback} 年`;
+
+      // NPV for 10 years
+      const r = discount / 100;
+      const annuityFactor = (r === 0) ? 10 : (1 - Math.pow(1 + r, -10)) / r;
+      const npv = Math.round(annualNet * annuityFactor - capex);
+
+      const npvEl = document.getElementById('act4_npv_val');
+      const decisionEl = document.getElementById('act4_decision_box');
+
+      if (npv >= 0) {
+        npvEl.textContent = `+${npv.toLocaleString()} 萬元`;
+        npvEl.className = 'kpi-val success';
+        decisionEl.style.background = 'rgba(16, 185, 129, 0.15)';
+        decisionEl.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+        decisionEl.style.color = '#6ee7b7';
+        decisionEl.innerHTML = `<strong>✅ 財務評估結論：具備經濟可行性 (Pass)！</strong><br>10 年現金流折現後 NPV 高達 +${npv} 萬元，簡單回收期約 ${payback} 年（遠低於 10 年），該項節能減碳投資完全具備商業獲利合理性！`;
+      } else {
+        npvEl.textContent = `${npv.toLocaleString()} 萬元`;
+        npvEl.className = 'kpi-val danger';
+        decisionEl.style.background = 'rgba(239, 68, 68, 0.15)';
+        decisionEl.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+        decisionEl.style.color = '#fca5a5';
+        decisionEl.innerHTML = `<strong>❌ 財務評估結論：現況下不具商業可行性 (Fail)！</strong><br>NPV 為負數 (${npv} 萬元)，簡單回收期高達 ${payback} 年！建議：可透過向政府申請綠色設備補助、或等待碳費費率調高，使現金流轉正！`;
+      }
+    }
+
+    // Activity 6: Portfolio & ETF
+    function updateAct6() {
+      const budget = parseInt(document.getElementById('act6_slider_budget').value);
+      const ratio50 = parseInt(document.getElementById('act6_slider_ratio').value);
+      const ratio878 = 100 - ratio50;
+      const years = parseInt(document.getElementById('act6_slider_years').value);
+
+      document.getElementById('act6_budget_val').textContent = `${budget.toLocaleString()} 元`;
+      document.getElementById('act6_ratio_0050').textContent = `${ratio50}%`;
+      document.getElementById('act6_ratio_878').textContent = `${ratio878}%`;
+      document.getElementById('act6_years_val').textContent = `${years} 年`;
+
+      // Assumptions: 0050 = 8.0%, 00878 = 6.5%
+      const retWeight = ((ratio50 * 8.0 + ratio878 * 6.5) / 100);
+      document.getElementById('act6_expected_ret').textContent = `${retWeight.toFixed(2)}%`;
+
+      const totalPrincipal = budget * 12 * years;
+      document.getElementById('act6_total_principal').textContent = `${totalPrincipal.toLocaleString()} 元`;
+
+      // Monthly compounding
+      const mr = Math.pow(1 + retWeight / 100, 1 / 12) - 1;
+      const totalMonths = years * 12;
+      const fv = (mr === 0) ? totalPrincipal : budget * (Math.pow(1 + mr, totalMonths) - 1) / mr;
+
+      const futureVal = Math.round(fv);
+      const profit = futureVal - totalPrincipal;
+
+      document.getElementById('act6_future_val').textContent = `${futureVal.toLocaleString()} 元`;
+      document.getElementById('act6_total_profit').textContent = `+${profit.toLocaleString()} 元`;
+    }
+
+    // Activity 7: Greenwashing Detective Quiz
+    const QUIZ_ANSWERS = {
+      0: { correct: 'risk', why: '⚠️ 典型漂綠！未標示原料細節、缺乏可驗證之第三方國際堆肥認證標章，且末端未建立堆肥回收管道，多屬公關宣傳話術。' },
+      1: { correct: 'credible', why: '✅ 資訊透明客觀！清楚交代基準年、劃定範疇1至3，並附上合格法人出具之ISO/第三方查證聲明書與字號。' },
+      2: { correct: 'risk', why: '🚨 重大金融投資警訊！宣稱高達 15% 保本保息且零風險，符合常見金融騙局特徵；且碳權市場具高波動度，絕不可能保證收益。' },
+      3: { correct: 'risk', why: '⚠️ 爭議抵換！航空公司未在本業實質提高用油效率或引進SAF生質燃料，僅廉價購買遠方林業抵減，常被國際評為「洗白」。' },
+      4: { correct: 'credible', why: '✅ 實質減碳作為！屋頂實體太陽能光電併網，每度電發電量具備台電與能源署即時監理數據，可查證性極高。' }
+    };
+
+    let userScores = {};
+
+    function submitQuiz(qIdx, choice) {
+      userScores[qIdx] = choice;
+      const card = document.getElementById(`qcard_${qIdx}`);
+      const fb = document.getElementById(`qfb_${qIdx}`);
+      const ansInfo = QUIZ_ANSWERS[qIdx];
+
+      // button highlights
+      const buttons = card.querySelectorAll('.quiz-btn');
+      buttons[0].className = 'quiz-btn' + (choice === 'credible' ? ' selected-credible' : '');
+      buttons[1].className = 'quiz-btn' + (choice === 'risk' ? ' selected-risk' : '');
+
+      fb.className = 'quiz-feedback show';
+      if (choice === ansInfo.correct) {
+        card.className = 'quiz-card answered-correct';
+        fb.className = 'quiz-feedback show correct';
+        fb.innerHTML = `<strong>🎉 答對了！</strong> ${ansInfo.why}`;
+      } else {
+        card.className = 'quiz-card answered-wrong';
+        fb.className = 'quiz-feedback show wrong';
+        fb.innerHTML = `<strong>❌ 判斷有誤！</strong> ${ansInfo.why}`;
+      }
+
+      checkQuizComplete();
+    }
+
+    function checkQuizComplete() {
+      const keys = Object.keys(userScores);
+      if (keys.length === 5) {
+        let correctCount = 0;
+        keys.forEach(k => {
+          if (userScores[k] === QUIZ_ANSWERS[k].correct) correctCount++;
+        });
+        const finalScore = correctCount * 20;
+
+        const summary = document.getElementById('quizSummaryCard');
+        summary.style.display = 'block';
+        document.getElementById('quizScoreVal').textContent = `${finalScore} / 100`;
+
+        const feedback = document.getElementById('quizScoreFeedback');
+        if (finalScore >= 80) {
+          feedback.textContent = '🌟 太厲害了！您具備敏銳的企業漂綠偵探眼光，能精準洞察公關話術與綠色金融投資風險！';
+        } else {
+          feedback.textContent = '💡 仍有進步空間！切記：審視永續資訊務必把握「第三方驗證」、「具體數據範疇」與「保證高獲利警訊」三大法寶！';
+        }
+      }
+    }
+
+    function resetQuiz() {
+      userScores = {};
+      document.querySelectorAll('.quiz-card').forEach(c => {
+        c.className = 'quiz-card';
+        c.querySelectorAll('.quiz-btn').forEach(b => b.className = 'quiz-btn');
+        const fb = c.querySelector('.quiz-feedback');
+        fb.className = 'quiz-feedback';
+        fb.innerHTML = '';
+      });
+      document.getElementById('quizSummaryCard').style.display = 'none';
+    }
+
+    // Activity 8: Green Lifestyle & Student Budget
+    const HABIT_SAVINGS = [400, 100, 500, 600, 300, 200];
+    let habitChecked = [true, true, false, false, false, false];
+
+    function toggleHabit(idx, el, ev) {
+      if (ev && ev.target && ev.target.type === 'checkbox') {
+        habitChecked[idx] = ev.target.checked;
+      } else {
+        habitChecked[idx] = !habitChecked[idx];
+        const cb = el.querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = habitChecked[idx];
+      }
+      el.className = 'habit-item' + (habitChecked[idx] ? ' checked' : '');
+      updateAct8();
+    }
+
+    function updateAct8() {
+      let monthlyTotal = 0;
+      habitChecked.forEach((chk, i) => {
+        if (chk) monthlyTotal += HABIT_SAVINGS[i];
+      });
+
+      document.getElementById('act8_monthly_save').textContent = `${monthlyTotal.toLocaleString()} 元 / 月`;
+
+      const ret = parseFloat(document.getElementById('act8_slider_ret').value);
+      document.getElementById('act8_ret_val').textContent = `${ret.toFixed(1)} %`;
+
+      const months = 48; // 4 years
+      const principal = monthlyTotal * months;
+      document.getElementById('act8_principal_4y').textContent = `${principal.toLocaleString()} 元`;
+
+      const mr = Math.pow(1 + ret / 100, 1 / 12) - 1;
+      const fv = (mr === 0 || monthlyTotal === 0) ? principal : monthlyTotal * (Math.pow(1 + mr, months) - 1) / mr;
+
+      const finalVal = Math.round(fv);
+      const profit = finalVal - principal;
+
+      document.getElementById('act8_profit_4y').textContent = `+${profit.toLocaleString()} 元`;
+      document.getElementById('act8_future_4y').textContent = `${finalVal.toLocaleString()} 元`;
+    }
+
+    // Initialize all calculators on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAct1();
+      updateAct2();
+      updateAct3();
+      updateAct4();
+      updateAct6();
+      updateAct8();
+    });
+  </script>
+</body>
+</html>
