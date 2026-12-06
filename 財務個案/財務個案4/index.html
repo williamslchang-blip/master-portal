@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>財務個案4｜Piepkorn Manufacturing：營運資金管理、現金預算與短期財務規劃 - 互動教學簡報網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            hbs: { crimson: '#A51C30', dark: '#7A1222', light: '#FDECEF' },
+            brand: {
+              50: '#F0F5FA', 100: '#E1EBF5', 500: '#1B365D',
+              600: '#142947', 700: '#0E1D33', 800: '#0A1526', 900: '#060D17',
+            },
+            accent: { 400: '#F59E0B', 500: '#D97706', 600: '#B45309' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fadeIn { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .slide-card { max-width: 1120px; width: 100%; animation: fadeIn 0.3s ease-out; }
+    .tab-active-case { background: linear-gradient(135deg, #1B365D, #0E1D33) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(27,54,93,0.4); }
+    .tab-active-tn { background: linear-gradient(135deg, #0f766e, #115e59) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(15,118,110,0.4); }
+    .tab-active-sm { background: linear-gradient(135deg, #A51C30, #7A1222) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(165,28,48,0.4); }
+    @media print {
+      header, footer, #timer-modal, #presentation-overlay, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .pillar-section { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col">
+
+  <!-- TOP STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md text-slate-900 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Left Branding -->
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 via-sky-700 to-indigo-900 flex items-center justify-center shadow-md shadow-sky-100 ring-2 ring-slate-100">
+            <i class="fa-solid fa-boxes-stacked text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">HBS Case Method ‧ 營運資金管理</span>
+              <span class="text-xs text-slate-500 hidden md:inline font-mono">HBS-FIN-11501-C04</span>
+            </div>
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+              財務個案(四)：Piepkorn Manufacturing
+              <span class="text-xs text-slate-500 font-normal hidden xl:inline">｜現金預算表、短期融資調度與現金轉換週期</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Center 3-Pillar Switcher -->
+        <div class="hidden lg:flex items-center space-x-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+          <button id="nav-btn-case" onclick="switchPillar('case')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center gap-2 tab-active-case">
+            <i class="fa-solid fa-book-open"></i> 區塊一：個案內容
+          </button>
+          <button id="nav-btn-tn" onclick="switchPillar('tn')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2">
+            <i class="fa-solid fa-chalkboard-user"></i> 區塊二：教學指引
+          </button>
+          <button id="nav-btn-sm" onclick="switchPillar('sm')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2">
+            <i class="fa-solid fa-calculator"></i> 區塊三：個案解析與試算
+          </button>
+        </div>
+
+        <!-- Right Quick Controls -->
+        <div class="flex items-center space-x-2 sm:space-x-2.5">
+          <button onclick="toggleTimerModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-300 shadow-xs transition" title="90分鐘/180分鐘課堂計時器">
+            <i class="fa-solid fa-stopwatch text-amber-500"></i>
+            <span id="timer-display-mini" class="font-mono text-amber-600 font-bold">90:00</span>
+          </button>
+
+          <!-- Resource Dropdown Menu -->
+          <div class="relative" id="resource-menu-container">
+            <button onclick="toggleResourceMenu()" id="resource-menu-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-slate-900 to-brand-700 hover:from-slate-800 hover:to-brand-600 text-white font-extrabold text-xs shadow-sm transition transform active:scale-95">
+              <i class="fa-solid fa-layer-group text-amber-300"></i>
+              <span>教材與模型選單</span>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200" id="resource-menu-chevron"></i>
+            </button>
+            <div id="resource-menu-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 animate-fadeIn space-y-1">
+              <button onclick="openPresentationMode(1); toggleResourceMenu();" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/70 hover:bg-amber-100/90 transition group">
+                <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-tv text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-amber-900">全螢幕簡報</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-200 text-amber-800 font-bold">28頁 PPT</span></div>
+                  <p class="text-[11px] text-amber-800/80 truncate">哈佛個案標準課堂投影片播放</p>
+                </div>
+              </button>
+              <a href="PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/90 border border-emerald-200 transition group">
+                <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-emerald-900">理論講義</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-800 font-bold">14大章節</span></div>
+                  <p class="text-[11px] text-emerald-700/90 truncate">營運資金、CCC與現金預算強化版</p>
+                </div>
+              </a>
+              <a href="財務個案4_Piepkorn_Manufacturing_互動式財務模型.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100/90 border border-blue-200 transition group">
+                <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-calculator text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-blue-900">財務模型</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-200 text-blue-800 font-bold">即時模擬</span></div>
+                  <p class="text-[11px] text-blue-700/90 truncate">動態滑桿與原紙通膨壓力測試</p>
+                </div>
+              </a>
+              <a href="個案四解析.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100/90 border border-purple-200 transition group">
+                <div class="w-9 h-9 rounded-lg bg-purple-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-file-waveform text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-purple-900">個案解析講義</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-200 text-purple-800 font-bold">網頁/Word</span></div>
+                  <p class="text-[11px] text-purple-700/90 truncate">四大問題完整數學推導與備忘錄</p>
+                </div>
+              </a>
+              <a href="財務個案4_Piepkorn_Manufacturing_完整解析財務模型.xlsx" download onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition group">
+                <div class="w-9 h-9 rounded-lg bg-slate-700 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-file-excel text-sm text-emerald-400"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-800">下載 Excel 模型</span><span class="text-[10px] font-mono text-slate-500">.XLSX</span></div>
+                  <p class="text-[11px] text-slate-500 truncate">6大工作表動態連動精算底稿</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Pillar Switcher -->
+      <div class="flex lg:hidden items-center justify-center space-x-1 pb-3">
+        <button onclick="switchPillar('case')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-500 text-white">個案內容</button>
+        <button onclick="switchPillar('tn')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white">教學指引</button>
+        <button onclick="switchPillar('sm')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-hbs-crimson text-white">個案解析</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- ============================================================== -->
+    <!-- PILLAR 1: 個案內容                                              -->
+    <!-- ============================================================== -->
+    <div id="pillar-case" class="pillar-section space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-indigo-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-700/50">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/40 border border-brand-400/40 text-sky-200 text-xs font-bold mb-4">
+          <i class="fa-solid fa-crown text-amber-400"></i> 哈佛商學院風格個案教材 ‧ 文件編號 HBS-FIN-11501-C04
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
+          Piepkorn Manufacturing：<br class="hidden sm:inline">營運資金管理、現金預算與短期財務規劃
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed mb-6">
+          告別辦公桌下的「兩個鞋盒」！面對第四季高達 $200,000 美元的德國高精度自動紙箱折疊設備資本支出，以及大客戶延帳與供應商催款的雙向夾擊，新任專案財務經理必須建立科學現代化的滾動式現金預算與短期調度系統！
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono pt-4 border-t border-slate-700/60">
+          <div><span class="text-slate-400">全年預估營收：</span><strong class="text-white">$3,702,000</strong></div>
+          <div><span class="text-slate-400">Q1 期初現金：</span><strong class="text-white">$120,000</strong></div>
+          <div><span class="text-slate-400">目標安全現金：</span><strong class="text-amber-300">$100,000</strong></div>
+          <div><span class="text-slate-400">Q4 德國設備：</span><strong class="text-emerald-400">$200,000</strong></div>
+        </div>
+      </div>
+
+      <!-- Narrative & Quotes -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-box-open text-brand-500"></i> 決策場景：「兩個鞋盒」的成長陣痛與 Q4 設備交期倒數
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+            <div class="flex items-center justify-between text-amber-900 font-bold text-xs uppercase tracking-wider">
+              <span>創辦人的實業焦慮</span><span class="text-amber-600">鞋盒記帳時代</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+              「我桌下兩個鞋盒裝滿發票與請款單。明明訂單破 370 萬美元、帳面賺大錢，為何有些月份差點發不出工資，有些月份又放一堆零息現金睡覺？第四季還要一口氣付給德國原廠 20 萬美元買折疊機，請幫我算出到底夠不夠用！」
+            </p>
+            <div class="text-right text-xs font-bold text-amber-900">— 蓋瑞·皮普康（Gary Piepkorn），創辦人兼總經理</div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between text-emerald-900 font-bold text-xs uppercase tracking-wider">
+              <span>專案財務經理的科學處方</span><span class="text-emerald-600">現金預算與自動掃描</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+              「製造業採購領先銷貨整整一季，應收 45 天、應付 53 天。我們必須立即建立四季度滾動現金預算表與自動資金掃描（Cash Sweep）機制——既要防範 Q4 資本支出斷鏈風險，更要把閒置資金投入貨幣市場賺取 4.06% 年化收益！」
+            </p>
+            <div class="text-right text-xs font-bold text-emerald-900">— 專案財務經理（新成立財務部負責人）</div>
+          </div>
+        </div>
+
+        <!-- Exhibit 1: Sales & Purchases -->
+        <div class="space-y-3 pt-4">
+          <h4 class="font-bold text-slate-800 text-sm">個案附表一（Exhibit 1）：各季度銷售額預測與原物料採購預估表</h4>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200 rounded-lg">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr>
+                  <th class="px-4 py-2.5 text-left">季度 (Quarter)</th>
+                  <th class="px-4 py-2.5 text-right">銷售額預測 (Sales)</th>
+                  <th class="px-4 py-2.5 text-right">原物料採購預估 (Purchases)</th>
+                  <th class="px-4 py-2.5 text-left">備料邏輯說明</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="px-4 py-2 font-sans">前一年度 Q4 (歷史值)</td><td class="px-4 py-2 text-right">$800,000</td><td class="px-4 py-2 text-right">$431,750</td><td class="px-4 py-2 font-sans">本年 Q1 預估銷售之 50%</td></tr>
+                <tr class="bg-slate-50"><td class="px-4 py-2 font-sans font-bold">第一季 (Q1)</td><td class="px-4 py-2 text-right">$863,500</td><td class="px-4 py-2 text-right">$459,250</td><td class="px-4 py-2 font-sans">本年 Q2 預估銷售之 50%</td></tr>
+                <tr><td class="px-4 py-2 font-sans font-bold">第二季 (Q2)</td><td class="px-4 py-2 text-right">$918,500</td><td class="px-4 py-2 text-right">$498,000</td><td class="px-4 py-2 font-sans">本年 Q3 預估銷售之 50%</td></tr>
+                <tr class="bg-slate-50"><td class="px-4 py-2 font-sans font-bold">第三季 (Q3)</td><td class="px-4 py-2 text-right">$996,000</td><td class="px-4 py-2 text-right">$462,000</td><td class="px-4 py-2 font-sans">本年 Q4 預估銷售之 50%</td></tr>
+                <tr><td class="px-4 py-2 font-sans font-bold">第四季 (Q4)</td><td class="px-4 py-2 text-right">$924,000</td><td class="px-4 py-2 text-right">$440,000</td><td class="px-4 py-2 font-sans">次年 Q1 預估銷售之 50%</td></tr>
+                <tr class="bg-slate-50"><td class="px-4 py-2 font-sans">次年第一季 (Q1 Next)</td><td class="px-4 py-2 text-right">$880,000</td><td class="px-4 py-2 text-right">—</td><td class="px-4 py-2 font-sans">用於推算本年 Q4 原物料備料</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Exhibit 2: Policies -->
+        <div class="space-y-3 pt-2">
+          <h4 class="font-bold text-slate-800 text-sm">個案附表二（Exhibit 2）：營運資金與現金流政策參數</h4>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200 rounded-lg">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr><th class="px-4 py-2.5 text-left">政策項目</th><th class="px-4 py-2.5 text-center">基準數值 / 規律</th><th class="px-4 py-2.5 text-left">財務運作機制</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="px-4 py-2 font-medium">應收帳款收款 (A/R)</td><td class="px-4 py-2 text-center font-mono">當季 50%，次季 50%</td><td class="px-4 py-2">平均收款天數 DSO ≈ 45 天</td></tr>
+                <tr class="bg-slate-50"><td class="px-4 py-2 font-medium">原料採購付款 (A/P)</td><td class="px-4 py-2 text-center font-mono">當季 40%，次季 60%</td><td class="px-4 py-2">供應商平均賒銷天數 DPO ≈ 53–54 天</td></tr>
+                <tr><td class="px-4 py-2 font-medium">工資與營業費用</td><td class="px-4 py-2 text-center font-mono">當季銷售之 20.0%</td><td class="px-4 py-2">隨銷量變動，當季全額付現</td></tr>
+                <tr class="bg-slate-50"><td class="px-4 py-2 font-medium">長期借款固定利息</td><td class="px-4 py-2 text-center font-mono">每季固定 $10,500</td><td class="px-4 py-2">各季末固定支付（全年 $42,000）</td></tr>
+                <tr><td class="px-4 py-2 font-medium">重大資本支出 (CapEx)</td><td class="px-4 py-2 text-center font-mono text-rose-700 font-bold">Q4 支付 $200,000</td><td class="px-4 py-2">引進德國高精度自動折疊設備</td></tr>
+                <tr class="bg-slate-50"><td class="px-4 py-2 font-medium">期初現金 / 目標安全現金</td><td class="px-4 py-2 text-center font-mono">$120,000 / $100,000</td><td class="px-4 py-2">維持營運安全防線與自動資金掃描門檻</td></tr>
+                <tr><td class="px-4 py-2 font-medium">短期借款 / 短期投資利率</td><td class="px-4 py-2 text-center font-mono text-emerald-700 font-bold">借 1.5%/季 ｜ 投 1.0%/季</td><td class="px-4 py-2">借款 APR 6.0% (EAR 6.14%)；投資 APR 4.0% (EAR 4.06%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Discussion Questions -->
+        <div class="space-y-4 pt-4 border-t border-slate-200">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-question text-brand-500"></i> 個案四大核心研討問題（Discussion Questions）
+          </h4>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題一（現金預算表編制）：</strong>編制未來四季度（Q1–Q4）現金預算表，精算各季現金流入、流出總額與本業淨現金流。</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題二（短期融資與投資調度）：</strong>結合期初 $120,000 與目標 $100,000 現金政策，編制完整短期調度計劃表，判定多餘／赤字、利息收支與累計投資／借款餘額。</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題三（敏感度分析）：</strong>若將目標最低現金餘額由 $100,000 調降至 $80,000，對高峰借款與累計利息有何量化影響？利弊權衡為何？</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題四（商業信用政策與 CCC 優化）：</strong>面對大客戶要求延帳至 60 天、供應商催款與 Q4 設備支出，從現金轉換週期（CCC）、現金折扣、融資租賃與 ERP 轉型提出全面建議。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- PILLAR 2: 教學指引                                              -->
+    <!-- ============================================================== -->
+    <div id="pillar-tn" class="pillar-section hidden space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-teal-900 to-emerald-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-teal-800">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/30 border border-teal-400/40 text-teal-200 text-xs font-bold mb-4">
+          <i class="fa-solid fa-graduation-cap text-amber-300"></i> 哈佛商學院個案教學指引 ‧ 文件編號 HBS-FIN-11501-TN04
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">《Piepkorn Manufacturing》教學指引與課堂規劃</h2>
+        <p class="text-sm sm:text-base text-teal-100 max-w-3xl leading-relaxed">
+          專為商管學院 MBA、EMBA 及公司財務管理課程設計。提供 90/180 分鐘五幕節奏規劃、黑板板書四象限（Board Plan）、四大認知盲點破題秘笈與經典文獻錨點。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-bullseye text-teal-600"></i> 五大核心教學目標（Pedagogical Objectives）
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200"><strong class="text-teal-900 block mb-1">1. 精通滾動式季度現金預算表編制</strong>熟練掌握提前一季採購基準、收付款時間差與跨年度前期 Q4 尾款銜接。</div>
+          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200"><strong class="text-teal-900 block mb-1">2. 體會會計獲利與流動清償力背離</strong>理解高成長製造業如何因營運資金海綿效應與大額 CapEx 面臨黑字倒閉隱憂。</div>
+          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200"><strong class="text-teal-900 block mb-1">3. 掌握自動資金掃描與複利調度</strong>從直覺恐懼翻轉為數據真相：全年零短借反累積 $837k 貨幣市場投資！</div>
+          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200"><strong class="text-teal-900 block mb-1">4. 建立最適安全現金權衡與壓力測試</strong>量化 $100k vs. $80k 的非對稱風險收益，並測試原紙暴漲下的借貸臨界點。</div>
+          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200 md:col-span-2"><strong class="text-teal-900 block mb-1">5. 運用 CCC、現金折扣 EAR 與融資租賃升級治理</strong>以 1/15 net 45（EAR 13.01%）、5 年設備租賃（$11.6k/季）與雲端 ERP 徹底終結鞋盒時代。</div>
+        </div>
+
+        <!-- Board Plan -->
+        <div class="space-y-3 pt-6 border-t border-slate-200">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-chalkboard text-teal-600"></i> 黑板板書四象限規劃圖（Board Plan）
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+            <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+              <span class="text-amber-400 font-bold block">【板書第一區：營運規則與時間軸】</span>
+              <p>• 銷貨 $3.702M (前年Q4 $800k；次年Q1 $880k)<br>• 採購 = 次季銷貨×50% ； A/R 50/50 (45d) ； A/P 40/60 (53-54d)<br>• 工資 20% ； 固定息 $10.5k/季 ； Q4 德國設備 $200k</p>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+              <span class="text-sky-400 font-bold block">【板書第二區：Q1–Q4 現金預算表】</span>
+              <p>• 收現：$831.75k / $891k / $957.25k / $960k (合計 $3.640M)<br>• 流出：$625.95k / $668.95k / $693.3k / $848.5k (合計 $2.837M)<br>• 淨現金流：+$205.8k / +$222.05k / +$263.95k / +$111.5k (合計 +$803.3k)</p>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+              <span class="text-emerald-400 font-bold block">【板書第三區：短期財務調度與驚喜反轉】</span>
+              <p>• 期初 $120k → 目標 $100k → Q1–Q4 皆為現金多餘！<br>• 累計短投：$225.8k → $450.1k → $718.6k → $837.2k<br>• 高峰借款 = $0！全年短投利息 = +$13,945！</p>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+              <span class="text-purple-400 font-bold block">【板書第四區：敏感度權衡與 CCC 優化】</span>
+              <p>• $100k→$80k：本年僅多賺 $606.02 (穩態 $812/年)，安全墊少 20% → 否決！<br>• 壓力測試 (原料75% + DSO 60d)：反轉借款 $125k！<br>• 四大策略：1/15 net 45 ｜ 守住 DPO ｜ 5年租賃 ｜ ERP 帳齡</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- PILLAR 3: 個案解析與試算                                        -->
+    <!-- ============================================================== -->
+    <div id="pillar-sm" class="pillar-section hidden space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-hbs-dark to-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-red-900">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hbs-crimson/50 border border-red-400/40 text-red-100 text-xs font-bold mb-4">
+          <i class="fa-solid fa-calculator text-amber-300"></i> 哈佛商學院個案解析手冊 ‧ 文件編號 HBS-FIN-11501-SM04
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">《Piepkorn Manufacturing》個案解析與量化精算</h2>
+        <p class="text-sm sm:text-base text-red-100 max-w-3xl leading-relaxed">
+          完整呈現財務決策備忘錄、四季度現金預算表、短期融資與投資自動調度計劃、目標現金 $100k vs. $80k 敏感度對比與 CCC 優化藍圖。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center justify-between flex-wrap gap-2">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-table-list text-hbs-crimson"></i> 基準現金預算與短期調度全景彙總表</span>
+          <a href="個案四解析.html" class="text-xs font-bold text-hbs-crimson hover:underline flex items-center gap-1">
+            閱讀完整解析講義網頁版 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </h3>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200 rounded-lg">
+            <thead class="bg-brand-500 text-white font-bold">
+              <tr>
+                <th class="px-4 py-3 text-left">核心現金流與調度指標</th>
+                <th class="px-4 py-3 text-right">第一季 (Q1)</th>
+                <th class="px-4 py-3 text-right">第二季 (Q2)</th>
+                <th class="px-4 py-3 text-right">第三季 (Q3)</th>
+                <th class="px-4 py-3 text-right">第四季 (Q4)</th>
+                <th class="px-4 py-3 text-right">全年度合計 / 期末</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-mono">
+              <tr class="bg-emerald-50/50 font-bold"><td class="px-4 py-2.5 font-sans">客戶收款總額 (Collections)</td><td class="px-4 py-2.5 text-right">$831,750</td><td class="px-4 py-2.5 text-right">$891,000</td><td class="px-4 py-2.5 text-right">$957,250</td><td class="px-4 py-2.5 text-right">$960,000</td><td class="px-4 py-2.5 text-right text-emerald-700">$3,640,000</td></tr>
+              <tr><td class="px-4 py-2.5 font-sans">原物料採購付現 (A/P)</td><td class="px-4 py-2.5 text-right">$442,750</td><td class="px-4 py-2.5 text-right">$474,750</td><td class="px-4 py-2.5 text-right">$483,600</td><td class="px-4 py-2.5 text-right">$453,200</td><td class="px-4 py-2.5 text-right">$1,854,300</td></tr>
+              <tr class="bg-slate-50"><td class="px-4 py-2.5 font-sans">工資營運費用 + 固定息 + Q4設備</td><td class="px-4 py-2.5 text-right">$183,200</td><td class="px-4 py-2.5 text-right">$194,200</td><td class="px-4 py-2.5 text-right">$209,700</td><td class="px-4 py-2.5 text-right text-rose-700">$395,300</td><td class="px-4 py-2.5 text-right">$982,400</td></tr>
+              <tr class="font-bold"><td class="px-4 py-2.5 font-sans">現金流出總計 (Disbursements)</td><td class="px-4 py-2.5 text-right">$625,950</td><td class="px-4 py-2.5 text-right">$668,950</td><td class="px-4 py-2.5 text-right">$693,300</td><td class="px-4 py-2.5 text-right">$848,500</td><td class="px-4 py-2.5 text-right">$2,836,700</td></tr>
+              <tr class="bg-amber-50/70 font-bold"><td class="px-4 py-2.5 font-sans text-amber-900">季度本業淨現金流 (Net CF)</td><td class="px-4 py-2.5 text-right">+$205,800</td><td class="px-4 py-2.5 text-right">+$222,050</td><td class="px-4 py-2.5 text-right">+$263,950</td><td class="px-4 py-2.5 text-right">+$111,500</td><td class="px-4 py-2.5 text-right text-brand-700">+$803,300</td></tr>
+              <tr><td class="px-4 py-2.5 font-sans">前期短投利息收入 (+1.0%/季)</td><td class="px-4 py-2.5 text-right">$0</td><td class="px-4 py-2.5 text-right">+$2,258</td><td class="px-4 py-2.5 text-right">+$4,501</td><td class="px-4 py-2.5 text-right">+$7,186</td><td class="px-4 py-2.5 text-right text-blue-700 font-bold">+$13,945</td></tr>
+              <tr class="bg-emerald-50/80 font-bold"><td class="px-4 py-2.5 font-sans text-emerald-900">期末累計短期投資 (目標現金 $100k)</td><td class="px-4 py-2.5 text-right">$225,800</td><td class="px-4 py-2.5 text-right">$450,108</td><td class="px-4 py-2.5 text-right">$718,559</td><td class="px-4 py-2.5 text-right text-emerald-700 text-base">$837,245</td><td class="px-4 py-2.5 text-right text-emerald-700">高峰借款 $0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2">
+            <h4 class="font-bold text-slate-900"><i class="fa-solid fa-scale-balanced text-amber-500 mr-1"></i> 問題三敏感度（$100k → $80k）</h4>
+            <p class="text-slate-700 leading-relaxed">
+              釋放 $20,000 現金在本年度 Q2–Q4 僅多賺 <strong>+$606.02</strong> 複利利息（次年全年穩態 <strong>+$812.08</strong>），卻使即時應急安全緩衝墊縮水 <strong>20%</strong>。建議維持 <strong>$100,000</strong> 安全線！
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm space-y-2">
+            <h4 class="font-bold text-emerald-900"><i class="fa-solid fa-gears text-emerald-600 mr-1"></i> 問題四 CCC 與治理優化</h4>
+            <p class="text-slate-700 leading-relaxed">
+              拒絕客戶無條件延至 60 天（否則多佔用 $154k 現金），改推 <code>1/15, net 45</code>（EAR 13.01%）；守住 53–54 天 DPO；評估 5 年期設備租賃（$11,649/季）並導入雲端 ERP 帳齡控管。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CLASSROOM TIMER MODAL -->
+  <div id="timer-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 animate-fadeIn">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-stopwatch text-amber-500"></i> 課堂教學研討計時器</h3>
+        <button onclick="toggleTimerModal()" class="text-slate-400 hover:text-slate-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="text-center py-4">
+        <div id="timer-modal-display" class="font-mono text-5xl font-black text-slate-900 tracking-tight">90:00</div>
+        <p class="text-xs text-slate-500 mt-2" id="timer-status-label">準備就緒 ‧ 點擊開始</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+        <button onclick="setTimerMinutes(90)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">90 分鐘標準版</button>
+        <button onclick="setTimerMinutes(180)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">180 分鐘 EMBA 版</button>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="startTimer()" id="timer-start-btn" class="flex-1 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow transition">開始計時</button>
+        <button onclick="pauseTimer()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">暫停</button>
+        <button onclick="resetTimer()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">重設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN PRESENTATION OVERLAY (28 SLIDES) -->
+  <div id="presentation-overlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex flex-col">
+    <div class="h-14 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
+      <div class="flex items-center space-x-3">
+        <span class="text-xs font-bold text-amber-400 font-mono" id="slide-number-indicator">Slide 1 / 28</span>
+        <div class="hidden sm:flex items-center space-x-1 text-xs">
+          <span id="ppt-tab-case" class="px-2.5 py-1 rounded-lg font-bold bg-brand-500 text-white">個案內容</span>
+          <span id="ppt-tab-tn" class="px-2.5 py-1 rounded-lg font-bold text-slate-400">教學指引</span>
+          <span id="ppt-tab-sm" class="px-2.5 py-1 rounded-lg font-bold text-slate-400">個案解析</span>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <select id="slide-jump-select" onchange="jumpToSlide(this.value)" class="bg-slate-800 text-slate-200 text-xs rounded px-2 py-1 border border-slate-700 font-mono"></select>
+        <button onclick="closePresentationMode()" class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-bold transition"><i class="fa-solid fa-xmark mr-1"></i> 退出全螢幕</button>
+      </div>
+    </div>
+
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-8 overflow-y-auto">
+      <div class="slide-card bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl text-slate-100 space-y-6">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-mono font-bold uppercase text-amber-400 tracking-wider" id="ppt-cat-label">區塊一：個案內容</span>
+          <h3 class="text-xl sm:text-3xl font-black text-white mt-1" id="ppt-title-label">載入中...</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1" id="ppt-sub-label">載入中...</p>
+        </div>
+        <div id="ppt-body-container" class="py-4 text-sm sm:text-base leading-relaxed"></div>
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <span id="ppt-notes-label">💡 提示：使用鍵盤左右方向鍵或空白鍵翻頁</span>
+          <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold transition"><i class="fa-solid fa-chevron-left mr-1"></i> 上一頁</button>
+            <button onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-bold transition">下一頁 <i class="fa-solid fa-chevron-right ml-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+    Piepkorn Manufacturing (PM) 財務個案教學網站 ｜ 國立大學商管碩士在職專班 領導與管理課程 ｜ 版權所有 © 2026
+  </footer>
+
+  <script>
+    // 1. Pillar Switcher
+    function switchPillar(pillar) {
+      ['case', 'tn', 'sm'].forEach(p => {
+        const sec = document.getElementById('pillar-' + p);
+        const btn = document.getElementById('nav-btn-' + p);
+        if (p === pillar) {
+          sec.classList.remove('hidden');
+          if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center gap-2 tab-active-' + p;
+        } else {
+          sec.classList.add('hidden');
+          if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 2. Resource Menu
+    function toggleResourceMenu() {
+      const dd = document.getElementById('resource-menu-dropdown');
+      const chev = document.getElementById('resource-menu-chevron');
+      dd.classList.toggle('hidden');
+      chev.style.transform = dd.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+    document.addEventListener('click', (e) => {
+      const container = document.getElementById('resource-menu-container');
+      if (container && !container.contains(e.target)) {
+        const dd = document.getElementById('resource-menu-dropdown');
+        if (dd && !dd.classList.contains('hidden')) {
+          dd.classList.add('hidden');
+          document.getElementById('resource-menu-chevron').style.transform = 'rotate(0deg)';
+        }
+      }
+    });
+
+    // 3. Timer
+    let timerDuration = 90 * 60, timerRemaining = timerDuration, timerInterval = null, timerRunning = false;
+    function toggleTimerModal() { document.getElementById('timer-modal').classList.toggle('hidden'); }
+    function updateTimerDisplay() {
+      const str = String(Math.floor(timerRemaining / 60)).padStart(2, '0') + ':' + String(timerRemaining % 60).padStart(2, '0');
+      document.getElementById('timer-display-mini').innerText = str;
+      document.getElementById('timer-modal-display').innerText = str;
+    }
+    function setTimerMinutes(mins) {
+      pauseTimer(); timerDuration = mins * 60; timerRemaining = timerDuration; updateTimerDisplay();
+      document.getElementById('timer-status-label').innerText = `已設定為 ${mins} 分鐘 ‧ 點擊開始`;
+    }
+    function startTimer() {
+      if (timerRunning) return; timerRunning = true;
+      document.getElementById('timer-start-btn').innerText = '計時中...';
+      document.getElementById('timer-status-label').innerText = '計時進行中 ‧ 專注課堂研討';
+      timerInterval = setInterval(() => {
+        if (timerRemaining > 0) { timerRemaining--; updateTimerDisplay(); }
+        else { pauseTimer(); alert('課堂研討時間結束！'); }
+      }, 1000);
+    }
+    function pauseTimer() {
+      timerRunning = false; clearInterval(timerInterval);
+      document.getElementById('timer-start-btn').innerText = '繼續計時';
+      document.getElementById('timer-status-label').innerText = '已暫停';
+    }
+    function resetTimer() {
+      pauseTimer(); timerRemaining = timerDuration; updateTimerDisplay();
+      document.getElementById('timer-start-btn').innerText = '開始計時';
+      document.getElementById('timer-status-label').innerText = '準備就緒 ‧ 點擊開始';
+    }
+
+    // 4. 28-Slide Presentation Deck
+    const pmSlideDeck = [
+      // PART 1: 個案內容 (1-10)
+      {
+        num: 1, pillar: 'case', cat: '區塊一：個案內容｜封面',
+        title: 'Piepkorn Manufacturing（PM）',
+        sub: '營運資金管理、現金預算表與短期財務規劃（HBS-FIN-11501-C04）',
+        body: `<div class="text-center py-6 space-y-4 max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/20 border border-brand-500/40 text-sky-400 text-xs font-bold">
+            <i class="fa-solid fa-boxes-stacked"></i> HARVARD BUSINESS SCHOOL CASE METHOD ‧ 營運資金管理經典教案
+          </div>
+          <h3 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-300">
+            告別桌下「兩個鞋盒」<br>與 Q4 20 萬美元設備交期的現金考驗
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base">
+            創辦人兼總經理：<strong>蓋瑞·皮普康（Gary Piepkorn）</strong> ｜ 專案主角：<strong>新任專案財務經理</strong><br>
+            核心任務：<strong>四季度滾動現金預算、短期調度計劃、安全現金權衡與 CCC 優化</strong>
+          </p>
+        </div>`,
+        notes: 'P.1–10 個案內容、P.11–18 教學指引、P.19–28 個案解析與實戰試算。'
+      },
+      {
+        num: 2, pillar: 'case', cat: '區塊一：個案內容｜企業現況',
+        title: '重生產、輕財務：桌下「兩個鞋盒」的原始時代',
+        sub: '美國中西部瓦楞紙箱隱形冠軍 ‧ 年營收突破 370 萬美元',
+        body: `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+          <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 space-y-2">
+            <span class="text-amber-400 font-bold">鞋盒一：應收單據（A/R）</span>
+            <p class="text-slate-300">塞滿客戶未收發票存根，等客戶寄支票才翻出來打勾銷帳，毫無帳齡管理與催收預警。</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 space-y-2">
+            <span class="text-rose-400 font-bold">鞋盒二：待付帳單（A/P）</span>
+            <p class="text-slate-300">塞滿原紙供應商請款單，往往等到電話催款才匆忙開支票，造成資金水位忽緊忽鬆、閒置零息浪費！</p>
+          </div>
+        </div>`,
+        notes: '冷問學生：在你的企業或職涯中，是否見過營收成長卻時常現金緊張的「鞋盒式管理」？'
+      },
+      {
+        num: 3, pillar: 'case', cat: '區塊一：個案內容｜重大事件',
+        title: '第四季關鍵資本支出：20 萬美元德國自動折疊設備',
+        sub: '大額階梯式現金流出（Lumpy Cash Outflow）的生存考驗',
+        body: `<div class="p-6 rounded-2xl bg-amber-950/40 border border-amber-500/40 space-y-4 text-xs sm:text-sm">
+          <p class="text-amber-200 italic leading-relaxed text-sm">
+            「為了迎戰全自動折疊包裝競爭，第四季必須一次付給德國原廠 <strong>$200,000 美元</strong>！如果屆時銀行帳戶見底開不出支票，公司將面臨合約違約與產線升級停擺！」
+          </p>
+          <p class="text-slate-300">• 創辦人急需回答三個問題：<strong>每季錢夠不夠用？何時需要向銀行借款？多餘現金該如何生息？</strong></p>
+        </div>`,
+        notes: '營造懸念：請全班舉手預測——Q4 支付 $200,000 設備款後，公司是否必須向銀行短期借款？'
+      },
+      {
+        num: 4, pillar: 'case', cat: '區塊一：個案內容｜營收與採購',
+        title: '年度銷售預測與提前一季備料採購表',
+        sub: '關鍵規則：本季原物料採購 = 次一季預估銷售額 × 50%',
+        body: `<div class="overflow-x-auto text-xs font-mono">
+          <table class="min-w-full divide-y divide-slate-700 border border-slate-700">
+            <thead class="bg-slate-800 text-slate-300"><tr><th class="p-2.5 text-left">季度</th><th class="p-2.5 text-right">前年 Q4</th><th class="p-2.5 text-right">Q1</th><th class="p-2.5 text-right">Q2</th><th class="p-2.5 text-right">Q3</th><th class="p-2.5 text-right">Q4</th><th class="p-2.5 text-right">次年 Q1</th></tr></thead>
+            <tbody>
+              <tr><td class="p-2.5 font-sans">預估銷售額</td><td class="p-2.5 text-right">$800,000</td><td class="p-2.5 text-right">$863,500</td><td class="p-2.5 text-right">$918,500</td><td class="p-2.5 text-right text-amber-300 font-bold">$996,000</td><td class="p-2.5 text-right">$924,000</td><td class="p-2.5 text-right">$880,000</td></tr>
+              <tr class="bg-slate-800/50"><td class="p-2.5 font-sans">原物料採購 (50%次季)</td><td class="p-2.5 text-right">$431,750</td><td class="p-2.5 text-right">$459,250</td><td class="p-2.5 text-right">$498,000</td><td class="p-2.5 text-right">$462,000</td><td class="p-2.5 text-right">$440,000</td><td class="p-2.5 text-right">—</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+        notes: '強調兩大陷阱：採購看次季（非當季），以及必須銜接前年 Q4 與次年 Q1 數據。'
+      },
+      {
+        num: 5, pillar: 'case', cat: '區塊一：個案內容｜收付政策',
+        title: '核心現金流收付規律與銀行短期條件',
+        sub: 'DSO 45 天 vs. DPO 53–54 天 ｜ 短借 1.5%/季 vs. 短投 1.0%/季',
+        body: `<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+          <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-xs text-slate-400">A/R 收現 (DSO 45天)</div><div class="text-xl font-bold text-sky-400 mt-1">50% / 50%</div></div>
+          <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-xs text-slate-400">A/P 付現 (DPO 53天)</div><div class="text-xl font-bold text-emerald-400 mt-1">40% / 60%</div></div>
+          <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-xs text-slate-400">期初 / 目標安全現金</div><div class="text-xl font-bold text-amber-400 mt-1">$120k / $100k</div></div>
+          <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-xs text-slate-400">短借 / 短投季利率</div><div class="text-xl font-bold text-rose-400 mt-1">1.5% / 1.0%</div></div>
+        </div>`,
+        notes: '另含：工資與營業費用 = 當季銷貨 20%；長期借款固定利息 = 每季 $10,500；Q4 資本支出 = $200,000。'
+      },
+      {
+        num: 6, pillar: 'case', cat: '區塊一：個案內容｜三方拉扯',
+        title: '營運端與財務端的三重夾擊',
+        sub: '客戶延帳威脅 × 供應商催款 × 安全現金底線爭論',
+        body: `<div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-rose-400">1. 大客戶威脅轉單：</strong>要求將賒銷期限從 45 天拉長至 60 天。</div>
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-amber-400">2. 原紙供應商催款：</strong>要求提早結清貨款，威脅現有 53 天帳期優勢。</div>
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-sky-400">3. 財務部提議降現金底線：</strong>建議將目標安全現金由 $100,000 降至 $80,000 以提高收益。</div>
+        </div>`,
+        notes: '營運資金管理永遠是業務、採購與財務三方利益的平衡藝術。'
+      },
+      {
+        num: 7, pillar: 'case', cat: '區塊一：個案內容｜作業問題一',
+        title: '個案問題一：未來四季度現金預算表編制',
+        sub: 'Cash Collections、Cash Disbursements 與 Net Cash Inflow',
+        body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-xs sm:text-sm space-y-2">
+          <strong class="text-sky-400 text-base">問題一精算任務：</strong>
+          <p class="text-slate-300">編制 Q1 至 Q4 現金預算表，逐季計算客戶收款總額、原物料採購付現、工資營業費用、固定利息、Q4 設備資本支出與季度本業淨現金流。</p>
+        </div>`,
+        notes: '提醒學員核對全年度合計數。'
+      },
+      {
+        num: 8, pillar: 'case', cat: '區塊一：個案內容｜作業問題二',
+        title: '個案問題二：短期融資與投資調度計劃',
+        sub: '結合 $120k 期初現金與 $100k 目標安全餘額',
+        body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-xs sm:text-sm space-y-2">
+          <strong class="text-emerald-400 text-base">問題二精算任務：</strong>
+          <p class="text-slate-300">計算各季調度前現金總額，判定現金多餘（Surplus）或資金赤字（Deficit），算出每季短期投資／借款變動、複利利息收支與年底累計餘額。</p>
+        </div>`,
+        notes: '注意短期投資利息是依「前期累計投資餘額 × 1.0%」計算。'
+      },
+      {
+        num: 9, pillar: 'case', cat: '區塊一：個案內容｜作業問題三',
+        title: '個案問題三：目標安全現金敏感度分析',
+        sub: '安全底線 $100,000 調降至 $80,000 之量化與風險權衡',
+        body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-xs sm:text-sm space-y-2">
+          <strong class="text-amber-400 text-base">問題三思考任務：</strong>
+          <p class="text-slate-300">量化目標現金調降 $20,000 對高峰借款與累計利息的真實影響，並從風險收益對稱性評估是否應採納此建議。</p>
+        </div>`,
+        notes: '引導學生不只算數字，更要站在總經理高度評估防禦風險。'
+      },
+      {
+        num: 10, pillar: 'case', cat: '區塊一：個案內容｜作業問題四',
+        title: '個案問題四：商業信用政策與 CCC 全面優化',
+        sub: '現金折扣 EAR、DPO 守護、設備融資租賃與 ERP 轉型',
+        body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-xs sm:text-sm space-y-2">
+          <strong class="text-purple-400 text-base">問題四策略任務：</strong>
+          <p class="text-slate-300">從現金轉換週期（CCC = DIO + DSO - DPO）出發，為 Gary Piepkorn 擬定一套可立即執行的營運資金與現代化財務治理藍圖。</p>
+        </div>`,
+        notes: '區塊一結束，切入區塊二：教師教學指引。'
+      },
+
+      // PART 2: 教學指引 (11-18)
+      {
+        num: 11, pillar: 'tn', cat: '區塊二：教學指引｜教學定位',
+        title: '個案教學地位與適用課程',
+        sub: 'Ross《Corporate Finance》營運資金管理旗艦教案',
+        body: `<div class="p-6 rounded-2xl bg-teal-950/50 border border-teal-500/40 text-xs sm:text-sm text-slate-300 space-y-2">
+          <h4 class="font-bold text-teal-300 text-base">最具「戲劇反轉」的現金預算教案</h4>
+          <p>學員讀完鞋盒故事與 $200k 設備支出後普遍認定 Q4 必鬧錢荒，但嚴謹精算後卻揭曉「全年零借款反累積 $837k 投資」的驚喜反轉——完美彰顯科學財務模型取代盲目直覺的威力！</p>
+        </div>`,
+        notes: '適合作為短期財務管理與營運資金模組核心個案。'
+      },
+      {
+        num: 12, pillar: 'tn', cat: '區塊二：教學指引｜五大目標',
+        title: '五大核心學習目標複盤',
+        sub: '由預算精算邁向企業資金策略治理',
+        body: `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700">1. 熟練編制滾動式季度現金預算表</div>
+          <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700">2. 區分會計獲利性與真實流動清償力</div>
+          <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700">3. 掌握自動資金掃描（Cash Sweep）複利機制</div>
+          <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700">4. 執行最適現金權衡與原料通膨壓力測試</div>
+          <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700 md:col-span-2">5. 運用 CCC、現金折扣 EAR 與融資租賃優化中小企業治理</div>
+        </div>`,
+        notes: '課堂結束前逐項核對學習成效。'
+      },
+      {
+        num: 13, pillar: 'tn', cat: '區塊二：教學指引｜學術錨點',
+        title: '核心理論與經典學術文獻映射',
+        sub: 'Richards & Laughlin, Baumol, Miller-Orr, Smith, Deloof',
+        body: `<div class="space-y-2 text-xs font-mono">
+          <div class="p-3 rounded-lg bg-slate-800">Richards & Laughlin (1980)：CCC = DIO + DSO - DPO 營運資金週期</div>
+          <div class="p-3 rounded-lg bg-slate-800">Baumol (1952) & Miller-Orr (1966)：最適現金存量與安全下限 L 模型</div>
+          <div class="p-3 rounded-lg bg-slate-800">Smith (1987 JF)：商業信用現金折扣隱含年利率 EAR 定價機制</div>
+          <div class="p-3 rounded-lg bg-slate-800">Shin & Soenen (1998) / Deloof (2003)：縮短 CCC 顯著提升企業獲利實證</div>
+        </div>`,
+        notes: '提供 MBA/EMBA 學員深化理論之頂級期刊索引。'
+      },
+      {
+        num: 14, pillar: 'tn', cat: '區塊二：教學指引｜課堂節奏',
+        title: '90 分鐘五幕課堂節奏時間表',
+        sub: '從懸念投票 → 預算推導 → 真相反轉 → 壓力測試 → 談判轉型',
+        body: `<div class="space-y-2 text-xs">
+          <div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>00–15m 第一幕：鞋盒危機與懸念投票</span><span class="text-amber-400">預測 Q4 會不會借錢？</span></div>
+          <div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>15–40m 第二幕：季度現金預算精算</span><span class="text-sky-400">揪出採購次季與前期尾款陷阱</span></div>
+          <div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>40–60m 第三幕：頭寸調度與數據反轉</span><span class="text-emerald-400">零借款反賺 $837k 短期投資！</span></div>
+          <div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>60–75m 第四幕：敏感度與通膨壓力測試</span><span class="text-purple-400">$606 vs. 20%防線 + 75%原紙風暴</span></div>
+          <div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>75–90m 第五幕：CCC 優化與 ERP 藍圖</span><span class="text-rose-400">現金折扣、設備租賃與現代化治理</span></div>
+        </div>`,
+        notes: '180 分鐘 EMBA 版可加入大客戶延帳角色扮演談判。'
+      },
+      {
+        num: 15, pillar: 'tn', cat: '區塊二：教學指引｜板書規劃',
+        title: '黑板板書四象限佈局（Board Plan）',
+        sub: '四區塊全景對照，層層推進',
+        body: `<div class="grid grid-cols-2 gap-3 text-xs font-mono">
+          <div class="p-3 bg-slate-800 rounded border border-slate-700"><span class="text-amber-400">象限 I：</span>營運規則、提前一季備料與收付時間軸</div>
+          <div class="p-3 bg-slate-800 rounded border border-slate-700"><span class="text-sky-400">象限 II：</span>Q1–Q4 現金預算表（全年淨現金流 +$803.3k）</div>
+          <div class="p-3 bg-slate-800 rounded border border-slate-700"><span class="text-emerald-400">象限 III：</span>調度計劃表（高峰借款 $0，累計短投 $837.2k）</div>
+          <div class="p-3 bg-slate-800 rounded border border-slate-700"><span class="text-purple-400">象限 IV：</span>$100k vs $80k 權衡 + 現金折扣/租賃/ERP</div>
+        </div>`,
+        notes: '建議課堂結束時讓四個象限完整呈現在黑板上供學員拍照複習。'
+      },
+      {
+        num: 16, pillar: 'tn', cat: '區塊二：教學指引｜破題秘笈',
+        title: '學生常見四大認知盲點與破題策略',
+        sub: '精準排除現金預算編制之高頻錯誤',
+        body: `<div class="space-y-2 text-xs">
+          <div class="p-3 bg-slate-800 rounded"><strong>盲點一：採購算成當季銷貨 50%？</strong> 破題：製造業須提前一季備料，Q1 採購看 Q2 銷售！</div>
+          <div class="p-3 bg-slate-800 rounded"><strong>盲點二：漏算前年 Q4 尾款？</strong> 破題：漏算 $400k 收現與 $259k 付現，Q1 淨流錯估 $141k！</div>
+          <div class="p-3 bg-slate-800 rounded"><strong>盲點三：認定 Q4 必鬧錢荒？</strong> 破題：以互動滑桿展示基準盈餘 vs. 原紙漲至 75% 的借貸反轉！</div>
+          <div class="p-3 bg-slate-800 rounded"><strong>盲點四：支持砍現金底線至 $80k？</strong> 破題：為區區 $606 利息犧牲 20% 生存防線，嚴重得不償失！</div>
+        </div>`,
+        notes: '四大盲點正是考驗學生是否真正理解實務財務的試金石。'
+      },
+      {
+        num: 17, pillar: 'tn', cat: '區塊二：教學指引｜提問引導',
+        title: '蘇格拉底式課堂提問金句',
+        sub: '冷問、追問與反轉收斂',
+        body: `<div class="space-y-3 text-xs sm:text-sm text-slate-300">
+          <p>• <strong>冷問：</strong>「王同學，你覺得第四季一次付 20 萬買德國機器，皮普康需要跟銀行借多少錢？」</p>
+          <p>• <strong>追問：</strong>「陳同學，既然全年賺了 80 多萬現金，那我們把安全現金降到 8 萬塊好不好？一年多賺多少錢？」</p>
+          <p>• <strong>收斂：</strong>「如果明年紙漿暴漲讓原料成本從 50% 跳到 75%，我們現在就該簽什麼銀行工具與租賃方案？」</p>
+        </div>`,
+        notes: '搭配開啟互動模型即時拖拉滑桿，課堂效果極佳！'
+      },
+      {
+        num: 18, pillar: 'tn', cat: '區塊二：教學指引｜小結',
+        title: '教學指引精華小結',
+        sub: '從恐懼直覺走向數據驅動之現代資金管理',
+        body: `<div class="p-6 rounded-2xl bg-teal-950/60 border border-teal-500/40 text-center space-y-2">
+          <h4 class="text-xl font-bold text-teal-300">沒有現金預算的企業，就像在濃霧中沒有儀表板的飛機</h4>
+          <p class="text-xs sm:text-sm text-slate-300">準備切入第三區塊：完整數學推導與四大問題標準解析。</p>
+        </div>`,
+        notes: '進入區塊三：個案解析與試算。'
+      },
+
+      // PART 3: 個案解析 (19-28)
+      {
+        num: 19, pillar: 'sm', cat: '區塊三：個案解析｜問題一(上)',
+        title: '問題一解答：各季度現金流入（Collections）精算',
+        sub: '當季 50% + 前季 50% ｜ 全年總收現 $3,640,000',
+        body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-xs sm:text-sm font-mono space-y-2">
+          <p>• Q1 收現 = ($800,000 × 50%) + ($863,500 × 50%) = <strong class="text-emerald-400">$831,750</strong></p>
+          <p>• Q2 收現 = ($863,500 × 50%) + ($918,500 × 50%) = <strong class="text-emerald-400">$891,000</strong></p>
+          <p>• Q3 收現 = ($918,500 × 50%) + ($996,000 × 50%) = <strong class="text-emerald-400">$957,250</strong></p>
+          <p>• Q4 收現 = ($996,000 × 50%) + ($924,000 × 50%) = <strong class="text-emerald-400">$960,000</strong></p>
+          <p class="pt-2 border-t border-slate-700 text-amber-300">全年度收現合計 = $3,640,000 ｜ 年底應收帳款餘額 = $462,000</p>
+        </div>`,
+        notes: '確認學員 Q1 正確加上前年 Q4 的 $400,000。'
+      },
+      {
+        num: 20, pillar: 'sm', cat: '區塊三：個案解析｜問題一(中)',
+        title: '問題一解答：原物料採購付現（A/P）精算',
+        sub: '當季 40% + 前季 60% ｜ 全年採購付現 $1,854,300',
+        body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-xs sm:text-sm font-mono space-y-2">
+          <p>• Q1 付現 = ($431,750 × 60%) + ($459,250 × 40%) = $259,050 + $183,700 = <strong class="text-rose-300">$442,750</strong></p>
+          <p>• Q2 付現 = ($459,250 × 60%) + ($498,000 × 40%) = $275,550 + $199,200 = <strong class="text-rose-300">$474,750</strong></p>
+          <p>• Q3 付現 = ($498,000 × 60%) + ($462,000 × 40%) = $298,800 + $184,800 = <strong class="text-rose-300">$483,600</strong></p>
+          <p>• Q4 付現 = ($462,000 × 60%) + ($440,000 × 40%) = $277,200 + $176,000 = <strong class="text-rose-300">$453,200</strong></p>
+          <p class="pt-2 border-t border-slate-700 text-amber-300">全年採購付現 = $1,854,300 ｜ 年底應付帳款餘額 = $264,000</p>
+        </div>`,
+        notes: '檢查 Q4 採購 $440,000 係來自次年 Q1 銷售 $880,000 × 50%。'
+      },
+      {
+        num: 21, pillar: 'sm', cat: '區塊三：個案解析｜問題一(下)',
+        title: '問題一完整成果：年度現金預算表（Cash Budget）',
+        sub: '四季全為正現金流 ｜ 全年本業淨現金流 +$803,300',
+        body: `<div class="overflow-x-auto text-xs font-mono">
+          <table class="min-w-full divide-y divide-slate-700 border border-slate-700">
+            <thead class="bg-slate-800 text-slate-300"><tr><th class="p-2 text-left">項目</th><th class="p-2 text-right">Q1</th><th class="p-2 text-right">Q2</th><th class="p-2 text-right">Q3</th><th class="p-2 text-right">Q4</th><th class="p-2 text-right">全年</th></tr></thead>
+            <tbody>
+              <tr class="text-emerald-300"><td class="p-2 font-sans">現金流入總計</td><td class="p-2 text-right">$831,750</td><td class="p-2 text-right">$891,000</td><td class="p-2 text-right">$957,250</td><td class="p-2 text-right">$960,000</td><td class="p-2 text-right">$3,640,000</td></tr>
+              <tr><td class="p-2 font-sans">現金流出總計 (含Q4設備)</td><td class="p-2 text-right">$625,950</td><td class="p-2 text-right">$668,950</td><td class="p-2 text-right">$693,300</td><td class="p-2 text-right text-rose-300">$848,500</td><td class="p-2 text-right">$2,836,700</td></tr>
+              <tr class="bg-slate-800 font-bold text-amber-300"><td class="p-2 font-sans">季度本業淨現金流</td><td class="p-2 text-right">+$205,800</td><td class="p-2 text-right">+$222,050</td><td class="p-2 text-right">+$263,950</td><td class="p-2 text-right">+$111,500</td><td class="p-2 text-right">+$803,300</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+        notes: 'Q4 即使支付 $200,000 德國折疊機，單季淨現金流仍高達 +$111,500！'
+      },
+      {
+        num: 22, pillar: 'sm', cat: '區塊三：個案解析｜問題二',
+        title: '問題二解答：短期融資與投資調度計劃表',
+        sub: '目標現金 $100,000 ｜ 高峰借款 $0 ｜ 累計短投 $837,245',
+        body: `<div class="overflow-x-auto text-xs font-mono">
+          <table class="min-w-full divide-y divide-slate-700 border border-slate-700">
+            <thead class="bg-slate-800 text-slate-300"><tr><th class="p-2 text-left">調度項目</th><th class="p-2 text-right">Q1</th><th class="p-2 text-right">Q2</th><th class="p-2 text-right">Q3</th><th class="p-2 text-right">Q4</th></tr></thead>
+            <tbody>
+              <tr><td class="p-2 font-sans">期初現金 + 淨現金流</td><td class="p-2 text-right">$325,800</td><td class="p-2 text-right">$322,050</td><td class="p-2 text-right">$363,950</td><td class="p-2 text-right">$211,500</td></tr>
+              <tr class="text-sky-300"><td class="p-2 font-sans">前期短投利息 (+1.0%)</td><td class="p-2 text-right">$0</td><td class="p-2 text-right">+$2,258</td><td class="p-2 text-right">+$4,501</td><td class="p-2 text-right">+$7,186</td></tr>
+              <tr class="text-amber-300 font-bold"><td class="p-2 font-sans">當季多餘資金 (扣除$100k)</td><td class="p-2 text-right">+$225,800</td><td class="p-2 text-right">+$224,308</td><td class="p-2 text-right">+$268,451</td><td class="p-2 text-right">+$118,686</td></tr>
+              <tr class="bg-emerald-950/60 text-emerald-300 font-bold"><td class="p-2 font-sans">期末累計短期投資總額</td><td class="p-2 text-right">$225,800</td><td class="p-2 text-right">$450,108</td><td class="p-2 text-right">$718,559</td><td class="p-2 text-right">$837,245</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+        notes: '全年度短投利息收入合計 $13,945，總流動性資產達 $937,245！'
+      },
+      {
+        num: 23, pillar: 'sm', cat: '區塊三：個案解析｜問題三',
+        title: '問題三解答：目標現金 $100k → $80k 敏感度權衡',
+        sub: '本年增量利息僅 +$606.02（穩態 +$812.08/年） vs. 安全防線縮水 20%',
+        body: `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-5 rounded-2xl bg-slate-800 border border-slate-700 space-y-2">
+            <span class="text-emerald-400 font-bold">量化增量利益（極為有限）</span>
+            <p class="text-slate-300">• Q1 永久釋放 $20,000 本金<br>• Q2–Q4 複利增量：+$200 + $202 + $204.02 = <strong>+$606.02</strong><br>• 次年全年 4 季穩態增量：<strong>+$812.08 / 年</strong></p>
+          </div>
+          <div class="p-5 rounded-2xl bg-rose-950/40 border border-rose-500/40 space-y-2">
+            <span class="text-rose-400 font-bold">流動性風險衝擊（得不償失）</span>
+            <p class="text-slate-300">• 即時防禦緩衝墊直接削減 <strong>20%</strong><br>• 增量利息僅佔年營收 0.02%<br>• <strong>決策建議：維持 $100,000 安全現金底線！</strong></p>
+          </div>
+        </div>`,
+        notes: '強調收益與風險的高度不對稱性。'
+      },
+      {
+        num: 24, pillar: 'sm', cat: '區塊三：個案解析｜壓力測試',
+        title: '延伸壓力測試：原紙通膨 75% × 客戶延帳 60 天',
+        sub: '從 $837k 現金大戶驟轉為 $125k 短期借款缺口！',
+        body: `<div class="p-6 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-xs sm:text-sm space-y-2">
+          <p class="text-slate-200">• 基準情境（採購 50%、DSO 45天）：年底累計短投 <strong class="text-emerald-400">+$837,245</strong>，高峰借款 <strong>$0</strong>。<br>
+          • 壓力風暴（採購 75%、DSO 60天）：年底耗盡現金並爆發 <strong class="text-rose-400">$125,000 高峰短期借款</strong>（DSO 75天擴大至 $147,000）！<br>
+          • <strong>管理啟示：</strong>平時即應簽妥 $200,000 銀行循環信用額度作為流動性保險！</p>
+        </div>`,
+        notes: '可即時開啟「互動財務模型」點擊「極端壓力測試」按鈕現場演示！'
+      },
+      {
+        num: 25, pillar: 'sm', cat: '區塊三：個案解析｜問題四(一)',
+        title: '問題四策略一：現金折扣 EAR 化解客戶延帳威脅',
+        sub: '拒絕 Net 60 ｜ 推行 1/15, net 45 與 2/10, net 30',
+        body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-xs sm:text-sm space-y-2">
+          <p>• 若無條件延至 Net 60：應收帳款暴增 33%，多鎖死 <strong>$154,250</strong> 營運資金！<br>
+          • <strong>推薦 1/15, net 45：</strong>客戶放棄折扣之隱含年利率 $\\text{EAR} = \\mathbf{13.01\\%}$，遠高於銀行貸款利率。<br>
+          • <strong>推薦 2/10, net 30：</strong>隱含 $\\text{EAR} = \\mathbf{44.59\\%}$，強力加速電商客戶現金回籠！</p>
+        </div>`,
+        notes: '教會學生用 EAR 公式取代憑感覺給折扣。'
+      },
+      {
+        num: 26, pillar: 'sm', cat: '區塊三：個案解析｜問題四(二)',
+        title: '問題四策略二與三：守護 DPO 與德國設備融資租賃',
+        sub: '期限匹配原則（Maturity Matching）平滑資本支出',
+        body: `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-5 rounded-2xl bg-slate-800 border border-slate-700 space-y-2">
+            <span class="text-sky-400 font-bold">守護 53–54 天 DPO 浮差</span>
+            <p class="text-slate-300">嚴守到期日準時電子付款，絕不無償提前付現，持續享有供應商無息商業融資優勢。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 space-y-2">
+            <span class="text-emerald-400 font-bold">5 年期設備融資租賃（20季）</span>
+            <p class="text-slate-300">比照 1.5%/季利率試算，每季租金僅 <strong>$11,649.15</strong>，Q4 立即保留 <strong>$188,351</strong> 流動現金！</p>
+          </div>
+        </div>`,
+        notes: '融資租賃能在極端通膨情境下直接把公司從借款危機拉回安全盈餘。'
+      },
+      {
+        num: 27, pillar: 'sm', cat: '區塊三：個案解析｜問題四(三)',
+        title: '問題四策略四：徹底告別「兩個鞋盒」之 ERP 現代化轉型',
+        sub: '四大現代企業資金治理基石',
+        body: `<div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-amber-400">1. 雲端 ERP 帳齡表</strong><br>30/45/60天自動化逾期警示與分級催收。</div>
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-emerald-400">2. 自動資金掃描帳戶</strong><br>超過 $100k 自動轉入貨幣市場日日生息。</div>
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-sky-400">3. $200k 備用信用額度</strong><br>晴天備傘，低成本鎖定銀行防禦防線。</div>
+          <div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-purple-400">4. 四季滾動現金預算</strong><br>每季檢核差異，升級為戰略資金中心。</div>
+        </div>`,
+        notes: '完整收斂中小製造業從家庭記帳蛻變為現代財務管理的路線圖。'
+      },
+      {
+        num: 28, pillar: 'sm', cat: '區塊三：個案解析｜課程結語',
+        title: '個案四學習成果總結',
+        sub: '現金預算 ‧ 資金掃描 ‧ 安全現金權衡 ‧ CCC 優化',
+        body: `<div class="text-center py-6 space-y-4 max-w-2xl mx-auto">
+          <i class="fa-solid fa-award text-amber-400 text-4xl"></i>
+          <h4 class="text-2xl font-black text-white">恭喜完成財務個案四研討！</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            您已完整掌握營運資金管理核心武器：滾動式現金預算表、短期融資與投資自動調度、最適安全現金權衡與現金轉換週期優化！
+          </p>
+        </div>`,
+        notes: '最後一頁，觸發彩帶慶祝特效！'
+      }
+    ];
+
+    let curSlide = 0;
+    function initSlideSelect() {
+      const sel = document.getElementById('slide-jump-select');
+      if (!sel) return;
+      sel.innerHTML = '';
+      pmSlideDeck.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.num;
+        opt.text = `P.${s.num} ${s.title.substring(0, 16)}...`;
+        sel.appendChild(opt);
+      });
+    }
+    function openPresentationMode(slideNum = 1) {
+      curSlide = Math.max(0, Math.min(pmSlideDeck.length - 1, slideNum - 1));
+      renderSlide();
+      document.getElementById('presentation-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePresentationMode() {
+      document.getElementById('presentation-overlay').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+    function nextSlide() {
+      if (curSlide < pmSlideDeck.length - 1) {
+        curSlide++; renderSlide();
+        if (curSlide === pmSlideDeck.length - 1 && window.confetti) {
+          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+      }
+    }
+    function prevSlide() { if (curSlide > 0) { curSlide--; renderSlide(); } }
+    function jumpToSlide(num) { curSlide = parseInt(num) - 1; renderSlide(); }
+    function renderSlide() {
+      const s = pmSlideDeck[curSlide];
+      document.getElementById('slide-number-indicator').innerText = `Slide ${s.num} / ${pmSlideDeck.length}`;
+      const sel = document.getElementById('slide-jump-select');
+      if (sel) sel.value = s.num;
+      ['case', 'tn', 'sm'].forEach(p => {
+        const el = document.getElementById('ppt-tab-' + p);
+        const clsMap = { case: 'bg-brand-500 text-white', tn: 'bg-teal-600 text-white', sm: 'bg-hbs-crimson text-white' };
+        el.className = 'px-2.5 py-1 rounded-lg font-bold transition ' + (s.pillar === p ? clsMap[p] : 'text-slate-400');
+      });
+      document.getElementById('ppt-cat-label').innerText = s.cat;
+      document.getElementById('ppt-title-label').innerText = s.title;
+      document.getElementById('ppt-sub-label').innerText = s.sub;
+      document.getElementById('ppt-body-container').innerHTML = s.body;
+      document.getElementById('ppt-notes-label').innerText = s.notes || '💡 提示：使用鍵盤左右方向鍵或空白鍵翻頁';
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+    document.addEventListener('keydown', (e) => {
+      const overlay = document.getElementById('presentation-overlay');
+      if (!overlay.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+        else if (e.key === 'Escape') { e.preventDefault(); closePresentationMode(); }
+      }
+    });
+    window.addEventListener('DOMContentLoaded', () => { initSlideSelect(); updateTimerDisplay(); });
+  </script>
+</body>
+</html>

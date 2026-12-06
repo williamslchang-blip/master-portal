@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piepkorn Manufacturing (PM) 營運資金與現金預算｜哈佛商學院互動式決策平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F0F4F9', 100: '#E1E9F2', 200: '#B8CBE0',
+              500: '#1B365D', 600: '#142947', 700: '#0E1D33', 900: '#060D17',
+            },
+            accent: { 500: '#C07D2B', 600: '#A4661F' }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>body { font-family: 'Noto Sans TC', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-50 bg-brand-500 text-white shadow-lg border-b border-brand-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-accent-500 flex items-center justify-center font-bold text-white text-lg shadow">PM</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">Piepkorn Manufacturing</h1>
+          <p class="text-xs text-brand-200 hidden sm:block">營運資金管理、現金預算與短期財務調度｜互動模擬模型</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="index.html" class="px-3 py-1.5 text-xs font-semibold rounded bg-white/10 hover:bg-white/20 transition">回主頁</a>
+        <a href="個案四解析.html" class="px-3 py-1.5 text-xs font-semibold rounded bg-white/10 hover:bg-white/20 transition hidden md:inline-block">個案解析</a>
+        <button onclick="applyPreset('base')" class="px-3 py-1.5 text-xs font-semibold rounded bg-amber-500 hover:bg-amber-600 text-white transition">重置基準參數</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Scenario Preset Bar -->
+    <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm font-bold text-brand-500">⚡ 快速切換教學情境（即時聯動現金預算、調度表與圖表）：</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="applyPreset('base')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white transition">基準情境 (Target $100k)</button>
+        <button onclick="applyPreset('target80')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">問題三：調降目標現金 ($80k)</button>
+        <button onclick="applyPreset('dso60')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition">問題四：客戶延帳至 60 天</button>
+        <button onclick="applyPreset('stress')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">極端壓力測試 (原料75% + DSO 60天)</button>
+        <button onclick="applyPreset('lease')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">設備融資租賃 (Q4 僅付 $11.6k)</button>
+      </div>
+    </div>
+
+    <!-- KPI Summary Row -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">全年度本業營運淨現金流</div>
+        <div id="kpi-net-cf" class="text-2xl font-black text-brand-500 mt-2">+$803,300</div>
+        <div class="text-xs text-slate-500 mt-1">Q4 單季淨現金流：<span id="kpi-q4-cf" class="font-mono font-bold text-emerald-600">+$111,500</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">Q4 期末累計短期投資</div>
+        <div id="kpi-cum-inv" class="text-2xl font-black text-emerald-600 mt-2">$837,245</div>
+        <div class="text-xs text-slate-500 mt-1">含安全現金總流動性：<span id="kpi-total-liq" class="font-mono font-bold text-slate-700">$937,245</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">全年度高峰短期借款</div>
+        <div id="kpi-peak-debt" class="text-2xl font-black text-slate-700 mt-2">$0</div>
+        <div class="text-xs text-slate-500 mt-1">短借利息總支出：<span id="kpi-debt-int" class="font-mono font-bold text-rose-600">$0</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">全年度淨短期利息收支</div>
+        <div id="kpi-net-int" class="text-2xl font-black text-blue-600 mt-2">+$13,945</div>
+        <div class="text-xs text-slate-500 mt-1">商業信用淨差 (DPO-DSO)：<span id="kpi-ccc-gap" class="font-mono font-bold text-emerald-600">+9.0 天</span></div>
+      </div>
+    </div>
+
+    <!-- Sliders + Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Left: Parameter Sliders -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-brand-500">決策參數即時調整控制器</h2>
+          <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">可拉動滑桿</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-target" class="text-slate-700">目標最低安全現金餘額</label>
+            <span id="lbl-target" class="font-mono font-bold text-brand-500">$100,000</span>
+          </div>
+          <input id="in-target" type="range" min="40000" max="200000" step="10000" value="100000" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>$40k</span><span>$80k / $100k</span><span>$200k</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-dso" class="text-slate-700">客戶平均收現天數 (DSO)</label>
+            <span id="lbl-dso" class="font-mono font-bold text-brand-500">45 天 (當季 50%)</span>
+          </div>
+          <input id="in-dso" type="range" min="15" max="75" step="3" value="45" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>15天 (折扣)</span><span>45天 (基準)</span><span>75天 (拖欠)</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-purch" class="text-slate-700">原物料採購佔次季銷貨比</label>
+            <span id="lbl-purch" class="font-mono font-bold text-brand-500">50.0%</span>
+          </div>
+          <input id="in-purch" type="range" min="40" max="80" step="1" value="50" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>40%</span><span>50% (基準)</span><span>75% (紙漿風暴)</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-capex" class="text-slate-700">Q4 德國折疊設備現金支出</label>
+            <span id="lbl-capex" class="font-mono font-bold text-brand-500">$200,000</span>
+          </div>
+          <input id="in-capex" type="range" min="0" max="500000" step="10000" value="200000" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>$0 (租賃)</span><span>$200k (基準)</span><span>$500k (擴廠)</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-invr" class="text-slate-700">短期投資季報酬率</label>
+            <span id="lbl-invr" class="font-mono font-bold text-emerald-700">1.00% (EAR 4.06%)</span>
+          </div>
+          <input id="in-invr" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-borr" class="text-slate-700">短期借款季利率</label>
+            <span id="lbl-borr" class="font-mono font-bold text-rose-700">1.50% (EAR 6.14%)</span>
+          </div>
+          <input id="in-borr" type="range" min="1.0" max="3.0" step="0.1" value="1.5" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+        </div>
+
+        <div class="bg-brand-50 border-l-4 border-brand-500 p-4 rounded text-xs text-slate-600 space-y-1.5">
+          <div class="font-bold text-brand-500">💡 課堂試驗觀察重點：</div>
+          <div>• 將目標現金由 $100k 調至 $80k，觀察本年短投利息僅增 <strong>+$606</strong>，安全墊卻縮水 20%。</div>
+          <div>• 點擊「極端壓力測試」，觀察原紙成本漲至 75% 且 DSO 延至 60 天時，公司如何從現金大戶反轉為 <strong>$125k 短期借款缺口</strong>！</div>
+        </div>
+      </div>
+
+      <!-- Right 2 Columns: Dual Charts -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-800">各季度現金流入、現金流出與淨現金流動態圖</h3>
+            <span class="text-xs text-slate-500 font-mono">Quarterly Cash Budget (USD)</span>
+          </div>
+          <div class="h-64"><canvas id="cfChart"></canvas></div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-800">累計短期投資 vs. 累計短期借款頭寸演進曲線</h3>
+            <span class="text-xs text-slate-500 font-mono">Cumulative Treasury Position</span>
+          </div>
+          <div class="h-56"><canvas id="treasuryChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Cash Budget & Treasury Tables -->
+    <div class="grid grid-cols-1 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-base font-bold text-brand-500 mb-4">表一：即時動態季度現金預算表（Cash Budget）</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200">
+            <thead class="bg-brand-500 text-white font-bold">
+              <tr>
+                <th class="px-3 py-2.5 text-left">現金預算項目</th>
+                <th class="px-3 py-2.5 text-right">第一季 (Q1)</th>
+                <th class="px-3 py-2.5 text-right">第二季 (Q2)</th>
+                <th class="px-3 py-2.5 text-right">第三季 (Q3)</th>
+                <th class="px-3 py-2.5 text-right">第四季 (Q4)</th>
+                <th class="px-3 py-2.5 text-right">全年度合計</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-cash-budget" class="divide-y divide-slate-100 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-base font-bold text-brand-500 mb-4">表二：即時動態短期融資與投資調度計劃表（Short-Term Financial Plan）</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200">
+            <thead class="bg-slate-800 text-white font-bold">
+              <tr>
+                <th class="px-3 py-2.5 text-left">短期財務調度項目</th>
+                <th class="px-3 py-2.5 text-right">第一季 (Q1)</th>
+                <th class="px-3 py-2.5 text-right">第二季 (Q2)</th>
+                <th class="px-3 py-2.5 text-right">第三季 (Q3)</th>
+                <th class="px-3 py-2.5 text-right">第四季 (Q4)</th>
+                <th class="px-3 py-2.5 text-right">全年彙總 / 期末</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-treasury" class="divide-y divide-slate-100 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-auto">
+    Piepkorn Manufacturing (PM) 互動式短期財務規劃模型 ｜ 國立大學商管碩士在職專班 領導與管理課程 ｜ © 2026
+  </footer>
+
+  <script>
+    const SALES = { PrevQ4: 800000, Q1: 863500, Q2: 918500, Q3: 996000, Q4: 924000, NextQ1: 880000 };
+    const WAGES_PCT = 0.20;
+    const AP_CURR = 0.40;
+    const LT_INT = 10500;
+    const BEG_CASH_Q1 = 120000;
+
+    let cfChart = null;
+    let treasuryChart = null;
+
+    function fmt(v, showSign = false) {
+      const absStr = '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+      if (v < -0.5) return '-' + absStr;
+      if (v > 0.5 && showSign) return '+' + absStr;
+      return absStr;
+    }
+
+    function applyPreset(mode) {
+      if (mode === 'base') {
+        setInputs(100000, 45, 50, 200000, 1.0, 1.5);
+      } else if (mode === 'target80') {
+        setInputs(80000, 45, 50, 200000, 1.0, 1.5);
+      } else if (mode === 'dso60') {
+        setInputs(100000, 60, 50, 200000, 1.0, 1.5);
+      } else if (mode === 'stress') {
+        setInputs(100000, 60, 75, 200000, 1.0, 1.5);
+      } else if (mode === 'lease') {
+        setInputs(100000, 45, 50, 11649, 1.0, 1.5);
+      }
+      recalc();
+    }
+
+    function setInputs(tc, dso, purch, capex, invr, borr) {
+      document.getElementById('in-target').value = tc;
+      document.getElementById('in-dso').value = dso;
+      document.getElementById('in-purch').value = purch;
+      document.getElementById('in-capex').value = capex;
+      document.getElementById('in-invr').value = invr;
+      document.getElementById('in-borr').value = borr;
+    }
+
+    function recalc() {
+      const targetCash = parseFloat(document.getElementById('in-target').value);
+      const dso = parseFloat(document.getElementById('in-dso').value);
+      const arCurr = Math.max(0, Math.min(1, (90 - dso) / 90));
+      const purchRatio = parseFloat(document.getElementById('in-purch').value) / 100;
+      const capexQ4 = parseFloat(document.getElementById('in-capex').value);
+      const invRate = parseFloat(document.getElementById('in-invr').value) / 100;
+      const borRate = parseFloat(document.getElementById('in-borr').value) / 100;
+
+      // Update slider labels
+      document.getElementById('lbl-target').innerText = fmt(targetCash);
+      document.getElementById('lbl-dso').innerText = `${dso} 天 (當季 ${(arCurr * 100).toFixed(0)}%)`;
+      document.getElementById('lbl-purch').innerText = `${(purchRatio * 100).toFixed(1)}%`;
+      document.getElementById('lbl-capex').innerText = fmt(capexQ4);
+      const earInv = ((Math.pow(1 + invRate, 4) - 1) * 100).toFixed(2);
+      const earBor = ((Math.pow(1 + borRate, 4) - 1) * 100).toFixed(2);
+      document.getElementById('lbl-invr').innerText = `${(invRate * 100).toFixed(2)}% (EAR ${earInv}%)`;
+      document.getElementById('lbl-borr').innerText = `${(borRate * 100).toFixed(2)}% (EAR ${earBor}%)`;
+
+      const purch = {
+        PrevQ4: purchRatio * SALES.Q1,
+        Q1: purchRatio * SALES.Q2,
+        Q2: purchRatio * SALES.Q3,
+        Q3: purchRatio * SALES.Q4,
+        Q4: purchRatio * SALES.NextQ1,
+      };
+      const qs = ['Q1', 'Q2', 'Q3', 'Q4'];
+      const prevMap = { Q1: 'PrevQ4', Q2: 'Q1', Q3: 'Q2', Q4: 'Q3' };
+
+      let begCash = BEG_CASH_Q1;
+      let cumInv = 0, cumDebt = 0, peakDebt = 0;
+      const rows = [];
+
+      for (const q of qs) {
+        const pq = prevMap[q];
+        const coll = SALES[pq] * (1 - arCurr) + SALES[q] * arCurr;
+        const apPay = purch[pq] * (1 - AP_CURR) + purch[q] * AP_CURR;
+        const wages = SALES[q] * WAGES_PCT;
+        const capex = q === 'Q4' ? capexQ4 : 0;
+        const disb = apPay + wages + LT_INT + capex;
+        const netCF = coll - disb;
+
+        const stIntInc = cumInv * invRate;
+        const stIntExp = cumDebt * borRate;
+        const preCash = begCash + netCF + stIntInc - stIntExp;
+        const surpDef = preCash - targetCash;
+
+        let netDebtChg = 0, netInvChg = 0;
+        if (surpDef >= 0) {
+          let rem = surpDef;
+          if (cumDebt > 0) {
+            const repay = Math.min(cumDebt, rem);
+            cumDebt -= repay;
+            netDebtChg = -repay;
+            rem -= repay;
+          }
+          if (rem > 0) {
+            cumInv += rem;
+            netInvChg = rem;
+          }
+        } else {
+          let need = -surpDef;
+          if (cumInv > 0) {
+            const liq = Math.min(cumInv, need);
+            cumInv -= liq;
+            netInvChg = -liq;
+            need -= liq;
+          }
+          if (need > 0) {
+            cumDebt += need;
+            netDebtChg = need;
+          }
+        }
+        peakDebt = Math.max(peakDebt, cumDebt);
+        const endCash = targetCash;
+        rows.push({
+          q, coll, apPay, wages, ltInt: LT_INT, capex, disb, netCF,
+          begCash, stIntInc, stIntExp, preCash, targetCash, surpDef,
+          netDebtChg, netInvChg, endCash, cumDebt, cumInv
+        });
+        begCash = endCash;
+      }
+
+      const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
+      const totNetCF = sum('netCF');
+      const totInvInc = sum('stIntInc');
+      const totDebtExp = sum('stIntExp');
+      const netInt = totInvInc - totDebtExp;
+      const endInv = rows[3].cumInv;
+      const endDebt = rows[3].cumDebt;
+
+      // Update KPIs
+      const elNet = document.getElementById('kpi-net-cf');
+      elNet.innerText = fmt(totNetCF, true);
+      elNet.className = 'text-2xl font-black mt-2 ' + (totNetCF >= 0 ? 'text-brand-500' : 'text-rose-600');
+      document.getElementById('kpi-q4-cf').innerText = fmt(rows[3].netCF, true);
+      document.getElementById('kpi-q4-cf').className = 'font-mono font-bold ' + (rows[3].netCF >= 0 ? 'text-emerald-600' : 'text-rose-600');
+
+      document.getElementById('kpi-cum-inv').innerText = fmt(endInv);
+      document.getElementById('kpi-total-liq').innerText = fmt(targetCash + endInv - endDebt);
+
+      const elPeak = document.getElementById('kpi-peak-debt');
+      elPeak.innerText = fmt(peakDebt);
+      elPeak.className = 'text-2xl font-black mt-2 ' + (peakDebt > 0 ? 'text-rose-600' : 'text-slate-700');
+      document.getElementById('kpi-debt-int').innerText = fmt(totDebtExp);
+
+      const elInt = document.getElementById('kpi-net-int');
+      elInt.innerText = fmt(netInt, true);
+      elInt.className = 'text-2xl font-black mt-2 ' + (netInt >= 0 ? 'text-blue-600' : 'text-rose-600');
+      const dpo = 54;
+      const gap = dpo - dso;
+      const elGap = document.getElementById('kpi-ccc-gap');
+      elGap.innerText = `${gap >= 0 ? '+' : ''}${gap.toFixed(1)} 天`;
+      elGap.className = 'font-mono font-bold ' + (gap >= 0 ? 'text-emerald-600' : 'text-rose-600');
+
+      // Render Cash Budget Table
+      const cbRows = [
+        ['【現金流入】客戶收款總額', rows.map(r => fmt(r.coll)), fmt(sum('coll')), 'bg-emerald-50/70 font-bold text-emerald-900'],
+        ['【現金流出】原物料採購付現', rows.map(r => fmt(r.apPay)), fmt(sum('apPay')), ''],
+        ['【現金流出】工資與營業費用 (20%)', rows.map(r => fmt(r.wages)), fmt(sum('wages')), 'bg-slate-50'],
+        ['【現金流出】長期借款固定利息', rows.map(r => fmt(r.ltInt)), fmt(sum('ltInt')), ''],
+        ['【現金流出】德國設備資本支出', rows.map(r => fmt(r.capex)), fmt(sum('capex')), 'bg-slate-50'],
+        ['現金流出總計 (Disbursements)', rows.map(r => fmt(r.disb)), fmt(sum('disb')), 'bg-rose-50/70 font-bold text-rose-900'],
+        ['【季度本業淨現金流】(Net CF)', rows.map(r => fmt(r.netCF, true)), fmt(totNetCF, true), 'bg-amber-50 font-bold text-brand-700'],
+      ];
+      document.getElementById('tbl-cash-budget').innerHTML = cbRows.map(([lbl, vals, tot, cls]) =>
+        `<tr class="${cls}"><td class="px-3 py-2 font-sans">${lbl}</td>${vals.map(v => `<td class="px-3 py-2 text-right">${v}</td>`).join('')}<td class="px-3 py-2 text-right">${tot}</td></tr>`
+      ).join('');
+
+      // Render Treasury Table
+      const trRows = [
+        ['期初現金餘額', rows.map(r => fmt(r.begCash)), fmt(BEG_CASH_Q1), ''],
+        ['當季本業淨現金流', rows.map(r => fmt(r.netCF, true)), fmt(totNetCF, true), 'bg-slate-50'],
+        ['前期短期投資利息收入', rows.map(r => fmt(r.stIntInc, true)), fmt(totInvInc, true), 'text-emerald-700'],
+        ['前期短期借款利息支出', rows.map(r => fmt(-r.stIntExp)), fmt(-totDebtExp), 'bg-slate-50 text-rose-700'],
+        ['調度前現金總額', rows.map(r => fmt(r.preCash)), '—', 'font-bold bg-slate-100'],
+        ['目標最低安全現金餘額', rows.map(r => fmt(r.targetCash)), fmt(targetCash), ''],
+        ['【當季現金多餘 / (缺口)】', rows.map(r => fmt(r.surpDef, true)), fmt(sum('surpDef'), true), 'bg-amber-50 font-bold'],
+        ['當季新增 / (償還) 短期借款', rows.map(r => fmt(r.netDebtChg, true)), '高峰 ' + fmt(peakDebt), 'text-rose-700'],
+        ['當季新增 / (贖回) 短期投資', rows.map(r => fmt(r.netInvChg, true)), fmt(sum('netInvChg'), true), 'bg-slate-50 text-emerald-700'],
+        ['期末現金餘額', rows.map(r => fmt(r.endCash)), fmt(targetCash), ''],
+        ['期末累計短期借款餘額', rows.map(r => fmt(r.cumDebt)), fmt(endDebt), endDebt > 0 ? 'bg-rose-50 font-bold text-rose-700' : 'bg-slate-50'],
+        ['【期末累計短期投資餘額】', rows.map(r => fmt(r.cumInv)), fmt(endInv), 'bg-emerald-50 font-bold text-emerald-800'],
+      ];
+      document.getElementById('tbl-treasury').innerHTML = trRows.map(([lbl, vals, tot, cls]) =>
+        `<tr class="${cls}"><td class="px-3 py-2 font-sans">${lbl}</td>${vals.map(v => `<td class="px-3 py-2 text-right">${v}</td>`).join('')}<td class="px-3 py-2 text-right">${tot}</td></tr>`
+      ).join('');
+
+      updateCharts(rows);
+    }
+
+    function updateCharts(rows) {
+      const labels = ['第一季 (Q1)', '第二季 (Q2)', '第三季 (Q3)', '第四季 (Q4)'];
+      const ctx1 = document.getElementById('cfChart').getContext('2d');
+      if (cfChart) cfChart.destroy();
+      cfChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: '現金流入 (Collections)', data: rows.map(r => Math.round(r.coll)), backgroundColor: 'rgba(5, 150, 105, 0.78)', borderRadius: 6 },
+            { label: '現金流出 (Disbursements)', data: rows.map(r => Math.round(r.disb)), backgroundColor: 'rgba(220, 38, 38, 0.75)', borderRadius: 6 },
+            { label: '本業淨現金流 (Net CF)', data: rows.map(r => Math.round(r.netCF)), type: 'line', borderColor: '#1B365D', backgroundColor: '#1B365D', borderWidth: 3, tension: 0.25, pointRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } } }
+        }
+      });
+
+      const ctx2 = document.getElementById('treasuryChart').getContext('2d');
+      if (treasuryChart) treasuryChart.destroy();
+      treasuryChart = new Chart(ctx2, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: '累計短期投資餘額 (Surplus Invest)', data: rows.map(r => Math.round(r.cumInv)), borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.12)', fill: true, borderWidth: 3, tension: 0.25, pointRadius: 5 },
+            { label: '累計短期借款餘額 (ST Borrowing)', data: rows.map(r => Math.round(r.cumDebt)), borderColor: '#DC2626', backgroundColor: 'rgba(220,38,38,0.12)', fill: true, borderWidth: 3, tension: 0.25, pointRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } } }
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', recalc);
+  </script>
+</body>
+</html>

@@ -164,8 +164,8 @@
               onchange="onTier1Change(this.value)" 
               class="bg-slate-950 border border-slate-700 hover:border-sky-500 rounded-xl px-3 py-1.5 text-xs font-extrabold text-white focus:outline-none focus:ring-1 focus:ring-sky-500 transition cursor-pointer pr-7 appearance-none"
             >
-              <option value="sem11501">🎓 11501 學期課程主控台 (3 堂課 ‧ 47 週次 ‧ 3 大個案)</option>
-              <option value="cases">💼 實務財務個案教學庫 (個案 1, 2 & 3 ‧ 運算模型)</option>
+              <option value="sem11501">🎓 11501 學期課程主控台 (3 堂課 ‧ 47 週次 ‧ 4 大個案)</option>
+              <option value="cases">💼 實務財務個案教學庫 (個案 1, 2, 3 & 4 ‧ 運算模型)</option>
               <option value="fincalc">🧮 財務計算分析 (財務決策模型 ‧ 互動試算)</option>
               <option value="sem11502">🌱 11502 學期課程 (三民高中 / 信託)</option>
               <option value="theses">📚 碩士論文與實證研究 (金金併 / 0050 ETF)</option>
@@ -405,7 +405,7 @@
             shortName: '領導與管理',
             badge: 'EMBA 碩專',
             icon: 'fa-crown text-amber-400',
-            sub: 'EMBA 碩士在職專班 ‧ 11 主題 ＋ 3 大實務財務個案',
+            sub: 'EMBA 碩士在職專班 ‧ 11 主題 ＋ 4 大實務財務個案',
             homeUrl: '11501 領導與管理/index.html',
             items: [
               { code: 'W02', title: '從管理者到領導者：Management vs. Leadership', desc: '釐清管理者（管事）與領導者（帶人）本質差異，掌握領導四大面向與轉換心態。', html: '11501 領導與管理/第二週_從管理者到領導者_Management_vs_Leadership.html', docx: '11501 領導與管理/領導與管理_W2_第一主題_從管理者到領導者.docx' },
@@ -461,6 +461,22 @@
                 htmlAnalysis: '11501 領導與管理/財務個案/財務個案3/個案三解析.html',
                 htmlTheory: '11501 領導與管理/財務個案/財務個案3/SRE_財務個案_財務理論與實證應用_資本結構與MM定理強化版.html',
                 docxTheory: '11501 領導與管理/財務個案/財務個案3/SRE_財務個案_財務理論與實證應用_資本結構與MM定理強化版.docx'
+              },
+              {
+                code: 'Case 04',
+                title: '財務個案 4：Piepkorn Manufacturing (PM)',
+                desc: '哈佛商學院經典營運資金管理個案：滾動式季度現金預算表（Cash Budget）、短期融資與貨幣市場投資自動調度（Cash Sweep）、目標安全現金餘額敏感度權衡（$100k vs. $80k）、現金轉換週期（CCC）、現金折扣 EAR 與設備融資租賃優化。',
+                html: '11501 領導與管理/財務個案/財務個案4/index.html',
+                htmlPresentation: '11501 領導與管理/財務個案/財務個案4/教學簡報網站：Piepkorn_Manufacturing.html',
+                interactiveTool: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_互動式財務模型.html',
+                excelModel: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_完整解析財務模型.xlsx',
+                docxContent: '11501 領導與管理/財務個案/財務個案4/4. 個案內容：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx',
+                docxAnalysis: '11501 領導與管理/財務個案/財務個案4/4. 個案解析：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx',
+                docxGuide: '11501 領導與管理/財務個案/財務個案4/4. 教學指引：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx',
+                docx: '11501 領導與管理/財務個案/財務個案4/4. 教學指引：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx',
+                htmlAnalysis: '11501 領導與管理/財務個案/財務個案4/個案四解析.html',
+                htmlTheory: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.html',
+                docxTheory: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.docx'
               }
             ]
           },
@@ -646,6 +662,47 @@
               }
             ]
           },
+          case4: {
+            id: 'case4',
+            name: '財務個案 4：Piepkorn Manufacturing',
+            shortName: '個案 4：Piepkorn Manufacturing',
+            badge: '營運資金 ‧ 現金預算',
+            icon: 'fa-boxes-stacked text-sky-400',
+            sub: '營運資金管理、現金預算表、短期融資調度與現金轉換週期',
+            homeUrl: '11501 領導與管理/財務個案/財務個案4/index.html',
+            items: [
+              {
+                code: '個案 4 全套',
+                title: 'Piepkorn Manufacturing：營運資金管理、現金預算與短期財務規劃',
+                desc: '哈佛商學院經典營運資金管理個案：告別「兩個鞋盒」直覺記帳，精算四季度滾動現金預算表、Q4 $200,000 德國折疊設備資本支出與自動資金掃描（Cash Sweep），並深入探討 $100k vs. $80k 安全現金敏感度與 CCC 全面優化。',
+                html: '11501 領導與管理/財務個案/財務個案4/index.html',
+                htmlPresentation: '11501 領導與管理/財務個案/財務個案4/教學簡報網站：Piepkorn_Manufacturing.html',
+                interactiveTool: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_互動式財務模型.html',
+                excelModel: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_完整解析財務模型.xlsx',
+                docxContent: '11501 領導與管理/財務個案/財務個案4/4. 個案內容：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx',
+                docxAnalysis: '11501 領導與管理/財務個案/財務個案4/4. 個案解析：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx',
+                docxGuide: '11501 領導與管理/財務個案/財務個案4/4. 教學指引：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx',
+                docx: '11501 領導與管理/財務個案/財務個案4/4. 教學指引：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx',
+                htmlAnalysis: '11501 領導與管理/財務個案/財務個案4/個案四解析.html',
+                htmlTheory: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.html',
+                docxTheory: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.docx'
+              },
+              {
+                code: '個案解析講義',
+                title: 'Piepkorn Manufacturing：營運資金管理與短期財務規劃（個案解析與推導詳解）',
+                desc: '哈佛商學院經典個案完整解析網頁版 Word 教學文件：四大問題逐步數學推導、Q1–Q4 現金預算表、短期融資投資複利調度表、目標現金 $100k vs. $80k 風險權衡與決策備忘錄。含 MathJax 方程式排版。',
+                html: '11501 領導與管理/財務個案/財務個案4/個案四解析.html',
+                docx: '11501 領導與管理/財務個案/財務個案4/4. 個案解析：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx'
+              },
+              {
+                code: '個案理論講義',
+                title: 'Piepkorn Manufacturing：營運資金管理、現金預算與短期財務規劃（財務金融理論完整教學講義）',
+                desc: '哈佛商學院經典個案完整理論深化網頁版 Word 教學文件：14 章完整理論架構，涵蓋現金轉換週期（CCC）、鮑莫爾與米勒-奧爾最適現金模型、商業信用折扣 EAR、設備融資租賃、製造業全球實證與原紙通膨壓力測試。',
+                html: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.html',
+                docx: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.docx'
+              }
+            ]
+          },
         }
       },
 
@@ -792,6 +849,37 @@
                 desc: '哈佛商學院經典個案完整理論深化網頁版 Word 教學文件：14 章完整理論架構、MM 無稅套利、利息稅盾、MM 第二定理、權衡理論、融資順位、經理人創傷烙印與 REITs 實證。含 MathJax 方程式與 Word 公式。',
                 html: '11501 領導與管理/財務個案/財務個案3/SRE_財務個案_財務理論與實證應用_資本結構與MM定理強化版.html',
                 docx: '11501 領導與管理/財務個案/財務個案3/SRE_財務個案_財務理論與實證應用_資本結構與MM定理強化版.docx'
+              }
+            ]
+          },
+          pm_working_capital: {
+            id: 'pm_working_capital',
+            name: 'Piepkorn Manufacturing 營運資金與現金預算模型',
+            shortName: '營運資金與現金預算模型',
+            badge: '哈佛商院 ‧ 現金預算',
+            icon: 'fa-boxes-stacked text-sky-400',
+            sub: '滾動現金預算、短期自動調度與原紙通膨壓力測試互動模擬',
+            homeUrl: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_互動式財務模型.html',
+            items: [
+              {
+                code: '互動運算模型',
+                title: 'Piepkorn Manufacturing 營運資金管理、現金預算與壓力測試即時動態模型',
+                desc: '即時調整目標安全現金（$40k–$200k）、客戶收現天數 DSO（15–75天）、原物料採購佔比（40%–80%）、Q4 設備資本支出及短投／短借利率，一鍵切換基準、$80k 敏感度、設備租賃與 75% 紙漿通膨壓力測試情境！',
+                html: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_互動式財務模型.html',
+                interactiveTool: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_互動式財務模型.html',
+                excelModel: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_完整解析財務模型.xlsx',
+                htmlPresentation: '11501 領導與管理/財務個案/財務個案4/教學簡報網站：Piepkorn_Manufacturing.html',
+                htmlAnalysis: '11501 領導與管理/財務個案/財務個案4/個案四解析.html',
+                htmlTheory: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.html',
+                docxTheory: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.docx',
+                docx: '11501 領導與管理/財務個案/財務個案4/4. 個案解析：Piepkorn Manufacturing_營運資金管理、現金預算與短期財務規劃.docx'
+              },
+              {
+                code: '個案理論講義',
+                title: 'Piepkorn Manufacturing：營運資金管理、現金預算與短期財務規劃（財務金融理論完整教學講義）',
+                desc: '14 章完整理論深化講義：現金轉換週期（CCC）、鮑莫爾與米勒-奧爾模型、商業信用折扣 EAR、設備融資租賃、製造業全球實證與壓力測試精解。',
+                html: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.html',
+                docx: '11501 領導與管理/財務個案/財務個案4/PM_財務個案_財務理論與實證應用_營運資金管理與現金預算強化版.docx'
               }
             ]
           },
@@ -974,7 +1062,9 @@
       case1: 'https://williamslchang-blip.github.io/11501-leadership-and-management/',
       case2: 'https://williamslchang-blip.github.io/11501-leadership-and-management/',
       case3: 'https://williamslchang-blip.github.io/11501-leadership-and-management/',
+      case4: 'https://williamslchang-blip.github.io/11501-leadership-and-management/',
       sre_capital_structure: 'https://williamslchang-blip.github.io/11501-leadership-and-management/',
+      pm_working_capital: 'https://williamslchang-blip.github.io/11501-leadership-and-management/',
       climate: 'https://williamslchang-blip.github.io/master-portal/',
       hubbard_wacc: 'https://williamslchang-blip.github.io/master-portal/',
       aerotaiwan_pension: 'https://williamslchang-blip.github.io/master-portal/',
@@ -993,7 +1083,9 @@
       case1: 'https://raw.githubusercontent.com/williamslchang-blip/11501-leadership-and-management/main/',
       case2: 'https://raw.githubusercontent.com/williamslchang-blip/11501-leadership-and-management/main/',
       case3: 'https://raw.githubusercontent.com/williamslchang-blip/11501-leadership-and-management/main/',
+      case4: 'https://raw.githubusercontent.com/williamslchang-blip/11501-leadership-and-management/main/',
       sre_capital_structure: 'https://raw.githubusercontent.com/williamslchang-blip/11501-leadership-and-management/main/',
+      pm_working_capital: 'https://raw.githubusercontent.com/williamslchang-blip/11501-leadership-and-management/main/',
       climate: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
       hubbard_wacc: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
       aerotaiwan_pension: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',

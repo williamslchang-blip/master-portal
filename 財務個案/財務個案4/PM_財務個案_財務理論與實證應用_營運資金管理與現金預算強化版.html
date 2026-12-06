@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piepkorn Manufacturing（PM）營運資金管理、現金預算與短期財務規劃｜財務金融理論完整教學講義</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1B365D;
+      --primary-light: #2A4D7F;
+      --secondary: #556677;
+      --accent: #C07D2B;
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --success: #059669;
+      --danger: #DC2626;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+    .header-card {
+      background: linear-gradient(135deg, #1B365D 0%, #0F172A 100%);
+      color: white; padding: 40px 36px; border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25); margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 9999px;
+      font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    h1 { font-size: 2.05rem; font-weight: 800; line-height: 1.3; margin: 0 0 12px 0; letter-spacing: -0.02em; }
+    .subtitle { font-size: 1.05rem; color: #CBD5E1; margin-bottom: 20px; font-weight: 400; }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px; font-size: 0.9rem; color: #94A3B8;
+    }
+    .meta-item strong { color: #F8FAFC; }
+    .section-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 32px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    h2 { font-size: 1.48rem; color: var(--primary); border-bottom: 2px solid #E2E8F0; padding-bottom: 10px; margin-top: 0; margin-bottom: 20px; }
+    h3 { font-size: 1.15rem; color: var(--primary-light); margin-top: 22px; margin-bottom: 10px; }
+    p { margin: 0 0 14px 0; }
+    ul { margin: 0 0 16px 0; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .callout {
+      background: #F1F5F9; border-left: 4px solid var(--primary); padding: 18px 20px;
+      border-radius: 0 8px 8px 0; margin: 20px 0; font-size: 0.95rem;
+    }
+    .callout-success { background: #ECFDF5; border-left-color: var(--success); color: #065F46; }
+    .callout-danger { background: #FEF2F2; border-left-color: var(--danger); color: #991B1B; }
+    .callout-quote { background: #FFFBEB; border-left-color: var(--accent); }
+    .table-container { overflow-x: auto; margin: 20px 0; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+    th { background-color: var(--primary); color: white; font-weight: 600; padding: 12px 14px; border-bottom: 2px solid var(--border); }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    tr:nth-child(even) { background-color: #F8FAFC; }
+    tr:hover { background-color: #F1F5F9; }
+    .text-right { text-align: right; }
+    .highlight-val { font-weight: bold; color: var(--primary); }
+    .success-val { font-weight: bold; color: var(--success); }
+    .danger-val { font-weight: bold; color: var(--danger); }
+    .qa-item { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #FAFCFF; }
+    .qa-q { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .footer { text-align: center; padding: 30px 0; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 40px; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Top Navigation Bar -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#1B365D;color:#ffffff;border-radius:8px;margin-bottom:25px;font-size:14px;flex-wrap:wrap;gap:10px;">
+    <div style="font-weight:bold;letter-spacing:0.5px;">
+      <strong>財務個案四</strong> ｜ 財務金融理論完整教學講義（第 1–14 章）
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="index.html" style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">回主頁 / 三柱簡報</a>
+      <a href="個案四解析.html" style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">個案解析講義</a>
+      <a href="財務個案4_Piepkorn_Manufacturing_互動式財務模型.html" style="color:#ffffff;background:#d97706;text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:bold;border:1px solid #d97706;">互動財務模型</a>
+      <a href="財務個案4_Piepkorn_Manufacturing_完整解析財務模型.xlsx" download style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">下載 Excel</a>
+    </div>
+  </div>
+
+  <!-- Header Banner -->
+  <div class="header-card">
+    <div class="badge">HBS-FIN-11501-TH04 ｜ 財務金融理論深化專題</div>
+    <h1>Piepkorn Manufacturing（PM）<br>營運資金管理、現金預算與短期財務規劃</h1>
+    <div class="subtitle">現金轉換週期（CCC）、滾動式現金預算表、最適安全現金模型與商業信用政策優化</div>
+    <div class="meta-grid">
+      <div class="meta-item">適用對象：<strong>EMBA / MBA / 財務碩士專案</strong></div>
+      <div class="meta-item">授課領域：<strong>領導與管理 / 公司財務策略</strong></div>
+      <div class="meta-item">編製日期：<strong>2026 年 12 月</strong></div>
+      <div class="meta-item">版本：<strong>教學整合與理論深化強化版</strong></div>
+    </div>
+  </div>
+
+  <!-- Reading Guide -->
+  <div class="section-card">
+    <h2>閱讀指引</h2>
+    <p>本講義聚焦經典之 <strong>Piepkorn Manufacturing（PM）</strong> 營運資金管理個案，系統性整合滾動式季度現金預算、現金轉換週期（CCC）、鮑莫爾與米勒-奧爾最適現金存量模型、商業信用折扣隱含有效年利率（EAR）、設備融資租賃期限匹配原則以及製造業全球實證研究。協助學員建立從「兩個鞋盒的直覺管理」邁向「科學現代化企業資金調度中心（Corporate Treasury）」的完整決策框架。</p>
+  </div>
+
+  <!-- Ch 1 -->
+  <div class="section-card">
+    <h2>一、個案概況與核心決策</h2>
+    <p>Piepkorn Manufacturing 為美國中西部專精於瓦楞紙箱與工業包裝的中小型製造企業，本年度四季度預估營收達 <strong>$3,702,000 美元</strong>。公司提前一季採購原物料（佔次季預估銷售 50%），應收帳款平均 45 天收現（當季 50%、次季 50%），應付帳款約 53–54 天付現（當季 40%、次季 60%），工資與營業費用為當季銷售 20%，固定長期債息每季 $10,500，並須於 Q4 投入 <strong>$200,000</strong> 引進德國高精度自動紙箱折疊設備。</p>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>政策決策維度</th>
+            <th class="text-right">基準政策（目標現金 $100,000）</th>
+            <th class="text-right">調降方案（目標現金 $80,000）</th>
+            <th>管理與理論決策啟示</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>全年度本業營運淨現金流</td><td class="text-right highlight-val">+$803,300</td><td class="text-right">+$803,300</td><td>本業毛利與有利帳期結構創造充沛現金</td></tr>
+          <tr><td>Q4 單季淨現金流（含 $200k 設備）</td><td class="text-right success-val">+$111,500</td><td class="text-right">+$111,500</td><td>完全自籌德國自動化設備，無須舉借短債</td></tr>
+          <tr><td>全年度高峰短期借款</td><td class="text-right success-val">$0</td><td class="text-right">$0</td><td>零短期銀行借貸，免付 6.14% EAR 利息</td></tr>
+          <tr><td>本年度累計短投利息收入 (Q1–Q4)</td><td class="text-right">$13,944.67</td><td class="text-right">$14,550.69</td><td>調降僅多賺 +$606.02（次年穩態 +$812.08/年）</td></tr>
+          <tr><td>Q4 期末累計短期投資餘額</td><td class="text-right highlight-val">$837,244.67</td><td class="text-right">$857,850.69</td><td>導入自動資金掃描，徹底告別零息睡覺現金</td></tr>
+          <tr><td>即時安全現金緩衝墊</td><td class="text-right success-val">$100,000</td><td class="text-right danger-val">$80,000 (-20%)</td><td>為微薄利息削弱 20% 防線，風險收益嚴重失衡</td></tr>
+          <tr><td><strong>最終決策建議</strong></td><td class="text-right success-val">強烈維持</td><td class="text-right danger-val">建議否決</td><td>維持 $100k 底線，改由 CCC 與租賃深化優化</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ch 2 -->
+  <div class="section-card">
+    <h2>二、理論知識地圖（五層理論架構體系）</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>理論層次</th><th>核心概念與數學模型</th><th>個案對應決策模組</th><th>管理與實務意涵</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>第一層：現金本質</strong></td><td>權責發生制獲利 vs. 收付實現制流動性</td><td>解開『帳面賺錢卻發不出薪水』迷思</td><td>確立『現金為王（Cash is King）』短期鐵律</td></tr>
+          <tr><td><strong>第二層：週期動態</strong></td><td>營運週期 (OC) 與現金轉換週期 (CCC)</td><td>剖析提前備料、DSO 45天與 DPO 53天結構</td><td>精準追蹤營運資金海綿效應的來源</td></tr>
+          <tr><td><strong>第三層：預算精算</strong></td><td>滾動式季度現金預算、自動資金掃描</td><td>編制 Q1–Q4 預算表與 $837k 複利投資計劃</td><td>以科學預測取代桌下兩個鞋盒直覺</td></tr>
+          <tr><td><strong>第四層：最適存量</strong></td><td>鮑莫爾模型 (Baumol)、米勒-奧爾模型</td><td>量化 $100k vs. $80k 現金底線權衡</td><td>平衡機會成本與突發衝擊之流動性防線</td></tr>
+          <tr><td><strong>第五層：策略優化</strong></td><td>商業信用 EAR、設備租賃、ERP 治理</td><td>應對客戶延帳 60 天、評估 5 年設備租賃</td><td>將財務部升級為企業策略與供應鏈引擎</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ch 3 -->
+  <div class="section-card">
+    <h2>三、基礎理論：會計獲利性（Profitability）與流動清償力（Liquidity）的本質背離</h2>
+    <p>企業實務中最常見的悲劇並非『沒有訂單』，而是『訂單暴增導致的黑字倒閉（Profitable Bankruptcy）』。損益表採權責發生制（Accrual Basis），貨物送出即認列銷貨收入、機器買入分 5–10 年提列折舊；但真實世界的供應商、員工與德國設備商只接受真金白銀的現金。</p>
+    <div class="callout callout-quote">
+      <strong>核心警示：</strong>在 Piepkorn 案例中，當銷貨由前年 Q4 的 $800,000 飆升至 Q3 的 $996,000（成長 +24.5%），提前一季備料與 45 天客戶賒銷就像海綿般預先吸收現金；加上 Q4 單筆 $200,000 階梯式資本支出（Lumpy Cash Outflow），唯有編制收付實現制的現金預算表，才能看清真實資金水位。
+    </div>
+  </div>
+
+  <!-- Ch 4 -->
+  <div class="section-card">
+    <h2>四、營運週期（Operating Cycle）與現金轉換週期（CCC）動態模型</h2>
+    <p>Richards &amp; Laughlin（1980）提出的現金轉換週期衡量「現金支付給供應商」到「向客戶收回現金」之間的淨天數：</p>
+    <div class="callout">
+      $$\text{營運週期 (OC)} = \text{DIO（存貨週轉天數）} + \text{DSO（應收帳款天數）}$$
+      $$\text{現金轉換週期 (CCC)} = \text{DIO} + \text{DSO} - \text{DPO（應付帳款天數）}$$
+    </div>
+    <p>在 Piepkorn 的商業條件中，客戶收現天數 $\text{DSO} \approx 90 \times 50\% = 45\text{ 天}$，而供應商付款天數 $\text{DPO} \approx 90 \times 60\% = 54\text{ 天}$（個案備註約 53 天）。由於 $\text{DPO} > \text{DSO}$，公司實質享有供應商提供的 8–9 天淨無息融資緩衝，大幅對沖提前一季備料所佔用的存貨資金，是公司能持續創造充沛現金盈餘的關鍵結構優勢。</p>
+  </div>
+
+  <!-- Ch 5 -->
+  <div class="section-card">
+    <h2>五、滾動式現金預算表（Cash Budgeting）與時間差精算架構</h2>
+    <p>精確的季度現金預算表建立在三大時間銜接紀律上：</p>
+    <ul>
+      <li><strong>前期餘額連續性：</strong>本年 Q1 的現金流入有 $400,000 來自前年 Q4 銷貨尾款；Q1 原物料付現有 $259,050 來自前年 Q4 採購尾款。</li>
+      <li><strong>備料領先銷貨排程：</strong>製造業必須提前進料生產，故本季採購額 $P_t = 50\% \times S_{t+1}$，推導 Q4 採購時必須取得次年 Q1 銷售預測（$880,000）。</li>
+      <li><strong>自動資金掃描（Cash Sweep）：</strong>每季末檢視「調度前現金總額」與目標安全線 $100,000 之差額，超額資金優先償還短債後全數轉入貨幣市場生息（1.0%/季），資金赤字則優先贖回短投後再動用銀行短期信用額度（1.5%/季）。</li>
+    </ul>
+  </div>
+
+  <!-- Ch 6 -->
+  <div class="section-card">
+    <h2>六、最適現金餘額理論：鮑莫爾模型（Baumol）與米勒-奧爾模型（Miller-Orr）</h2>
+    <p>企業持有現金存在「持有機會成本（放棄短投利息）」與「短缺／交易成本（頻繁變現手續費與緊急借款高息）」的經典權衡：</p>
+    <div class="callout">
+      <strong>1. 鮑莫爾確定型模型（Baumol, 1952）：</strong>
+      $$C^* = \sqrt{\frac{2 \cdot F \cdot T}{K}}$$
+      <strong>2. 米勒-奧爾隨機型模型（Miller &amp; Orr, 1966）：</strong>
+      $$Z^* = L + \left(\frac{3 F \sigma^2}{4 K}\right)^{1/3}, \qquad H^* = 3 Z^* - 2 L$$
+    </div>
+    <p>其中 $L$ 為安全現金下限（Piepkorn 設定之 $100,000），$\sigma^2$ 為每日淨現金流變異數。當外部景氣與紙漿原料波動加劇導致 $\sigma^2$ 上升時，理論明確指出企業應<strong>提高</strong>而非調降安全現金區間。Piepkorn 將 $L$ 由 $100k 砍至 $80k 僅換得本年 $606.02 利息，卻大幅提高觸及違約底線之風險，完全違反最適現金管理原則。</p>
+  </div>
+
+  <!-- Ch 7 -->
+  <div class="section-card">
+    <h2>七、短期財務策略權衡：穩健型（Flexible）vs. 積極型（Restrictive）政策</h2>
+    <ul>
+      <li><strong>穩健型政策（Flexible Short-Term Policy）：</strong>保持充裕現金、有價證券與安全存貨，並以中長期資金支應大部分季節性需求。優勢是營運穩定、免受景氣反轉與利率急升衝擊；劣勢是資金持有成本略高。</li>
+      <li><strong>積極型政策（Restrictive Short-Term Policy）：</strong>將現金與存貨壓縮至極限，高度依賴銀行短期借款週轉。優勢是資金週轉率高；劣勢是一旦遇上客戶延帳或原物料暴漲，極易觸發信用緊縮與停工危機。</li>
+    </ul>
+    <p>Piepkorn 採行「$100,000 支票安全線 + 超額資金自動掃描投入 4.06% EAR 貨幣市場」之設計，正是兼顧<strong>穩健防禦</strong>與<strong>資金效率</strong>的現代化混合典範。</p>
+  </div>
+
+  <!-- Ch 8 -->
+  <div class="section-card">
+    <h2>八、商業信用政策（Trade Credit）與現金折扣隱含有效年利率（EAR）</h2>
+    <p>當大客戶以轉單威脅要求將帳期由 45 天延至 60 天時，財務部應以現金折扣之隱含年化成本（EAR）作為談判武器：</p>
+    <div class="callout callout-success">
+      $$\text{EAR}_{\text{放棄現金折扣}} = \left(1 + \frac{d}{1 - d}\right)^{\frac{365}{\text{Net Days} - \text{Discount Days}}} - 1$$
+      • <strong>1/15, net 45：</strong> $\text{EAR} = \left(1 + \frac{0.01}{0.99}\right)^{365/30} - 1 = \mathbf{13.01\%}$（遠高於客戶銀行借貸利率，有效促使 15 天內提前付款）<br>
+      • <strong>2/10, net 30：</strong> $\text{EAR} = \left(1 + \frac{0.02}{0.98}\right)^{365/20} - 1 = \mathbf{44.59\%}$（強力加速電商與中小型客戶現金回籠）
+    </div>
+    <p>相較之下，若無條件答應延長至 Net 60，全年度平均應收帳款餘額將由 $462,750 暴增至 $617,000，平白多鎖死 <strong>$154,250 美元</strong>現金並大幅拉升呆帳曝險！</p>
+  </div>
+
+  <!-- Ch 9 -->
+  <div class="section-card">
+    <h2>九、存貨管理、供應鏈金融與應付帳款浮差（DPO Float）優化</h2>
+    <p>瓦楞紙箱製造商的原紙採購佔銷貨成本比重最高。優化供應鏈現金流應雙管齊下：（1）與上游紙廠導入「框架合約＋分批準時交貨（JIT / VMI）」，在不缺料的前提下縮減提前備料之 DIO 天數；（2）嚴格落實「到期日精準付款」原則，在不損害商業信用與急單支援的前提下，充分保留 53–54 天無息供應商融資浮差，絕不無償提前付現。</p>
+  </div>
+
+  <!-- Ch 10 -->
+  <div class="section-card">
+    <h2>十、資本支出融資搭配：一次付現 vs. 設備融資租賃（Equipment Leasing）</h2>
+    <p>根據公司金融之<strong>期限匹配原則（Maturity Matching Principle）</strong>，壽命長達 5–10 年的德國自動化折疊設備屬於長期資產，應評估採行 5 年期（20 季）、季利率 1.5%（APR 6.0%）之設備融資租賃：</p>
+    <div class="callout">
+      $$\text{PMT} = \$200,000 \times \frac{0.015 \times (1.015)^{20}}{(1.015)^{20} - 1} = \mathbf{\$11,649.15 \text{ 美元 / 季}}$$
+    </div>
+    <p>採行融資租賃可於 Q4 立即保留 <strong>$188,350.85 美元</strong>流動資金，消除單季階梯式大額現金斷崖，同時將租金分期計入稅前費用以享有節稅效益，為公司在面對原料波動或產能擴張時保留極高財務彈性。</p>
+  </div>
+
+  <!-- Ch 11 -->
+  <div class="section-card">
+    <h2>十一、製造業營運資金管理（WCM）與企業績效之全球實證研究</h2>
+    <p>實證文獻高度一致證實營運資金效率對企業價值的關鍵貢獻：<strong>Shin &amp; Soenen（1998）</strong>分析近 59,000 筆美國上市公司樣本，證實淨貿易週期（NTC）越短，企業獲利能力與風險調整後股票超額報酬越高；<strong>Deloof（2003）</strong>研究比利時千家大型非金融企業，亦證明壓縮應收帳款天數與存貨天數可顯著推升營業毛利。</p>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>製造業細分標竿</th><th class="text-right">典型 DSO</th><th class="text-right">典型 DPO</th><th class="text-right">典型 CCC</th><th>管理核心特徵</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>美國中小型紙類包裝同業中位數</td><td class="text-right">42–52 天</td><td class="text-right">38–48 天</td><td class="text-right">45–65 天</td><td>原料波動大、季節性備料明顯</td></tr>
+          <tr><td>全球領先包裝巨頭 (如 IP)</td><td class="text-right">35–42 天</td><td class="text-right">55–68 天</td><td class="text-right">20–35 天</td><td>強大供應鏈議價力與自動化 ERP</td></tr>
+          <tr><td><strong>Piepkorn Manufacturing (現狀)</strong></td><td class="text-right highlight-val">45 天</td><td class="text-right highlight-val">53–54 天</td><td class="text-right">具 DPO 優勢</td><td>現金流體質優異，痛點為鞋盒治理</td></tr>
+          <tr><td><strong>Piepkorn (優化後目標)</strong></td><td class="text-right success-val">32–35 天</td><td class="text-right success-val">54–60 天</td><td class="text-right success-val">縮短 15+ 天</td><td>導入現金折扣 + 帳齡監控 + 自動掃描</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ch 12 -->
+  <div class="section-card">
+    <h2>十二、關鍵理論爭點與常見誤解（十問十答）</h2>
+    <div class="qa-item"><div class="qa-q">Q1：為何 Q4 支付了 20 萬美元買德國設備，全年度卻完全不用向銀行借錢？</div><div>因為本業現金毛利率逾 30%（原料 50%、工資 20%），且 DPO 長於 DSO，Q1–Q3 已累積 $718,559 短投儲備，Q4 單季收現 $960,000 扣除含設備款之總流出 $848,500 後仍淨流入 +$111,500。</div></div>
+    <div class="qa-item"><div class="qa-q">Q2：既然公司這麼會賺現金，為何過去皮普康先生常覺得帳戶快見底？</div><div>「兩個鞋盒」造成發票漏催、客戶惡意拖延、供應商擠兌請款及缺乏滾動預警，導致資訊不透明引發的人為短暫流動性緊繃。</div></div>
+    <div class="qa-item"><div class="qa-q">Q3：為何計算 Q1 現金流必須使用前年 Q4 的銷售與採購數據？</div><div>跨年度營運是連續的：前年 Q4 銷貨的 50%（$400,000）與採購的 60%（$259,050）會在今年 Q1 實際收付現，遺漏將導致 Q1 淨現金流嚴重失真 $140,950。</div></div>
+    <div class="qa-item"><div class="qa-q">Q4：為何 Q4 原物料採購必須依賴次年 Q1 預估銷貨（$880,000）？</div><div>製造業須提前一季採購備料排產（$P_t = 0.50 \times S_{t+1}$），故 Q4 採購額為 $440,000，其中 40%（$176,000）須於本年 Q4 付現。</div></div>
+    <div class="qa-item"><div class="qa-q">Q5：目標現金降至 $80k，為何當年度增量利息是 $606.02 而非 $800？</div><div>釋放的 $20,000 係於 Q1 期末才轉入貨幣市場，當年度僅完整複利計息 Q2、Q3、Q4 三個季度（$200 + $202 + $204.02 = $606.02）；進入次年全年四季度穩態滾存後，年化增量複利為 $812.08。</div></div>
+    <div class="qa-item"><div class="qa-q">Q6：季利率 1.0%（投資）與 1.5%（借款）對應之有效年利率（EAR）為何？</div><div>投資 EAR $= (1.01)^4 - 1 = 4.06\%$（APR 4.0%）；借款 EAR $= (1.015)^4 - 1 = 6.14\%$（APR 6.0%）。</div></div>
+    <div class="qa-item"><div class="qa-q">Q7：為何應拒絕大客戶將帳期無條件延長至 60 天？</div><div>延長 15 天會使平均應收帳款膨脹 33%（多佔用約 $154,250 現金）並拉高呆帳風險；改採 <code>1/15, net 45</code> 現金折扣能以經濟誘因縮短實際收款天數。</div></div>
+    <div class="qa-item"><div class="qa-q">Q8：延長應付帳款天數是否意味著可以故意拖欠供應商？</div><div>絕非如此！惡意逾期將摧毀信用評等與急單支援；正確做法是嚴守合約到期日準時電子付款，合法極大化 53–54 天的無息信用浮差。</div></div>
+    <div class="qa-item"><div class="qa-q">Q9：帳上已有 $83.7 萬短期投資，為何仍須簽訂銀行備用循環額度？</div><div>備用額度應在財務最健康時以低費率簽妥作為「流動性保險」，防止未來原紙暴漲或大客戶違約時遭遇銀行雨天收傘。</div></div>
+    <div class="qa-item"><div class="qa-q">Q10：累積至年底的 $837,245 短期投資應長期停泊在貨幣市場嗎？</div><div>貨幣市場僅是短期過渡停泊池；一旦超額資金遠高於營運緩衝所需，管理層應啟動長期資本配置評估（自動化擴產、償還高息長債或發放股東股利）。</div></div>
+  </div>
+
+  <!-- Ch 13 -->
+  <div class="section-card">
+    <h2>十三、課堂實戰綜合討論題與示範精解（壓力測試情境）</h2>
+    <div class="callout callout-danger">
+      <strong>【深度壓力測試題】：原紙通膨 × 客戶延帳「雙重風暴」</strong><br>
+      假設明年爆發紙漿供應鏈危機，原物料採購佔次季銷售比例由 <strong>50% 飆升至 75%</strong>，同時客戶平均收款天數（DSO）由 <strong>45 天惡化至 60 天</strong>（當季收現降至 33.33%），其餘條件不變。公司全年度的資金水位與短期借款將如何演變？
+    </div>
+    <p><strong>【示範精解】：</strong></p>
+    <ul>
+      <li><strong>盈餘瞬間翻轉為借貸危機：</strong>在原物料佔比 75% 與 DSO 60 天的雙重打擊下，各季採購付現暴增 50%，疊加 Q4 資本支出 $200,000 後，公司將徹底耗盡期初超額現金與前三季累積資金，並於第四季爆發約 <strong>$125,000 美元</strong> 的高峰短期銀行借款缺口（若 DSO 惡化至 75 天，缺口更擴大至 <strong>$147,000</strong>）。</li>
+      <li><strong>預先防禦解方：</strong>（1）平時即備妥 $200,000 銀行循環信用額度；（2）將德國設備改採 5 年期融資租賃（季付 $11,649），Q4 立即省下 $188,351 現金流出，瞬間化解借貸危機；（3）與客戶簽訂紙價浮動轉嫁條款並推動現金折扣縮短 DSO。</li>
+    </ul>
+  </div>
+
+  <!-- Ch 14 -->
+  <div class="section-card">
+    <h2>十四、課程結論與學習成果總結</h2>
+    <p>Piepkorn Manufacturing 個案揭示了中小製造業跨越成長瓶頸的財務密碼：</p>
+    <ul>
+      <li><strong>數據取代鞋盒：</strong>建立四季度滾動現金預算表，才能徹底區分帳面獲利與真實流動性。</li>
+      <li><strong>效率兼顧安全：</strong>以自動資金掃描賺取 $13,945 無風險短投利息，同時堅守 $100,000 安全緩衝底線，不因小利危及生存。</li>
+      <li><strong>以 CCC 驅動轉型：</strong>結合現金折扣 EAR、DPO 浮差管理、設備融資租賃與雲端 ERP 帳齡控管，打造世界級營運資金競爭力！</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Piepkorn Manufacturing (PM) 財務金融理論完整教學講義 ｜ 國立大學商管碩士在職專班 領導與管理課程 ｜ 2026年12月
+  </div>
+</div>
+</body>
+</html>
