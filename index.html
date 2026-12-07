@@ -169,6 +169,7 @@
               <option value="fincalc">🧮 財務計算分析 (財務決策模型 ‧ 互動試算)</option>
               <option value="sem11502">🌱 11502 學期課程 (三民高中 / 信託)</option>
               <option value="theses">📚 碩士論文與實證研究 (金金併 / 0050 ETF)</option>
+              <option value="research">🔬 學術研究 (觀光餐旅頂刊概念圖譜 ‧ 實證語料)</option>
             </select>
             <i class="fa-solid fa-chevron-down absolute right-2.5 top-2.5 text-[9px] text-slate-400 pointer-events-none"></i>
           </div>
@@ -381,7 +382,7 @@
       Master Portal ‧ 115學年度 商管教學、實務個案與財務運算總門戶
     </p>
     <p class="text-[11px] text-slate-500">
-      跨學期架構：11501 學期課程 ‧ 實務財務個案教學庫 ‧ 財務計算分析 ‧ 11502 學期課程 (預留擴充) ‧ 碩士論文指導 ‧ 授課教師：張書濂 教授
+      跨學期架構：11501 學期課程 ‧ 實務財務個案教學庫 ‧ 財務計算分析 ‧ 11502 學期課程 (預留擴充) ‧ 碩士論文指導 ‧ 學術研究 ‧ 授課教師：張書濂 教授
     </p>
   </footer>
 
@@ -1049,6 +1050,40 @@
             ]
           }
         }
+      },
+
+      // ==========================================
+      // 6. 學術研究 (國際頂刊文獻計量與專題圖譜)
+      // ==========================================
+      research: {
+        id: 'research',
+        name: '學術研究',
+        icon: 'fa-microscope text-cyan-400',
+        homeUrl: '學術研究/觀光旅遊類研究主題/index.html',
+        subCategories: {
+          tourism_hospitality: {
+            id: 'tourism_hospitality',
+            name: '觀光旅遊類研究主題 (2025–2026 頂刊盤點)',
+            shortName: '觀光旅遊類研究主題',
+            badge: '七大 SSCI 頂刊 ‧ N=2,386',
+            icon: 'fa-diagram-project text-cyan-400',
+            sub: '2025–2026 國際七大觀光餐旅期刊概念分配結合圖譜、研究趨勢與次級資料議題',
+            homeUrl: '學術研究/觀光旅遊類研究主題/index.html',
+            items: [
+              {
+                code: '概念圖譜',
+                title: '2025–2026 國際七大觀光餐旅頂刊（N=2,386）學術研究概念分配與結合圖譜',
+                desc: '涵蓋 TM、JTR、ATR、IJHM、IJCHM、JST、JHMM 共 2,386 篇實證語料，提供雙環跨領域概念網絡、三層結構 Sankey 流向、8×8 前沿共現與 Lift 親和度矩陣、28 大微觀概念 2D MDS 語意星系圖、實證方法熱力矩陣，點擊任一節點或連線可即時鑽取對應論文清單與 DOI。',
+                html: '學術研究/觀光旅遊類研究主題/index.html',
+                excelModel: '學術研究/觀光旅遊類研究主題/2025-2026_七大觀光餐旅期刊論文總表_2386篇.xlsx',
+                docxReport: '學術研究/觀光旅遊類研究主題/2025-2026_國際七大觀光餐旅期刊研究主題分析與建議.docx',
+                docxSecondary: '學術研究/觀光旅遊類研究主題/2025-2026_觀光餐旅次級資料研究類別與議題整理.docx',
+                imgMap1: '學術研究/觀光旅遊類研究主題/圖1_2025-2026_觀光餐旅研究概念分配與跨領域結合網絡圖.png',
+                imgMap2: '學術研究/觀光旅遊類研究主題/圖2_2025-2026_主研究領域×前沿概念×實證方法結合熱力矩陣.png'
+              }
+            ]
+          }
+        }
       }
     };
 
@@ -1073,7 +1108,8 @@
       lump_vs_dca: 'https://williamslchang-blip.github.io/master-portal/',
       pension_planning: 'https://williamslchang-blip.github.io/master-portal/',
       green_finance_esg: 'https://williamslchang-blip.github.io/master-portal/',
-      trust: 'https://williamslchang-blip.github.io/master-portal/'
+      trust: 'https://williamslchang-blip.github.io/master-portal/',
+      tourism_hospitality: 'https://williamslchang-blip.github.io/master-portal/'
     };
 
     const GITHUB_RAW_BASE = {
@@ -1094,7 +1130,8 @@
       lump_vs_dca: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
       pension_planning: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
       green_finance_esg: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
-      trust: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/'
+      trust: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
+      tourism_hospitality: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/'
     };
 
     function resolveUrl(path, courseId) {
@@ -1339,6 +1376,7 @@
 
       const isCases = lvl1.id === 'cases' || Boolean(item.docxContent || (item.interactiveTool && item.excelModel));
       const isFinCalc = lvl1.id === 'fincalc';
+      const isResearch = lvl1.id === 'research';
 
       // Breadcrumbs
       document.getElementById('breadTier1').textContent = lvl1.name;
@@ -1347,7 +1385,7 @@
 
       // Canvas Header
       document.getElementById('canvasBadge').textContent = item.code;
-      document.getElementById('canvasBadge').className = `px-2.5 py-0.5 rounded-lg text-xs font-black text-white shadow-sm ${isCases ? 'bg-rose-600' : isFinCalc ? 'bg-amber-600' : 'bg-sky-600'}`;
+      document.getElementById('canvasBadge').className = `px-2.5 py-0.5 rounded-lg text-xs font-black text-white shadow-sm ${isCases ? 'bg-rose-600' : isFinCalc ? 'bg-amber-600' : isResearch ? 'bg-cyan-600' : 'bg-sky-600'}`;
       document.getElementById('canvasCategoryLabel').textContent = `${lvl1.name} ❯ ${lvl2.name} (${lvl2.badge})`;
       document.getElementById('canvasTitle').textContent = item.title;
       document.getElementById('canvasDesc').textContent = item.desc;
@@ -1363,7 +1401,7 @@
 
       // External Link in Header
       document.getElementById('externalPortalLink').href = resolveUrl(lvl2.homeUrl, currentTier2);
-      document.getElementById('externalPortalText').textContent = isCases ? '個案專區' : isFinCalc ? '運算專區' : '專區總入口';
+      document.getElementById('externalPortalText').textContent = isCases ? '個案專區' : isFinCalc ? '運算專區' : isResearch ? '學術研究專區' : '專區總入口';
 
       // Dynamic Action Buttons
       const actionsBox = document.getElementById('canvasActionsContainer');
@@ -1549,6 +1587,60 @@
         `;
 
         document.getElementById('viewerTabsSwitch').classList.add('hidden');
+      } else if (isResearch) {
+        const resHtmlUrl = resolveUrl(item.html, currentTier2);
+        const resExcelUrl = item.excelModel ? resolveUrl(item.excelModel, currentTier2) : '';
+        const resReportUrl = item.docxReport ? resolveUrl(item.docxReport, currentTier2) : '';
+        const resSecondaryUrl = item.docxSecondary ? resolveUrl(item.docxSecondary, currentTier2) : '';
+        const resImg1Url = item.imgMap1 ? resolveUrl(item.imgMap1, currentTier2) : '';
+        const resImg2Url = item.imgMap2 ? resolveUrl(item.imgMap2, currentTier2) : '';
+
+        actionsBox.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+              <a href="${resHtmlUrl}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <i class="fa-solid fa-diagram-project"></i>
+                <span>開啟全螢幕互動概念圖譜</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+              </a>
+
+              ${resExcelUrl ? `
+                <a href="${resExcelUrl}" download class="py-2.5 px-3 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/80 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                  <i class="fa-regular fa-file-excel"></i>
+                  <span>下載論文總表 2,386 篇 (.xlsx)</span>
+                  <i class="fa-solid fa-download text-[9px]"></i>
+                </a>
+              ` : ''}
+
+              ${resReportUrl ? `
+                <a href="${resReportUrl}" download class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                  <i class="fa-regular fa-file-word"></i>
+                  <span>研究主題分析與建議 (.docx)</span>
+                  <i class="fa-solid fa-download text-[9px]"></i>
+                </a>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1.5 border-t border-slate-800/60 text-xs">
+              ${resSecondaryUrl ? `
+                <a href="${resSecondaryUrl}" download class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-1.5">
+                  <i class="fa-regular fa-file-lines text-emerald-400"></i> 次級資料研究議題整理.docx
+                </a>
+              ` : ''}
+              ${resImg1Url ? `
+                <a href="${resImg1Url}" target="_blank" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-1.5">
+                  <i class="fa-regular fa-image text-cyan-400"></i> 靜態圖 1：概念分配結合網絡.png
+                </a>
+              ` : ''}
+              ${resImg2Url ? `
+                <a href="${resImg2Url}" target="_blank" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-1.5">
+                  <i class="fa-regular fa-image text-amber-400"></i> 靜態圖 2：領域×方法熱力矩陣.png
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        document.getElementById('viewerTabsSwitch').classList.add('hidden');
       } else {
         // Standard Course Actions
         const courseHtmlUrl = resolveUrl(item.html, currentTier2);
@@ -1640,6 +1732,9 @@
       } else if (currentTier1 === 'fincalc') {
         rawTargetUrl = item.html || item.interactiveTool;
         document.getElementById('viewerTypeLabel').textContent = '財務計算分析互動預覽';
+      } else if (currentTier1 === 'research') {
+        rawTargetUrl = item.html;
+        document.getElementById('viewerTypeLabel').textContent = '學術研究概念圖譜互動預覽';
       } else {
         document.getElementById('viewerTypeLabel').textContent = '教學簡報網站預覽';
       }
