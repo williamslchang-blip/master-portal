@@ -1,0 +1,98 @@
+name: Monthly Tourism & Hospitality Journal Sync
+
+on:
+  schedule:
+    # 15:00 UTC = 23:00 Asia/Taipei (UTC+8) on days 28-31 every month.
+    # The month-end guard step below ensures execution strictly on the exact last day of each month.
+    - cron: '0 15 28-31 * *'
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: '回溯抓取天數（Crossref 發表日，預設 90 天並依 DOI 自動去重）'
+        required: false
+        default: '90'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: monthly-tourism-journal-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-journals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if today (Asia/Taipei) is the last day of the month
+        id: guard
+        shell: python
+        run: |
+          import datetime, os
+          from zoneinfo import ZoneInfo
+
+          event = os.environ.get('GITHUB_EVENT_NAME', '')
+          now_tp = datetime.datetime.now(ZoneInfo('Asia/Taipei'))
+          is_last_day = (now_tp + datetime.timedelta(days=1)).day == 1
+          should_run = (event != 'schedule') or is_last_day
+
+          print(f"Event={event} | Taipei time={now_tp.strftime('%Y-%m-%d %H:%M %Z')} | is_last_day={is_last_day} | should_run={should_run}")
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write(f"should_run={'true' if should_run else 'false'}\n")
+              f.write(f"run_date={now_tp.strftime('%Y-%m-%d')}\n")
+
+      - name: Checkout repository
+        if: steps.guard.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        if: steps.guard.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install CJK fonts and Python dependencies
+        if: steps.guard.outputs.should_run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          python -m pip install --upgrade pip -q
+          pip install -q openpyxl numpy matplotlib
+
+      - name: Crawl latest 7-journal articles & rebuild atlas, Excel, and static PNGs
+        if: steps.guard.outputs.should_run == 'true'
+        env:
+          LOOKBACK_DAYS: ${{ github.event.inputs.lookback_days || '90' }}
+          RUN_MODE: ${{ github.event_name }}
+        run: |
+          python "學術研究/觀光旅遊類研究主題/scripts/monthly_update.py" \
+            --lookback-days "${LOOKBACK_DAYS}" \
+            --mode "${RUN_MODE}"
+
+      - name: Commit and push updated corpus & visualizations
+        if: steps.guard.outputs.should_run == 'true'
+        id: commit_step
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "index.html" "學術研究/觀光旅遊類研究主題/"
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          SUMMARY=$(python -c "import json; d=json.load(open('學術研究/觀光旅遊類研究主題/update_log.json', encoding='utf-8'))['latest']; print(f\"N={d['total_papers']} (+{d['added_total']})\")")
+          git commit -m "chore(research): monthly 7-journal sync (${{ steps.guard.outputs.run_date }}) - ${SUMMARY}"
+          git push origin main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger GitHub Pages rebuild
+        if: steps.guard.outputs.should_run == 'true' && steps.commit_step.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
