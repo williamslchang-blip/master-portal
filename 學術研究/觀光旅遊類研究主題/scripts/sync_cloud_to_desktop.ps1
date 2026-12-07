@@ -19,9 +19,12 @@ function Write-SyncLog([string]$Msg) {
 
 try {
     Write-SyncLog "Starting cloud-to-desktop sync..."
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     $pullOut = & git -C $RepoDir pull --ff-only origin main 2>&1
     $exitCode = $LASTEXITCODE
-    $pullStr = ($pullOut | Out-String).Trim()
+    $ErrorActionPreference = $prevEap
+    $pullStr = ($pullOut | ForEach-Object { $_.ToString() }) -join " | "
     if ($exitCode -ne 0) {
         Write-SyncLog "ERROR: git pull failed (exit=$exitCode): $pullStr"
         exit $exitCode
