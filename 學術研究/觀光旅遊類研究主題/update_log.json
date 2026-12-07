@@ -1,0 +1,40 @@
+{
+  "latest": {
+    "timestamp": "2026-12-07 10:01 UTC+8",
+    "last_updated_date": "2026-12-07",
+    "added_total": 0,
+    "added_by_journal": {},
+    "total_papers": 2647,
+    "mode": "b4-guard-fix"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-07 10:01 UTC+8",
+      "last_updated_date": "2026-12-07",
+      "added_total": 0,
+      "added_by_journal": {},
+      "total_papers": 2647,
+      "mode": "b4-guard-fix"
+    },
+    {
+      "timestamp": "2026-12-07 09:57 UTC+8",
+      "last_updated_date": "2026-12-07",
+      "added_total": 261,
+      "added_by_journal": {
+        "TM": 84,
+        "ATR": 12,
+        "IJHM": 165
+      },
+      "total_papers": 2647,
+      "mode": "live-verification"
+    },
+    {
+      "timestamp": "2026-12-07 09:55 UTC+8",
+      "last_updated_date": "2026-12-07",
+      "added_total": 0,
+      "added_by_journal": {},
+      "total_papers": 2386,
+      "mode": "initial-setup"
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "tracks": [
+    {
+      "id": "S01",
+      "num": "類別 1",
+      "title": "上市櫃餐旅／航空／飯店 REITs 財務、股價、年報與 ESG 檔案",
+      "access": "commercial",
+      "accessLabel": "學校商用資料庫為主（10-K 年報免費）",
+      "corpusNote": "原整理盤點約 126 篇",
+      "sources": "WRDS（Compustat / CRSP / ExecuComp / BoardEx）、LSEG (Refinitiv) / Bloomberg、台灣 TEJ、中國 CSMAR、SEC EDGAR（10-K 年報與法說會逐字稿免費）、MSCI / Refinitiv / 華證 ESG 評級",
+      "journals": "IJHM / JST / IJCHM / TM",
+      "methods": "面板迴歸、事件研究（Event Study）、DID、財報文本分析",
+      "color": "#0284c7",
+      "topics": [
+        "企業 AI 導入／數位轉型宣告對股價異常報酬（事件研究）與危機營運韌性之影響",
+        "ESG 績效、ESG 委員會與「企業漂綠（Greenwashing）」對飯店 REITs／航空／餐旅企業信用風險、資本成本與估值之影響",
+        "董事會獨立性、CEO 知名度與政治意識形態對促銷、創新與永續策略績效之調節效果"
+      ],
+      "exemplars": [
+        {
+          "j": "JTR",
+          "y": 2026,
+          "ti": "Adoption of AI for Travel: Corporate Strategies and Firm Value",
+          "au": "Djavlonbek Kadirov",
+          "doi": "10.1177/00472875261487619"
+        },
+        {
+          "j": "IJCHM",
+          "y": 2026,
+          "ti": "The multifaceted role of digital transformation in restaurant resilience",
+          "au": "Woojin Lee et al.",
+          "doi": "10.1108/ijchm-05-2025-0690"
+        },
+        {
+          "j": "JST",
+          "y": 2026,
+          "ti": "Sectoral effect of ESG on financial performance: evidence from global hotel real estate investment trusts",
+          "au": "Chyi Lin Lee & Jian Liang",
+          "doi": "10.1080/09669582.2026.2686209"
+        },
+        {
+          "j": "ATR",
+          "y": 2026,
+          "ti": "Airline governance and resilience under systemic risk",
+          "au": "Mehmet Sahiner & Suliman Alshahmy",
+          "doi": "10.1016/j.annals.2026.104319"
+        },
+        {
+          "j": "JST",
+          "y": 2026,
+          "ti": "ESG breadth as a risk-reducing signal: the moderating role of ESG committees in the hospitality industry",
+          "au": "Sungbeen Park & Sujin Song",
+          "doi": "10.1080/09669582.2026.2709197"
+        },
+        {
+          "j": "JTR",
+          "y": 2026,
+          "ti": "Information Asymmetry in Tourism Market: The Bilateral Effects of ESG Practices on Firm Profitability",
+          "au": "Dongdong Wu & Hui Li",
+          "doi": "10.1177/00472875251332950"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "num": "類別 2",
+      "title": "平台與線上評論資料（Airbnb / OTA / 餐飲點評）",
+      "access": "free",
+      "accessLabel": "免費公開下載或公開網頁擷取",
+      "corpusNote": "原整理盤點約 131 篇",
+      "sources": "Inside Airbnb（免費提供全球數十城市歷史多期房源、價格、日曆與評論面板）、TripAdvisor、Yelp、Expedia、Booking.com、Google Maps",
+      "journals": "IJHM / IJCHM / TM / JHMM",
+      "methods": "準自然實驗 DID、動態定價與評分計量、NLP 文本分析",
+      "color": "#4f46e5",
+      "topics": [
+        "生成式 AI 對平台生態之準自然實驗（DID）：平台導入「AI 評論摘要」對用戶撰寫意願的影響，或 ChatGPT 上線後房源文案與訂房需求變化",
+        "動態定價、降價導致「取消—重訂」收益漏損、取消補償透明度與帳單金額對星等評分之前景理論錨定效應",
+        "房東專業化（多房源地理分散）、平台認證徽章與內隱偏見對入住率與定價權之影響"
+      ],
+      "exemplars": [
+        {
+          "j": "JHMM",
+          "y": 2026,
+          "ti": "From review consumption to review creation: how AI-generated summaries reshape user contributions on travel platforms",
+          "au": "Tian-Yu Han et al.",
+          "doi": "10.1080/19368623.2026.2734369"
+        },
+        {
+          "j": "TM",
+          "y": 2026,
+          "ti": "Cross-role transfer of artificial intelligence capabilities: The impact of generative artificial intelligence on Airbnb listing demand",
+          "au": "Jian-Wu Bi et al.",
+          "doi": "10.1016/j.tourman.2026.105476"
+        },
+        {
+          "j": "JTR",
+          "y": 2026,
+          "ti": "The Power of AI-Generated Content: Evidence From the Peer-to-Peer Accommodation Market",
+          "au": "Ningyuan Fan et al.",
+          "doi": "10.1177/00472875251332951"
+        },
+        {
+          "j": "ATR",
+          "y": 2026,
+          "ti": "When the check shapes the stars: Prospect-theory driven effects on online restaurant ratings",
+          "au": "Juan Luis Nicolau et al.",
+          "doi": "10.1016/j.annals.2026.104282"
+        },
+        {
+          "j": "IJHM",
+          "y": 2026,
+          "ti": "Cancel, rebook, save: Revenue leakage from price cuts in hotels",
+          "au": "Martyna Kmiecik & Nuno Antonio",
+          "doi": "10.1016/j.ijhm.2026.104647"
+        },
+        {
+          "j": "IJHM",
+          "y": 2026,
+          "ti": "Trust signals under information asymmetry: Interaction effects of reviews and certification badges in platform markets",
+          "au": "Jiwon Yang",
+          "doi": "10.1016/j.ijhm.2026.104707"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "num": "類別 3",
+      "title": "宏觀官方統計、政策衝擊與跨國／城市面板",
+      "access": "free",
+      "accessLabel": "完全免費政府與國際組織公開資料",
+      "corpusNote": "原整理盤點約 119 篇",
+      "sources": "UN Tourism、OECD、World Bank、IMF、交通部觀光署 / JNTO / Eurostat / NTTO、UNESCO 世界遺產名錄、簽證/ETS/旅遊稅時程、政府施政報告與 Google Trends",
+      "journals": "TM / ATR / JST / JTR / IJCHM",
+      "methods": "多期 DID、合成控制（SCM）、雙重機器學習（DML）、需求預測",
+      "color": "#059669",
+      "topics": [
+        "重大政策準自然實驗：過境免簽、碳交易市場（ETS）、氣候調適城市試點、世界遺產登錄、反腐或大型賽事對入境觀光、飯店績效與企業漂綠的因果效應",
+        "觀光稅制與宏觀財富分配：房產財富與房貸壓力對旅遊消費的擠出效應、觀光發展對鄉村所得成長與通膨下餐旅薪資結構",
+        "融合宏觀變數或 LLM 政府政策文本（萃取政府觀光關注度）之混合深度學習觀光需求預測"
+      ],
+      "exemplars": [
+        {
+          "j": "JTR",
+          "y": 2026,
+          "ti": "Transit Visa-Free and Inbound Tourism: City-Level Evidence from China",
+          "au": "Zongwei Hu et al.",
+          "doi": "10.1177/00472875261454674"
+        },
+        {
+          "j": "JST",
+          "y": 2026,
+          "ti": "Emissions trading scheme, carbon price and tourism specialization",
+          "au": "Jiekuan Zhang",
+          "doi": "10.1080/09669582.2026.2719933"
+        },
+        {
+          "j": "JST",
+          "y": 2026,
+          "ti": "World heritage designation and corporate greenwashing: a tourism brand governance perspective",
+          "au": "Dan Ma et al.",
+          "doi": "10.1080/09669582.2026.2762379"
+        },
+        {
+          "j": "TM",
+          "y": 2026,
+          "ti": "Old questions, new methods: Revisiting the economic effects of hosting mega-sport events",
+          "au": "David Boto-García & María Santana-Gallego",
+          "doi": "10.1016/j.tourman.2025.105324"
+        },
+        {
+          "j": "TM",
+          "y": 2026,
+          "ti": "How anti-corruption campaigns reshape high-end hotel industry performance: A quasi-natural experiment based on double machine learning",
+          "au": "Hao Luo & Xiaomei Zeng",
+          "doi": "10.1016/j.tourman.2025.105337"
+        },
+        {
+          "j": "TM",
+          "y": 2026,
+          "ti": "Housing wealth, mortgage debt, and tourism demand: Navigating urban-rural institutional divides and financial constraints in the context of China",
+          "au": "Yiying Li et al.",
+          "doi": "10.1016/j.tourman.2025.105381"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "num": "類別 4",
+      "title": "氣候變遷、極端天氣、天災、地緣政治與航空／海運大數據",
+      "access": "free",
+      "accessLabel": "幾乎全為免費科學與公開資料庫",
+      "corpusNote": "原整理盤點約 116 篇",
+      "sources": "NOAA / Copernicus ERA5 氣象格點、PM2.5／野火煙霧監測、EM-DAT 國際災害庫、GDELT / GPR 地緣政治風險指數、OpenSky 航班軌跡、衛星 AIS 船舶資料",
+      "journals": "JST / ATR / TM / JTR",
+      "methods": "外生衝擊因果識別、空間面板、可解釋 ML、碳效率與碳足跡模型",
+      "color": "#dc2626",
+      "topics": [
+        "極端氣候、野火煙霧、熱浪與天災對旅遊流之外生衝擊（區分國內 vs. 入境觀光之治理差異或回訪客異質影響）",
+        "地緣政治衝突、戰爭與恐怖主義對跨國旅遊流之衝擊與鄰國替代外溢（合成控制法、可解釋機器學習）",
+        "運用航空大數據或衛星 AIS 船舶軌跡，精算航空與郵輪旅遊之真實碳足跡與碳效率"
+      ],
+      "exemplars": [
+        {
+          "j": "TM",
+          "y": 2026,
+          "ti": "Natural disasters and global tourism flows: Intensity, vulnerability and moderating factors",
+          "au": "Léopold Biardeau et al.",
+          "doi": "10.1016/j.tourman.2025.105390"
+        },
+        {
+          "j": "JTR",
+          "y": 2026,
+          "ti": "“Smoke on the Water”: Wildfire Smoke Impacts on Commercial River Recreation",
+          "au": "Paige Fery et al.",
+          "doi": "10.1177/00472875241307898"
+        },
+        {
+          "j": "JTR",
+          "y": 2026,
+          "ti": "When Disaster Hits, Governance Splits: Different Effects on Domestic and Inbound Tourism",
+          "au": "Selahattin Tolga Er & Ender Demir",
+          "doi": "10.1177/00472875261456330"
+        },
+        {
+          "j": "ATR",
+          "y": 2025,
+          "ti": "The impact of war on tourism: A synthetic control and causal configuration analysis",
+          "au": "Peng Hu & Derek D. Wang",
+          "doi": "10.1016/j.annals.2025.104014"
+        },
+        {
+          "j": "JST",
+          "y": 2026,
+          "ti": "Aviation big data-driven tourism carbon efficiency evaluation: evidence from China",
+          "au": "Ruizhi Wang et al.",
+          "doi": "10.1080/09669582.2025.2501056"
+        },
+        {
+          "j": "JST",
+          "y": 2026,
+          "ti": "The carbon footprint of Antarctic tourism: an update of carbon emissions based on satellite Automatic Identification System (AIS) data",
+          "au": "Daniela Cajiao et al.",
+          "doi": "10.1080/09669582.2025.2542823"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "num": "類別 5",
+      "title": "社群媒體、短影音與多模態 UGC（文字＋圖像＋影片）",
+      "access": "free",
+      "accessLabel": "免費公開貼文／影音擷取（新聞庫為校內訂閱）",
+      "corpusNote": "原整理盤點約 83 篇",
+      "sources": "Instagram、YouTube、Reddit、抖音／TikTok、小紅書、微博公開貼文與影音；LexisNexis、GDELT 媒體新聞報導",
+      "journals": "TM / JTR / IJHM / IJCHM",
+      "methods": "多模態深度學習、LLM 情緒與反諷偵測、樣本外需求／績效預測",
+      "color": "#ea580c",
+      "topics": [
+        "多模態深度學習（融合影片畫面、音訊與文字）預測國內外旅遊需求、飯店營運績效或跨平台目的地感知差異",
+        "導入大型語言模型（LLM）強化評論探勘（反諷偵測、訊號不一致度量化），驗證相對於傳統詞典法之預測增益",
+        "生活成本危機、戰時媒體框架或 DMO Instagram 視覺策展對公共數位論述與互動表現之影響"
+      ],
+      "exemplars": [
+        {
+          "j": "JTR",
+          "y": 2026,
+          "ti": "Decoding Destination Appeal: Multimodal Social Media Videos in Domestic Tourism Forecasting",
+          "au": "Xin Li et al.",
+          "doi": "10.1177/00472875261454670"
+        },
+        {
+          "j": "TM",
+          "y": 2026,
+          "ti": "Improving sentiment analysis in tourism through LLM-enhanced irony detection",
+          "au": "Wenhui Liu et al.",
+          "doi": "10.1016/j.tourman.2025.105272"
+        },
+        {
+          "j": "JTR",
+          "y": 2026,
+          "ti": "Beyond the Noise: Uncovering the Value of Inconsistent Signals in User-Generated Content for Hotel Performance Forecasting",
+          "au": "Ling-Yang He & Yuting Wang",
+          "doi": "10.1177/00472875261437258"
+        },
+        {
+          "j": "JST",
+          "y": 2026,
+          "ti": "Eco-friendly travel during the cost-of-living crisis: beliefs, emotions, and sentiments in digital discourse",
+          "au": "Ali B. Mahmoud et al.",
+          "doi": "10.1080/09669582.2026.2675364"
+        },
+        {
+          "j": "TM",
+          "y": 2026,
+          "ti": "Assessing the impact of DMOs' photo curation practices on Instagram user engagement",
+          "au": "Yutong Han et al.",
+          "doi": "10.1016/j.tourman.2026.105420"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "num": "類別 6",
+      "title": "開放地理空間／生態與勞動市場／專利公開檔案",
+      "access": "free",
+      "accessLabel": "免費公開資料或公開求職／評論網站",
+      "corpusNote": "原整理盤點約 52 篇",
+      "sources": "eBird 鳥類觀測紀錄、國家公園公開入園數、OpenStreetMap (POI)、NASA VIIRS 夜燈衛星；Glassdoor 員工匿名評論、Indeed / LinkedIn 職缺文本、USPTO / Lens.org 專利庫",
+      "journals": "IJHM / IJCHM（員工與專利）｜TM / JST / JTR（空間與生態）",
+      "methods": "員工評論文本分析、職缺技能探勘、遊憩需求與擁擠定價模型、專利引用網絡",
+      "color": "#db2777",
+      "topics": [
+        "免發問卷切入「餐旅組織行為與人資（OB/HR）」：以 Glassdoor 員工評論檢驗 DEI / Woke washing、CSR 或企業 AI 轉型對員工滿意度與推薦意願之影響；以職缺文本追蹤 AI 技能需求",
+        "開放式景點遊憩需求與過度旅遊管制：以 eBird 群眾外包紀錄或國家公園公開入園數估算最適擁擠定價，或以 VIIRS 夜燈分析夜遊生態權衡",
+        "專利與技術創新波：結合主題模型與專利引用分析餐旅 AI／元宇宙技術創新路徑"
+      ],
+      "exemplars": [
+        {
+          "j": "IJHM",
+          "y": 2026,
+          "ti": "Woke washing won’t work: The effects of inclusive cues on online employee review sites on job seekers’ application intentions",
+          "au": "Yunxuan Carrie Zhang et al.",
+          "doi": "10.1016/j.ijhm.2025.104414"
+        },
+        {
+          "j": "IJCHM",
+          "y": 2026,
+          "ti": "Hotel online employee experiences and employee satisfaction and recommendation: an evolutionary stimulus-organism-response perspective",
+          "au": "Zongwei Hu et al.",
+          "doi": "10.1108/ijchm-10-2025-1467"
+        },
+        {
+          "j": "TM",
+          "y": 2025,
+          "ti": "Mapping the landscape of employer value propositions in Asian hotels through online job postings analysis",
+          "au": "Ada Lo et al.",
+          "doi": "10.1016/j.tourman.2025.105184"
+        },
+        {
+          "j": "TM",
+          "y": 2026,
+          "ti": "Modeling recreation and tourism demand using crowdsourced data: An application to visitation statistics from the eBird project",
+          "au": "Richard T. Melstrom & Carson Reeling",
+          "doi": "10.1016/j.tourman.2025.105276"
+        },
+        {
+          "j": "JTR",
+          "y": 2025,
+          "ti": "More People Would Visit Yellowstone if it Weren’t So Crowded: Optimal Congestion Pricing for High Demand Protected Areas",
+          "au": "Taurey Carr & Stephen C. Newbold",
+          "doi": "10.1177/00472875251316267"
+        },
+        {
+          "j": "IJCHM",
+          "y": 2026,
+          "ti": "Metaverse innovation pathways: a topic modelling and patent analysis",
+          "au": "Pratik Tarafdar et al.",
+          "doi": "10.1108/ijchm-11-2025-1695"
+        }
+      ]
+    }
+  ],
+  "topicConversions": [
+    {
+      "level": "direct",
+      "badge": "🟢 直接適用（純次級）",
+      "topic": "題目 3：碳基動態定價／極端氣候 × 餐旅與航空財務韌性",
+      "plan": "直接串接上市櫃餐旅／航空財報與股價（Compustat / TEJ / CSMAR）＋ESG 與碳排評級＋NOAA / EM-DAT 極端天氣事件＋各國 ETS / 碳稅時點，以事件研究或 DID 檢驗估值與現金流復原力。",
+      "tracks": [
+        "S01",
+        "S04"
+      ]
+    },
+    {
+      "level": "direct",
+      "badge": "🟢 直接適用（純次級）",
+      "topic": "題目 7：OTA 與平台規則／演算法變動對中小業者收益與存續之重分配",
+      "plan": "使用 Inside Airbnb 多期公開面板（房價、可訂天數、評論數、上下架存續狀態），結合平台費率調整、取消政策或城市短租法規／AI 工具上線時點進行準自然實驗 DID。",
+      "tracks": [
+        "S02"
+      ]
+    },
+    {
+      "level": "adapt",
+      "badge": "🟡 可改寫為次級版",
+      "topic": "題目 4：AI 壓力與第一線員工離職／倦怠",
+      "plan": "將企業內部縱貫追蹤改寫為「Glassdoor 餐旅員工多期評論文本＋Indeed 職缺 AI 技能詞頻＋企業 10-K 年報 AI 導入揭露時點」，以面板模型與文本分析檢驗員工情緒與留任評價變化。",
+      "tracks": [
+        "S06",
+        "S01"
+      ]
+    },
+    {
+      "level": "adapt",
+      "badge": "🟡 可改寫為次級版",
+      "topic": "題目 5：過度旅遊治理、擁擠定價與空間外溢",
+      "plan": "將數位分身合作改寫為「國家公園／景點公開入園統計＋Inside Airbnb 鄰近區域房價與供給變化＋旅遊稅／總量管制政策實施日」，以 DID 或合成控制法檢驗人潮空間外溢。",
+      "tracks": [
+        "S03",
+        "S06"
+      ]
+    },
+    {
+      "level": "adapt",
+      "badge": "🟡 可改寫為次級版",
+      "topic": "題目 6：網紅／AI 內容行銷之真實轉化效果",
+      "plan": "將平台合作隨機分派改寫為「YouTube / Instagram / 抖音公開多模態貼文與互動指標」，串接目的地 Google Trends 搜尋量、公開入園數或平台評論增量進行時間序列／面板驗證。",
+      "tracks": [
+        "S05",
+        "S03"
+      ]
+    },
+    {
+      "level": "primary",
+      "badge": "⚪ 建議保留一手資料",
+      "topic": "題目 1（AI 奉承實驗）、題目 2（餐廳廚餘 RCT）、題目 8（穿戴 HRV）",
+      "plan": "此三題之核心識別強度建立於隨機實驗控制、實際餐盤秤重或生理感測追蹤，若僅採次級資料較難維持原有因果效度，建議留待具實驗室或企業場域合作條件時執行。",
+      "tracks": []
+    }
+  ],
+  "principles": [
+    {
+      "title": "原則 1：因果識別優先於單純資料量大",
+      "body": "單純爬取數萬筆評論跑情緒分數或普通 OLS 在頂刊常被質疑內生性；務必尋找外生衝擊（政策實施、簽證開放、平台導入 AI 功能、極端天氣／天災、企業宣告），搭配 DID、事件研究、合成控制、工具變數與安慰劑檢定（Placebo analysis）。"
+    },
+    {
+      "title": "原則 2：跨源資料串接（Data Fusion）創造差異化",
+      "body": "將兩個原本分離的公開／現成資料庫以「企業—年份」、「城市—月份」或「景點—日期」主鍵合併即可形成門檻（如：上市財報 × 氣象災害、Inside Airbnb × 城市短租法規、Glassdoor 員工評論 × ESG 評級）。"
+    },
+    {
+      "title": "原則 3：預測／ML 路線必備樣本外驗證與可解釋性",
+      "body": "若採深度學習、多模態模型或 LLM 預測需求與績效，須報告時間序列滾動樣本外誤差（Out-of-sample）、特徵重要性拆解（如 SHAP）並扣合定價、收益管理或政策配置意涵。"
+    }
+  ],
+  "pitfalls": [
+    {
+      "risk": "僅呈現觀察相關性，忽略內生性與遺漏變數",
+      "fix": "導入外生衝擊（政策分期實施、平台改版日、異常氣象），補做平行趨勢、安慰劑檢定與異質性穩健估計（如 Callaway-Sant'Anna DID）。"
+    },
+    {
+      "risk": "只分析單一平台星等或詞頻，缺乏真實市場結果",
+      "fix": "串接客觀營運或市場結果變數（房源訂房天數、股價異常報酬、入園人次、房價變動）；若採 LLM 標註文本，須提供人工抽樣一致性驗證（Inter-coder reliability）。"
+    },
+    {
+      "risk": "代理變數（Proxy）與理論構念落差過大",
+      "fix": "明確界定操作定義與系統邊界（區分總碳排 vs. 排放強度、區分日曆封鎖 vs. 實際成交），並於穩健性檢定更換替代指標。"
+    }
+  ]
+}
