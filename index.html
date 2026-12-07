@@ -1072,8 +1072,8 @@
             items: [
               {
                 code: '概念圖譜',
-                title: '2025–2026 國際七大觀光餐旅頂刊（N=2,386）學術研究概念分配與結合圖譜',
-                desc: '涵蓋 TM、JTR、ATR、IJHM、IJCHM、JST、JHMM 共 2,386 篇實證語料，提供雙環跨領域概念網絡、三層結構 Sankey 流向、8×8 前沿共現與 Lift 親和度矩陣、28 大微觀概念 2D MDS 語意星系圖、實證方法熱力矩陣，點擊任一節點或連線可即時鑽取對應論文清單與 DOI。',
+                title: '2025–2026 國際七大觀光餐旅頂刊（N=2,386）概念分配結合圖譜與次級資料研究路線',
+                desc: '涵蓋 TM、JTR、ATR、IJHM、IJCHM、JST、JHMM 共 2,386 篇實證語料（完整摘要 1,287 篇），提供雙環跨領域概念網絡、三層關聯流向、8×8 前沿共現與 Lift 矩陣、28 大微觀概念 Classical MDS、實證方法熱力矩陣，以及「六大次級資料研究軌道＋8 大前瞻題目次級資料轉化方案＋35 篇代表作 DOI」，支援即時篩選、論文鑽取與 CSV 匯出。',
                 html: '學術研究/觀光旅遊類研究主題/index.html',
                 excelModel: '學術研究/觀光旅遊類研究主題/2025-2026_七大觀光餐旅期刊論文總表_2386篇.xlsx',
                 docxReport: '學術研究/觀光旅遊類研究主題/2025-2026_國際七大觀光餐旅期刊研究主題分析與建議.docx',
@@ -1148,18 +1148,24 @@
 
       if (!base) return path;
 
+      function encodeRelPath(p) {
+        const [rawPath, hash] = p.split('#');
+        const encoded = rawPath.split('/').map(seg => encodeURIComponent(seg)).join('/');
+        return hash ? `${encoded}#${hash}` : encoded;
+      }
+
       let cleanPath = path;
       if (cleanPath.startsWith('11501 領導與管理/')) {
         cleanPath = cleanPath.slice('11501 領導與管理/'.length);
       } else if (cleanPath.startsWith('11501 企業倫理與永續經營/')) {
         cleanPath = cleanPath.slice('11501 企業倫理與永續經營/'.length);
       } else if (cleanPath.startsWith('四次工業革命/')) {
-        return (isOnline ? 'https://williamslchang-blip.github.io/master-portal/' : '') + cleanPath;
+        return (isOnline ? 'https://williamslchang-blip.github.io/master-portal/' : '') + encodeRelPath(cleanPath);
       } else if (cleanPath.startsWith('11501 管理探索二NEW/')) {
         cleanPath = cleanPath.slice('11501 管理探索二NEW/'.length);
       }
 
-      return base + cleanPath;
+      return base + encodeRelPath(cleanPath);
     }
 
     function initEnvBadge() {
