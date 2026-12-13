@@ -1,12 +1,21 @@
 {
   "latest": {
-    "timestamp": "2026-12-13 11:19 UTC+8",
+    "timestamp": "2026-12-13 11:51 UTC+8",
     "last_updated_date": "2026-12-13",
+    "added_total": 0,
+    "added_by_journal": {},
     "total_papers": 1142,
-    "capm_core": 65,
-    "mode": "initial_build"
+    "mode": "initial_sync_setup"
   },
   "history": [
+    {
+      "timestamp": "2026-12-13 11:51 UTC+8",
+      "last_updated_date": "2026-12-13",
+      "added_total": 0,
+      "added_by_journal": {},
+      "total_papers": 1142,
+      "mode": "initial_sync_setup"
+    },
     {
       "timestamp": "2026-12-13 11:19 UTC+8",
       "last_updated_date": "2026-12-13",

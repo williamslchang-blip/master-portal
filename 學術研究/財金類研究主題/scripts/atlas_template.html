@@ -2097,8 +2097,8 @@ document.getElementById('paperSearch').addEventListener('input', e => {
   const l2 = document.getElementById('hdrSyncLine2');
   const sync = s.sync || {};
   if (l1) {
-    l1.textContent = '📊 五大財金期刊實證語料｜最後建置：' + (sync.last_updated_date || '—') +
-      '（五刊 25=' + s.y25_5 + ' / 26=' + s.y26_5 + '；排除 RFS 四刊 25=' + s.y25_4 + ' / 26=' + s.y26_4 + '）';
+    l1.textContent = '🔄 每月月底自動同步五刊新文｜最後更新：' + (sync.last_updated_date || '—') +
+      (sync.added_total > 0 ? '（最近新增 +' + sync.added_total + ' 篇）' : '（已為最新）');
   }
   if (l2) {
     l2.textContent = '完整摘要：' + s.full_abs.toLocaleString() + ' 篇 (' + (s.full_abs/s.N*100).toFixed(1) + '%)｜方法標註：' +
