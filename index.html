@@ -169,7 +169,7 @@
               <option value="fincalc">🧮 財務計算分析 (財務決策模型 ‧ 互動試算)</option>
               <option value="sem11502">🌱 11502 學期課程 (三民高中 / 信託)</option>
               <option value="theses">📚 碩士論文與實證研究 (金金併 / 0050 ETF)</option>
-              <option value="research">🔬 學術研究 (觀光餐旅頂刊概念圖譜 ‧ 實證語料)</option>
+              <option value="research">🔬 學術研究 (觀光餐旅 ‧ 五大財金頂刊概念圖譜)</option>
             </select>
             <i class="fa-solid fa-chevron-down absolute right-2.5 top-2.5 text-[9px] text-slate-400 pointer-events-none"></i>
           </div>
@@ -1082,6 +1082,30 @@
                 imgMap2: '學術研究/觀光旅遊類研究主題/圖2_2025-2026_主研究領域×前沿概念×實證方法結合熱力矩陣.png'
               }
             ]
+          },
+          finance_top5: {
+            id: 'finance_top5',
+            name: '財金類研究主題 (2025–2026 五大頂刊盤點)',
+            shortName: '財金類研究主題',
+            badge: '五大頂刊 ‧ N=1,142',
+            icon: 'fa-chart-line text-indigo-400',
+            sub: '2025–2026 國際五大財金頂刊（JF/JFE/RFS/JBF/JEF）概念圖譜、資本資產定價專題（65 篇）與未來研究方向',
+            homeUrl: '學術研究/財金類研究主題/index.html',
+            items: [
+              {
+                code: '概念圖譜',
+                title: '2025–2026 國際五大財金頂刊（N=1,142）概念分配結合圖譜與資本資產定價／未來研究路線',
+                desc: '涵蓋 JF、JFE、RFS（Top 3, n=646）與 JBF、JEF（Core 2, n=496）共 1,142 篇實證語料（完整摘要 1,123 篇，98.3%），提供五刊全體與排除 RFS 固定四刊雙口徑比較、雙環概念結合網絡、三層關聯流向、8×8 前沿共現與小樣本節制 Lift 矩陣、28 大財金微觀概念 Classical MDS（Shepard ρ=0.421）、實證方法熱力矩陣，以及「資本資產定價六大主軸（N=65）＋8 大全財金前瞻題目＋五刊選題對照＋3–5 年雙護城河管線」。',
+                html: '學術研究/財金類研究主題/index.html',
+                excelModel: '學術研究/財金類研究主題/2025-2026_五大財金期刊論文總表_1142篇.xlsx',
+                excelLabel: '下載論文總表 1,142 篇 (.xlsx)',
+                docxReport: '學術研究/財金類研究主題/2025-2026_國際五大財金期刊研究主題分析與建議.docx',
+                docxSecondary: '學術研究/財金類研究主題/2025-2026_資本資產定價專題整理與可持續研究方向.docx',
+                docxSecondaryLabel: '資本資產定價專題與方向.docx',
+                imgMap1: '學術研究/財金類研究主題/圖1_2025-2026_五大財金期刊研究概念分配與跨領域結合網絡圖.png',
+                imgMap2: '學術研究/財金類研究主題/圖2_2025-2026_財金主研究領域×前沿概念×實證方法結合熱力矩陣.png'
+              }
+            ]
           }
         }
       }
@@ -1109,7 +1133,8 @@
       pension_planning: 'https://williamslchang-blip.github.io/master-portal/',
       green_finance_esg: 'https://williamslchang-blip.github.io/master-portal/',
       trust: 'https://williamslchang-blip.github.io/master-portal/',
-      tourism_hospitality: 'https://williamslchang-blip.github.io/master-portal/'
+      tourism_hospitality: 'https://williamslchang-blip.github.io/master-portal/',
+      finance_top5: 'https://williamslchang-blip.github.io/master-portal/'
     };
 
     const GITHUB_RAW_BASE = {
@@ -1131,7 +1156,8 @@
       pension_planning: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
       green_finance_esg: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
       trust: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
-      tourism_hospitality: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/'
+      tourism_hospitality: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/',
+      finance_top5: 'https://raw.githubusercontent.com/williamslchang-blip/master-portal/main/'
     };
 
     function resolveUrl(path, courseId) {
@@ -1613,7 +1639,7 @@
               ${resExcelUrl ? `
                 <a href="${resExcelUrl}" download class="py-2.5 px-3 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/80 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
                   <i class="fa-regular fa-file-excel"></i>
-                  <span>下載最新論文總表 2,647 篇 (.xlsx)</span>
+                  <span>${item.excelLabel || '下載最新論文總表 2,647 篇 (.xlsx)'}</span>
                   <i class="fa-solid fa-download text-[9px]"></i>
                 </a>
               ` : ''}
@@ -1630,7 +1656,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1.5 border-t border-slate-800/60 text-xs">
               ${resSecondaryUrl ? `
                 <a href="${resSecondaryUrl}" download class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-1.5">
-                  <i class="fa-regular fa-file-lines text-emerald-400"></i> 次級資料研究議題整理.docx
+                  <i class="fa-regular fa-file-lines text-emerald-400"></i> ${item.docxSecondaryLabel || '次級資料研究議題整理.docx'}
                 </a>
               ` : ''}
               ${resImg1Url ? `

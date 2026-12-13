@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2025–2026 國際五大財金頂刊（N=1,142）學術研究概念分配結合圖譜與資產定價／未來研究路線</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #059669;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .topbar {
+    background: linear-gradient(135deg, #0b132b 0%, #172554 55%, #1e3a5f 100%);
+    color: #fff;
+    padding: 18px 24px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .topbar-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-block h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
+  .title-block p { font-size: 12.6px; color: #cbd5e1; margin-top: 4px; }
+  .badge-pill {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #bae6fd;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .filter-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .filter-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .filter-label { font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .seg-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .seg-btn:hover { border-color: #94a3b8; color: var(--text); }
+  .seg-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+  }
+  .seg-btn.capm-pill.active {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.28);
+  }
+  select.filter-select {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .container { max-width: 1520px; margin: 0 auto; padding: 16px 24px 36px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--kpi-accent, var(--primary));
+  }
+  .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-3); }
+  .kpi-val { font-size: 23px; font-weight: 800; color: var(--text); margin: 2px 0; }
+  .kpi-sub { font-size: 11.4px; color: var(--text-2); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { background: var(--surface-2); border-color: #94a3b8; }
+  .tab-btn.active {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  }
+  .tab-btn.tab-new {
+    border-color: #6366f1;
+    color: #4338ca;
+    background: #eef2ff;
+  }
+  .tab-btn.tab-new.active {
+    background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+    color: #fff;
+    border-color: #1d4ed8;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 395px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1220px) {
+    .workspace { grid-template-columns: 1fr; }
+    .inspector { position: static !important; max-height: none !important; }
+    .paper-list { max-height: 460px !important; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .card-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+  .viz-box {
+    width: 100%;
+    position: relative;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  svg.viz-svg {
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  .inspector {
+    position: sticky;
+    top: 66px;
+    max-height: calc(100vh - 82px);
+    display: flex;
+    flex-direction: column;
+  }
+  .inspector-head {
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .inspector-tag { font-size: 11px; font-weight: 800; color: var(--primary); }
+  .inspector-title { font-size: 14.5px; font-weight: 800; color: var(--text); margin-top: 3px; }
+  .inspector-stats { font-size: 11.5px; color: var(--text-2); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .stat-chip {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .insp-tools { display: flex; gap: 6px; margin-bottom: 8px; }
+  .search-input {
+    flex: 1;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  .paper-list {
+    overflow-y: auto;
+    max-height: calc(100vh - 305px);
+    padding-right: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .paper-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    transition: border-color 0.15s;
+  }
+  .paper-item:hover { border-color: var(--primary); background: #fff; }
+  .paper-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+  .j-badge { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: #0f172a; color: #fff; }
+  .y-badge { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: #e2e8f0; color: #334155; }
+  .capm-badge { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+  .f-pill { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; color: #fff; }
+  .paper-title { font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.38; }
+  .paper-title a { color: inherit; text-decoration: none; }
+  .paper-title a:hover { color: var(--primary); text-decoration: underline; }
+  .paper-author { font-size: 11.2px; color: var(--text-3); margin-top: 3px; word-break: break-word; }
+
+  .matrix-wrap { overflow-x: auto; margin-top: 6px; }
+  table.heatmap { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: 11.8px; }
+  table.heatmap th { padding: 6px 5px; font-weight: 700; color: var(--text-2); text-align: center; font-size: 11.2px; line-height: 1.25; }
+  table.heatmap th.row-hdr { text-align: right; padding-right: 8px; white-space: nowrap; color: var(--text); }
+  table.heatmap td.hm-cell {
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+    font-weight: 700;
+    min-width: 56px;
+  }
+  table.heatmap td.hm-cell:hover { transform: scale(1.06); box-shadow: 0 0 0 2px #0f172a; z-index: 3; }
+  table.heatmap td.hm-native { box-shadow: inset 0 0 0 2.2px #0f172a; }
+  table.heatmap td.hm-hotspot { box-shadow: inset 0 0 0 2px #f59e0b; }
+  .cell-sub { display: block; font-size: 9.8px; font-weight: 600; opacity: 0.88; }
+
+  .gap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-top: 12px; }
+  @media (max-width: 820px) { .gap-grid { grid-template-columns: 1fr; } }
+  .gap-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    background: var(--surface-2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .gap-card:hover { border-color: var(--primary); background: #fff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(29, 78, 216, 0.1); }
+  .gap-card h4 { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .gap-card p { font-size: 11.8px; color: var(--text-2); }
+
+  /* Tab 6 Roadmap Styles */
+  .sec-intro {
+    background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+    border: 1px solid #c7d2fe;
+    border-radius: 11px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    font-size: 12.4px;
+    color: #1e293b;
+  }
+  .sec-intro strong { color: #1d4ed8; }
+  .track-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .track-grid { grid-template-columns: 1fr; } }
+  .track-card {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--tr-col, #2563eb);
+    border-radius: 11px;
+    padding: 13px 14px;
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 0.15s, background 0.15s;
+  }
+  .track-card:hover { background: #fff; box-shadow: 0 6px 18px rgba(15,23,42,0.08); }
+  .track-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .track-title { font-size: 13.8px; font-weight: 800; color: var(--text); line-height: 1.35; }
+  .tier-pill {
+    font-size: 10.2px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe;
+  }
+  .track-meta { font-size: 11.6px; color: var(--text-2); background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; line-height: 1.48; }
+  .track-topics { padding-left: 16px; font-size: 11.8px; color: #1e293b; display: flex; flex-direction: column; gap: 4px; }
+  .track-exemplars { border-top: 1px dashed #cbd5e1; padding-top: 7px; font-size: 11.4px; }
+  .track-exemplars summary { cursor: pointer; font-weight: 800; color: #1d4ed8; margin-bottom: 5px; }
+  .ex-item { margin: 5px 0; padding: 5px 7px; background: #fff; border: 1px solid var(--border); border-radius: 6px; }
+  .ex-item a { color: #0f172a; font-weight: 700; text-decoration: none; }
+  .ex-item a:hover { color: #1d4ed8; text-decoration: underline; }
+  .track-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+  .btn-track {
+    border: none;
+    background: #0f172a;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-track:hover { background: #1d4ed8; }
+  .btn-track-alt {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-track-alt:hover { border-color: #1d4ed8; color: #1d4ed8; }
+
+  details.fold-section {
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-2);
+    padding: 10px 14px;
+  }
+  details.fold-section summary {
+    cursor: pointer;
+    font-size: 13.6px;
+    font-weight: 800;
+    color: #0f172a;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.fold-section summary::-webkit-details-marker { display: none; }
+  details.fold-section[open] summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  .sec-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; background: #fff; }
+  .sec-table th, .sec-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .sec-table th { background: #f8fafc; font-weight: 800; color: var(--text); }
+  .sec-table tr:hover td { background: #f8fafc; }
+
+  .method-note {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 9px;
+    font-size: 11.6px;
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.96);
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 11.8px;
+    max-width: 340px;
+    z-index: 999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    display: none;
+    line-height: 1.45;
+  }
+  .tooltip strong { color: #38bdf8; }
+  .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .range-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .check-wrap { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--text-2); cursor: pointer; }
+  .legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    align-items: center;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .btn-reset {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-reset:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .mobile-jump {
+    display: none;
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1d4ed8;
+    text-align: center;
+    cursor: pointer;
+  }
+  @media (max-width: 1220px) { .mobile-jump.visible { display: block; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="title-block">
+      <h1><span id="hdrYearSpan">2025–2026</span> 國際五大財金頂刊・概念分配結合圖譜與資產定價／未來研究路線 <span class="badge-pill" id="hdrTotalBadge">N = 1,142 實證語料</span></h1>
+      <p>Top 3 頂刊（JF・JFE・RFS, n=646）＋ 主力雙刊（JBF・JEF, n=496）｜完整摘要 98.3%｜支援雙口徑年度檢驗、CAPM 核心鑽取與未來選題規劃（Antigravity × Codex 口徑校準版）</p>
+    </div>
+    <div style="font-size:11.5px;color:#cbd5e1;text-align:right;">
+      <div id="hdrSyncLine1">📊 資料基準：Crossref + IDEAS/RePEc + Semantic Scholar</div>
+      <div id="hdrSyncLine2">完整摘要子集：載入中...</div>
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <div class="filter-group">
+      <span class="filter-label">📅 年份：</span>
+      <span id="yearBtnGroup" style="display:inline-flex;gap:6px;flex-wrap:wrap;"></span>
+      <button class="seg-btn" id="btnAbsOnly" title="僅檢視具完整實質摘要之子集">📄 僅完整摘要 (1,123)</button>
+      <button class="seg-btn capm-pill" id="btnCapmOnly" title="僅檢視「資本資產定價專題」65 篇核心文獻">📈 僅 CAPM 核心 (65)</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">📚 期刊範圍：</span>
+      <button class="seg-btn active" data-scope="all">五刊全體</button>
+      <button class="seg-btn" data-scope="ex_rfs" title="排除受 Advance Access 日期歸屬影響較大之 RFS，保留 JF/JFE/JBF/JEF 固定四刊作年度敏感度比較（2025=442, 2026=484）">排除 RFS 四刊</button>
+      <button class="seg-btn" data-scope="top3" title="JF, JFE, RFS 國際財金三大頂刊 (n=646)">Top 3 頂刊</button>
+      <button class="seg-btn" data-scope="core2" title="JBF, JEF 財金主力實證雙刊 (n=496)">主力雙刊</button>
+      <select class="filter-select" id="journalSelect" title="選擇單一期刊將取代左側範圍按鈕">
+        <option value="">── 單刊篩選（取代範圍） ──</option>
+        <option value="JF">JF (The Journal of Finance)</option>
+        <option value="JFE">JFE (Journal of Financial Economics)</option>
+        <option value="RFS">RFS (Review of Financial Studies)</option>
+        <option value="JBF">JBF (Journal of Banking &amp; Finance)</option>
+        <option value="JEF">JEF (Journal of Empirical Finance)</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" data-tab="network">🌐 1. 概念分配結合網絡</button>
+    <button class="tab-btn" data-tab="sankey">🔀 2. 三層關聯流向（Alluvial）</button>
+    <button class="tab-btn" data-tab="matrix">🧩 3. 兩兩結合矩陣 &amp; Lift</button>
+    <button class="tab-btn" data-tab="mds">✨ 4. 28 大微觀概念空間（MDS）</button>
+    <button class="tab-btn" data-tab="methods">🔬 5. 概念 × 實證方法矩陣</button>
+    <button class="tab-btn tab-new" data-tab="roadmap">🚀 6. 資產定價專題與未來研究路線</button>
+  </div>
+
+  <div class="workspace">
+    <div class="card" id="vizCard"></div>
+
+    <div class="card inspector" id="inspectorPanel">
+      <div class="inspector-head">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span class="inspector-tag" id="inspTag">即時論文鑽取檢索</span>
+          <div style="display:flex;gap:5px;">
+            <button class="btn-reset" id="btnExportCsv" title="匯出目前匹配的論文清單為 CSV">⬇ CSV</button>
+            <button class="btn-reset" id="btnResetSelection">重設</button>
+          </div>
+        </div>
+        <div class="inspector-title" id="inspTitle">2025–2026 五刊全體語料</div>
+        <div class="inspector-stats" id="inspStats"></div>
+      </div>
+      <div class="insp-tools">
+        <input type="text" class="search-input" id="paperSearch" placeholder="🔍 搜尋標題、作者、期刊或 DOI..." />
+      </div>
+      <div class="paper-list" id="paperList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const META = __EMBEDDED_META__;
+const PAPERS = __EMBEDDED_PAPERS__;
+
+const DOM_MAP = Object.fromEntries(META.domains.map(d => [d.id, d]));
+const FRONT_MAP = Object.fromEntries(META.frontiers.map(f => [f.id, f]));
+const METH_MAP = Object.fromEntries(META.methods.map(m => [m.id, m]));
+const MC_MAP = Object.fromEntries(META.micro_concepts.map(m => [m.id, m]));
+const CAPM_AXIS_MAP = Object.fromEntries(META.roadmap.capmAxes.map(a => [a.id, a]));
+
+const TOP3_SET = new Set(['JF', 'JFE', 'RFS']);
+const EX_RFS_SET = new Set(['JF', 'JFE', 'JBF', 'JEF']);
+
+// Default Semantic Overlap Pairs (Codex-calibrated: editorial mapping, not causal proof of non-interdisciplinarity)
+const DEFAULT_OVERLAP_PAIRS = new Set([
+  'D08|F01', 'D09|F05', 'D09|F02', 'D10|F02',
+  'D06|F03', 'D04|F04', 'D07|F06', 'D03|F08'
+]);
+
+const MC_CLUSTER_COLORS = {
+  '公司與治理': '#1d4ed8',
+  '定價與衍生品': '#7c3aed',
+  '銀行與中介': '#0284c7',
+  '總體與債市': '#0d9488',
+  '家庭與勞動': '#ea580c',
+  '微結構與行為': '#d97706',
+  '氣候與ESG': '#059669',
+  '科技與方法': '#db2777',
+};
+
+const state = {
+  year: 'all',
+  scope: 'all',
+  journal: '',
+  absOnly: false,
+  capmOnly: false,
+  tab: 'network',
+  sankeyMode: 'jdf',
+  matrixMetric: 'count',
+  mdsMinCooc: 8,
+  mdsColorMode: 'cluster',
+  netMinEdge: 3,
+  netShowSparse: false,
+  roadmapView: 'capm', // 'capm' | 'general'
+  selection: null,
+  searchQuery: '',
+  showAllPapers: false,
+};
+
+const tooltip = document.getElementById('tooltip');
+function showTip(evt, html) {
+  tooltip.innerHTML = html;
+  tooltip.style.display = 'block';
+  moveTip(evt);
+}
+function moveTip(evt) {
+  const x = Math.min(window.innerWidth - 355, evt.clientX + 14);
+  const y = Math.min(window.innerHeight - 150, evt.clientY + 14);
+  tooltip.style.left = Math.max(8, x) + 'px';
+  tooltip.style.top = Math.max(8, y) + 'px';
+}
+function hideTip() { tooltip.style.display = 'none'; }
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function safeDoiUrl(raw) {
+  const s = String(raw || '').trim();
+  const doiMatch = s.match(/^(?:https?:\/\/doi\.org\/)?(10\.\d{4,9}\/[^\s"<>]+)$/i);
+  if (!doiMatch) return '';
+  return 'https://doi.org/' + encodeURI(doiMatch[1]);
+}
+
+function getFilteredPapers() {
+  return PAPERS.filter(p => {
+    if (state.year !== 'all' && String(p.y) !== state.year) return false;
+    if (state.absOnly && p.abs !== 1) return false;
+    if (state.capmOnly && !p.ca) return false;
+    if (state.journal) return p.j === state.journal;
+    if (state.scope === 'ex_rfs') return EX_RFS_SET.has(p.j);
+    if (state.scope === 'top3') return TOP3_SET.has(p.j);
+    if (state.scope === 'core2') return !TOP3_SET.has(p.j);
+    return true;
+  });
+}
+
+function getActiveDeltaMeta(obj) {
+  const useExRfs = state.scope === 'ex_rfs';
+  const d5 = obj.d5_delta;
+  const d4 = obj.d4_delta;
+  const val = useExRfs ? d4 : d5;
+  const reversed = (d5 > 0 && d4 < 0) || (d5 < 0 && d4 > 0);
+  const lbl = useExRfs ? '四刊' : '五刊';
+  return { val, d5, d4, reversed, lbl };
+}
+
+function computeStats(list) {
+  const domC = {}, domCrossC = {}, domMethodPapers = {}, frontC = {}, methC = {}, jourC = {}, mcC = {}, secDomC = {};
+  const ffC = {}, dfC = {}, dmC = {}, fmC = {}, jdC = {}, dsC = {}, mcCooc = {};
+  let withF = 0, multiF = 0, crossDom = 0, fullAbs = 0, withMethod = 0, methodMentions = 0, capmCount = 0, withSecDom = 0;
+  const depthHist = [0, 0, 0, 0];
+
+  for (const p of list) {
+    domC[p.d] = (domC[p.d] || 0) + 1;
+    jourC[p.j] = (jourC[p.j] || 0) + 1;
+    jdC[p.j + '|' + p.d] = (jdC[p.j + '|' + p.d] || 0) + 1;
+    if (p.abs === 1) fullAbs++;
+    if (p.ca) capmCount++;
+    if (p.sd) {
+      withSecDom++;
+      secDomC[p.sd] = (secDomC[p.sd] || 0) + 1;
+      dsC[p.d + '|' + p.sd] = (dsC[p.d + '|' + p.sd] || 0) + 1;
+    }
+
+    const fl = p.f;
+    if (fl.length >= 1) withF++;
+    if (fl.length >= 2) multiF++;
+    depthHist[Math.min(3, fl.length)]++;
+
+    let hasNonOverlap = false;
+    for (const fid of fl) {
+      frontC[fid] = (frontC[fid] || 0) + 1;
+      dfC[p.d + '|' + fid] = (dfC[p.d + '|' + fid] || 0) + 1;
+      if (!DEFAULT_OVERLAP_PAIRS.has(p.d + '|' + fid)) hasNonOverlap = true;
+    }
+    if (hasNonOverlap) {
+      crossDom++;
+      domCrossC[p.d] = (domCrossC[p.d] || 0) + 1;
+    }
+
+    for (let i = 0; i < fl.length; i++) {
+      for (let j = i + 1; j < fl.length; j++) {
+        const key = fl[i] < fl[j] ? fl[i] + '|' + fl[j] : fl[j] + '|' + fl[i];
+        ffC[key] = (ffC[key] || 0) + 1;
+      }
+    }
+
+    if (p.m.length > 0) {
+      withMethod++;
+      domMethodPapers[p.d] = (domMethodPapers[p.d] || 0) + 1;
+    }
+    for (const mid of p.m) {
+      methodMentions++;
+      methC[mid] = (methC[mid] || 0) + 1;
+      dmC[p.d + '|' + mid] = (dmC[p.d + '|' + mid] || 0) + 1;
+      for (const fid of fl) {
+        fmC[fid + '|' + mid] = (fmC[fid + '|' + mid] || 0) + 1;
+      }
+    }
+
+    const mcs = p.mc;
+    for (const id of mcs) mcC[id] = (mcC[id] || 0) + 1;
+    for (let i = 0; i < mcs.length; i++) {
+      for (let j = i + 1; j < mcs.length; j++) {
+        const key = mcs[i] < mcs[j] ? mcs[i] + '|' + mcs[j] : mcs[j] + '|' + mcs[i];
+        mcCooc[key] = (mcCooc[key] || 0) + 1;
+      }
+    }
+  }
+  return {
+    N: list.length, domC, domCrossC, domMethodPapers, frontC, methC, jourC, mcC, secDomC,
+    ffC, dfC, dmC, fmC, jdC, dsC, mcCooc,
+    withF, multiF, crossDom, fullAbs, withMethod, methodMentions, capmCount, withSecDom, depthHist
+  };
+}
+
+function renderKPIs(st) {
+  const N = st.N || 1;
+  let topPairKey = '', topPairVal = 0;
+  for (const [k, v] of Object.entries(st.ffC)) {
+    if (v > topPairVal) { topPairVal = v; topPairKey = k; }
+  }
+  let topPairTxt = '—';
+  if (topPairKey) {
+    const [a, b] = topPairKey.split('|');
+    topPairTxt = `${FRONT_MAP[a].mini} × ${FRONT_MAP[b].mini}`;
+  }
+
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card" style="--kpi-accent:#1d4ed8;">
+      <div class="kpi-label">目前篩選論文總量</div>
+      <div class="kpi-val">${st.N.toLocaleString()} <span style="font-size:13px;font-weight:600;color:#64748b;">篇</span></div>
+      <div class="kpi-sub">完整摘要 ${st.fullAbs.toLocaleString()} 篇｜方法標註 ${st.withMethod} 篇｜CAPM 核心 ${st.capmCount} 篇</div>
+    </div>
+    <div class="kpi-card" style="--kpi-accent:#059669;">
+      <div class="kpi-label">具跨領域前沿標籤比例</div>
+      <div class="kpi-val">${(st.withF/N*100).toFixed(1)}%</div>
+      <div class="kpi-sub">${st.withF.toLocaleString()} 篇涵蓋 ≥1 項前沿（另 ${st.withSecDom} 篇具次領域標註）</div>
+    </div>
+    <div class="kpi-card" style="--kpi-accent:#7c3aed;">
+      <div class="kpi-label">非預設重疊跨主題配對</div>
+      <div class="kpi-val">${(st.crossDom/N*100).toFixed(1)}%</div>
+      <div class="kpi-sub">${st.crossDom.toLocaleString()} 篇含 ≥1 項非預設重疊主領域×前沿標籤</div>
+    </div>
+    <div class="kpi-card" style="--kpi-accent:#ea580c;">
+      <div class="kpi-label">多前沿融合（≥2 標籤）</div>
+      <div class="kpi-val">${(st.multiF/N*100).toFixed(1)}%</div>
+      <div class="kpi-sub">${st.multiF.toLocaleString()} 篇（雙重 ${st.depthHist[2]}｜三重 ${st.depthHist[3]}）</div>
+    </div>
+    <div class="kpi-card" style="--kpi-accent:#db2777;">
+      <div class="kpi-label">最高共現雙前沿組合</div>
+      <div class="kpi-val" style="font-size:18px;margin-top:5px;">${topPairVal} 篇</div>
+      <div class="kpi-sub">${topPairTxt}</div>
+    </div>
+  `;
+}
+
+function setSelection(sel) {
+  state.selection = sel;
+  state.showAllPapers = false;
+  renderInspector(getFilteredPapers());
+  if (window.innerWidth <= 1220) {
+    const jBtn = document.getElementById('mobileJumpBtn');
+    if (jBtn) {
+      jBtn.classList.add('visible');
+      jBtn.textContent = `⬇ 已選取「${sel.title}」— 點此捲動至下方論文清單`;
+    }
+  }
+}
+
+function getMatchedInspectorPapers(basePapers) {
+  const sel = state.selection;
+  const matched = sel ? basePapers.filter(sel.filterFn) : basePapers;
+  const q = state.searchQuery.trim().toLowerCase();
+  return {
+    matched,
+    shown: q ? matched.filter(p =>
+      p.ti.toLowerCase().includes(q) ||
+      p.au.toLowerCase().includes(q) ||
+      p.j.toLowerCase().includes(q) ||
+      p.doi.toLowerCase().includes(q)
+    ) : matched
+  };
+}
+
+function renderInspector(basePapers) {
+  const sel = state.selection;
+  const { matched, shown } = getMatchedInspectorPapers(basePapers);
+
+  document.getElementById('inspTag').textContent = sel ? sel.tag : '目前範圍總覽（點擊左側圖表或專題卡片鑽取）';
+  document.getElementById('inspTitle').textContent = sel ? sel.title : '所有符合篩選條件的論文';
+
+  const chips = [
+    `<span class="stat-chip">匹配 ${matched.length} 篇 (${basePapers.length ? (matched.length/basePapers.length*100).toFixed(1) : 0}%)</span>`,
+    ...(sel && sel.extraChips ? sel.extraChips.map(c => `<span class="stat-chip">${escapeHtml(c)}</span>`) : [])
+  ];
+  document.getElementById('inspStats').innerHTML = chips.join('');
+
+  const listEl = document.getElementById('paperList');
+  if (shown.length === 0) {
+    listEl.innerHTML = `<div style="padding:24px;text-align:center;color:#94a3b8;font-size:13px;">查無符合條件的論文（可檢查上方年份／期刊篩選是否過嚴）</div>`;
+    return;
+  }
+  const MAX_SHOW = state.showAllPapers ? shown.length : 80;
+  const html = shown.slice(0, MAX_SHOW).map(p => {
+    const dom = DOM_MAP[p.d];
+    const fpills = p.f.map(fid => `<span class="f-pill" style="background:${FRONT_MAP[fid].color}">${escapeHtml(FRONT_MAP[fid].mini)}</span>`).join('');
+    const capmTag = p.ca ? `<span class="capm-badge">CAPM ${escapeHtml(CAPM_AXIS_MAP[p.ca] ? CAPM_AXIS_MAP[p.ca].num : p.ca)}</span>` : '';
+    const doiUrl = safeDoiUrl(p.doi);
+    const titleHtml = doiUrl
+      ? `<a href="${escapeHtml(doiUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.ti)} ↗</a>`
+      : escapeHtml(p.ti);
+    return `
+      <div class="paper-item">
+        <div class="paper-meta">
+          <span class="j-badge">${escapeHtml(p.j)}</span>
+          <span class="y-badge">${p.y}</span>
+          <span class="f-pill" style="background:${dom.color}22;color:${dom.color};border:1px solid ${dom.color}55;">${escapeHtml(dom.short)}</span>
+          ${capmTag}
+          ${fpills}
+        </div>
+        <div class="paper-title">${titleHtml}</div>
+        <div class="paper-author">${escapeHtml(p.au)}</div>
+      </div>`;
+  }).join('') + (shown.length > MAX_SHOW
+    ? `<div style="text-align:center;padding:8px;font-size:12px;color:#64748b;">
+        已顯示前 ${MAX_SHOW} 篇（共 ${shown.length} 篇）
+        <button class="btn-reset" id="btnShowAll" style="margin-left:6px;">顯示全部 ${shown.length} 篇</button>
+       </div>`
+    : '');
+  listEl.innerHTML = html;
+  const btnAll = document.getElementById('btnShowAll');
+  if (btnAll) {
+    btnAll.onclick = () => { state.showAllPapers = true; renderInspector(basePapers); };
+  }
+}
+
+function exportCurrentCsv() {
+  const { shown } = getMatchedInspectorPapers(getFilteredPapers());
+  const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['Journal', 'Year', 'Primary_Domain', 'Secondary_Domain', 'Frontier_Tags', 'Method_Tags', 'CAPM_Axis', 'Title', 'Authors', 'DOI']];
+  for (const p of shown) {
+    rows.push([
+      p.j, p.y, DOM_MAP[p.d].zh,
+      p.sd && DOM_MAP[p.sd] ? DOM_MAP[p.sd].zh : '',
+      p.f.map(x => FRONT_MAP[x].mini).join('; '),
+      p.m.map(x => METH_MAP[x].short).join('; '),
+      p.ca && CAPM_AXIS_MAP[p.ca] ? CAPM_AXIS_MAP[p.ca].num : '',
+      p.ti, p.au, p.doi
+    ]);
+  }
+  const csv = '\uFEFF' + rows.map(r => r.map(esc).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `finance_top5_papers_${shown.length}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// =========================================================================
+// TAB 1: Dual-Ring Concept Distribution & Coupling Network
+// =========================================================================
+function renderTabNetwork(st) {
+  const card = document.getElementById('vizCard');
+  const scopeTag = state.scope === 'ex_rfs' ? '排除 RFS 四刊 (25=442 vs 26=484)' : '五刊全體 (25=501 vs 26=641)';
+  card.innerHTML = `
+    <div class="card-header">
+      <div>
+        <div class="card-title">🌐 核心概念分配與跨主題結合網絡（Dual-Ring Concept Map）</div>
+        <div class="card-sub">內環＝八大前沿概念共現結合 ｜ 外環＝十大主研究領域跨主題連結 ｜ 懸停聚焦、點擊任一節點或連線即時檢視論文</div>
+      </div>
+      <div class="controls-row">
+        <label class="check-wrap" title="依 Codex 小樣本檢核規範，1–2 篇共現預設隱藏並以細虛線呈現">
+          <input type="checkbox" id="netSparseChk" ${state.netShowSparse ? 'checked' : ''} /> 顯示 1–2 篇稀疏連線
+        </label>
+        <div class="range-wrap">
+          內環門檻：<input type="range" id="netSlider" min="1" max="8" value="${state.netMinEdge}" />
+          <span id="netSliderVal">≥ ${state.netMinEdge} 篇</span>
+        </div>
+      </div>
+    </div>
+    <div class="viz-box" id="networkBox"></div>
+    <div class="mobile-jump" id="mobileJumpBtn" onclick="document.getElementById('inspectorPanel').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="legend-strip">
+      <span><span class="legend-dot" style="background:#1d4ed8;"></span>內環：八大前沿概念（圓面積∝篇數；邊寬依共現篇數）</span>
+      <span><span class="legend-dot" style="background:#fff;border:2.5px solid #059669;"></span>外環：十大主領域（徽章＝${scopeTag} 占比差；<strong>↕</strong> 代表五刊與四刊方向相反）</span>
+      <span><strong style="color:#1d4ed8;">━━</strong> 前沿共現 (≥3篇)</span>
+      <span><strong style="color:#64748b;">- - -</strong> 主領域向非預設重疊前沿之跨主題連結</span>
+    </div>
+    <div class="method-note">
+      <strong>⚠️ 年度比較與小樣本口徑提醒（Codex 審核標註）：</strong>外環節點之年度占比差係比較資料庫收錄年份之主題占比（2025 vs 2026），受 Advance Access、出版時程、收錄截止日及期刊組成影響，<strong>不代表研究熱度或錄取率之因果變化</strong>；點擊頁首「排除 RFS 四刊」可即時作敏感度對照。內環預設僅繪製 ≥3 篇實線，未畫線不代表零共現。
+    </div>
+  `;
+  document.getElementById('netSlider').addEventListener('input', e => {
+    state.netMinEdge = Number(e.target.value);
+    document.getElementById('netSliderVal').textContent = '≥ ' + state.netMinEdge + ' 篇';
+    drawNetworkSVG(st);
+  });
+  document.getElementById('netSparseChk').addEventListener('change', e => {
+    state.netShowSparse = e.target.checked;
+    drawNetworkSVG(st);
+  });
+  drawNetworkSVG(st);
+}
+
+function drawNetworkSVG(st) {
+  const W = 940, H = 740, cx = 470, cy = 370;
+  const R_IN = 186, R_OUT = 326;
+  const fOrder = ['F01', 'F07', 'F04', 'F08', 'F06', 'F05', 'F02', 'F03'];
+  const dOrder = ['D08', 'D05', 'D04', 'D03', 'D07', 'D09', 'D10', 'D02', 'D06', 'D01'];
+
+  const fPos = {}, dPos = {};
+  fOrder.forEach((fid, idx) => {
+    const a = (112.5 - idx * 45) * Math.PI / 180;
+    fPos[fid] = { x: cx + R_IN * Math.cos(a), y: cy - R_IN * Math.sin(a), a };
+  });
+  dOrder.forEach((did, idx) => {
+    const a = (108 - idx * 36) * Math.PI / 180;
+    dPos[did] = { x: cx + R_OUT * Math.cos(a), y: cy - R_OUT * Math.sin(a), a };
+  });
+
+  const maxF = Math.max(1, ...fOrder.map(id => st.frontC[id] || 0));
+  const maxD = Math.max(1, ...dOrder.map(id => st.domC[id] || 0));
+  const maxFF = Math.max(1, ...Object.values(st.ffC));
+
+  document.getElementById('networkBox').innerHTML = `<svg class="viz-svg" viewBox="0 0 ${W} ${H}" id="netSvg">
+    <circle cx="${cx}" cy="${cy}" r="${R_IN}" fill="none" stroke="#e2e8f0" stroke-dasharray="5,4" stroke-width="1.2"/>
+    <circle cx="${cx}" cy="${cy}" r="${R_OUT}" fill="none" stroke="#f1f5f9" stroke-width="2"/>
+    <g id="edges-df"></g>
+    <g id="edges-ff"></g>
+    <g id="nodes-front"></g>
+    <g id="nodes-dom"></g>
+    <g>
+      <rect x="${cx-72}" y="${cy-33}" width="144" height="66" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="${cx}" y="${cy-10}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">N = ${st.N.toLocaleString()}</text>
+      <text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">多前沿融合 ${st.multiF} 篇</text>
+      <text x="${cx}" y="${cy+23}" text-anchor="middle" font-size="10" fill="#64748b">(${st.N ? (st.multiF/st.N*100).toFixed(1) : 0}%｜次領域 ${st.withSecDom} 篇)</text>
+    </g>
+  </svg>`;
+
+  const svgEl = document.getElementById('netSvg');
+  const gDF = svgEl.querySelector('#edges-df');
+  const gFF = svgEl.querySelector('#edges-ff');
+  const gF = svgEl.querySelector('#nodes-front');
+  const gD = svgEl.querySelector('#nodes-dom');
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+
+  // Outer non-default-overlap Domain x Frontier edges
+  const minDF = Math.max(state.netShowSparse ? 3 : 5, state.netMinEdge + 2);
+  for (const did of dOrder) {
+    for (const fid of fOrder) {
+      if (DEFAULT_OVERLAP_PAIRS.has(did + '|' + fid)) continue;
+      const c = st.dfC[did + '|' + fid] || 0;
+      if (c < minDF) continue;
+      const p1 = dPos[did], p2 = fPos[fid];
+      const mx = (p1.x + p2.x) / 2 + (cy - (p1.y + p2.y)/2) * 0.08;
+      const my = (p1.y + p2.y) / 2 + ((p1.x + p2.x)/2 - cx) * 0.08;
+      const lw = 1.2 + (c / Math.max(12, maxD * 0.12)) * 2.8;
+      const path = el('path', {
+        d: `M${p1.x},${p1.y} Q${mx},${my} ${p2.x},${p2.y}`,
+        fill: 'none', stroke: DOM_MAP[did].color, 'stroke-width': lw.toFixed(1),
+        'stroke-dasharray': '5,3', opacity: '0.48', cursor: 'pointer',
+        'data-rel': `${did} ${fid}`
+      });
+      path.addEventListener('mouseenter', evt => {
+        path.setAttribute('opacity', '0.96');
+        path.setAttribute('stroke-width', (lw + 2).toFixed(1));
+        const pct = st.domC[did] ? (c / st.domC[did] * 100).toFixed(1) : 0;
+        showTip(evt, `<strong>非預設重疊跨主題配對</strong><br>${DOM_MAP[did].short} → ${FRONT_MAP[fid].short}<br>共 <b>${c} 篇</b>（佔該主領域 ${pct}%）<br><span style="color:#94a3b8">點擊檢視對應論文</span>`);
+      });
+      path.addEventListener('mousemove', moveTip);
+      path.addEventListener('mouseleave', () => {
+        path.setAttribute('opacity', '0.48');
+        path.setAttribute('stroke-width', lw.toFixed(1));
+        hideTip();
+      });
+      path.addEventListener('click', () => {
+        setSelection({
+          tag: '非預設重疊主領域 × 前沿',
+          title: `${DOM_MAP[did].short} × ${FRONT_MAP[fid].mini}`,
+          filterFn: p => p.d === did && p.f.includes(fid),
+          extraChips: [`領域滲透 ${(c/(st.domC[did]||1)*100).toFixed(1)}%`]
+        });
+      });
+      gDF.appendChild(path);
+    }
+  }
+
+  // Inner Frontier x Frontier edges (width strictly by count; 1-2 sparse dashed when enabled)
+  const ffEntries = Object.entries(st.ffC).sort((a, b) => b[1] - a[1]);
+  ffEntries.forEach(([key, c], rank) => {
+    const isSparse = c < 3;
+    if (isSparse && !state.netShowSparse) return;
+    if (!isSparse && c < state.netMinEdge) return;
+    const [a, b] = key.split('|');
+    const p1 = fPos[a], p2 = fPos[b];
+    const ctrlX = cx + ((p1.x + p2.x)/2 - cx) * 0.48;
+    const ctrlY = cy + ((p1.y + p2.y)/2 - cy) * 0.48;
+    const lw = isSparse ? 1.1 : (1.5 + (c / maxFF) * 6.2);
+    const col = isSparse ? '#94a3b8' : (c >= 5 ? '#1d4ed8' : '#0f766e');
+    const baseOp = isSparse ? 0.36 : (c >= 5 ? 0.80 : 0.56);
+    const na = st.frontC[a] || 0, nb = st.frontC[b] || 0;
+    const exp = (na * nb) / (st.N || 1);
+    const liftStr = exp > 0 ? (c / exp).toFixed(2) + 'x' : '不可計算';
+
+    const pathAttrs = {
+      d: `M${p1.x},${p1.y} Q${ctrlX},${ctrlY} ${p2.x},${p2.y}`,
+      fill: 'none', stroke: col, 'stroke-width': lw.toFixed(1),
+      'stroke-linecap': 'round', opacity: baseOp, cursor: 'pointer',
+      'data-rel': `${a} ${b}`
+    };
+    if (isSparse) pathAttrs['stroke-dasharray'] = '3,3';
+    const path = el('path', pathAttrs);
+    path.addEventListener('mouseenter', evt => {
+      path.setAttribute('opacity', '1');
+      path.setAttribute('stroke-width', (lw + 2).toFixed(1));
+      showTip(evt, `<strong>雙前沿共現${isSparse ? '（稀疏連線）' : ''}</strong><br>${FRONT_MAP[a].short}<br>× ${FRONT_MAP[b].short}<br>n(A)=${na}、n(B)=${nb}、n(A∩B)=<b>${c} 篇</b>（N=${st.N}）<br>描述性 Lift：<b>${liftStr}</b>（期望 ${exp.toFixed(1)}）<br><span style="color:#94a3b8">小樣本 Lift 波動大，不可推論顯著性或因果</span>`);
+    });
+    path.addEventListener('mousemove', moveTip);
+    path.addEventListener('mouseleave', () => {
+      path.setAttribute('opacity', baseOp);
+      path.setAttribute('stroke-width', lw.toFixed(1));
+      hideTip();
+    });
+    path.addEventListener('click', () => {
+      setSelection({
+        tag: '前沿概念兩兩共現',
+        title: `${FRONT_MAP[a].mini} × ${FRONT_MAP[b].mini}`,
+        filterFn: p => p.f.includes(a) && p.f.includes(b),
+        extraChips: [`Lift ${liftStr} (期望 ${exp.toFixed(1)})`]
+      });
+    });
+    gFF.appendChild(path);
+
+    if (!isSparse && rank < 8) {
+      const t = (rank % 2 === 0) ? 0.40 : 0.56;
+      const lx = (1-t)*(1-t)*p1.x + 2*(1-t)*t*ctrlX + t*t*p2.x;
+      const ly = (1-t)*(1-t)*p1.y + 2*(1-t)*t*ctrlY + t*t*p2.y;
+      const grp = el('g', { style: 'pointer-events:none;' });
+      grp.appendChild(el('rect', { x: lx-12, y: ly-9, width: 24, height: 18, rx: 5, fill: '#fff', stroke: col, 'stroke-width': '1.2' }));
+      const txt = el('text', { x: lx, y: ly+4, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '800', fill: '#0f172a' });
+      txt.textContent = c;
+      grp.appendChild(txt);
+      gFF.appendChild(grp);
+    }
+  });
+
+  function highlightNode(id, active) {
+    svgEl.querySelectorAll('[data-rel]').forEach(p => {
+      if (!active) { p.style.opacity = ''; }
+      else {
+        const rel = p.getAttribute('data-rel').split(' ');
+        p.style.opacity = rel.includes(id) ? '0.96' : '0.07';
+      }
+    });
+  }
+
+  fOrder.forEach(fid => {
+    const f = FRONT_MAP[fid];
+    const c = st.frontC[fid] || 0;
+    const p = fPos[fid];
+    const r = 24 + Math.sqrt(c / maxF) * 25;
+    const dm = getActiveDeltaMeta(f);
+    const g = el('g', { cursor: 'pointer', tabindex: '0', role: 'button', 'aria-label': f.short });
+    g.appendChild(el('circle', { cx: p.x, cy: p.y, r: r + 4, fill: 'none', stroke: f.color, 'stroke-width': '1.5', opacity: '0.32' }));
+    g.appendChild(el('circle', { cx: p.x, cy: p.y, r, fill: f.color, stroke: '#fff', 'stroke-width': '3' }));
+    const t1 = el('text', { x: p.x, y: p.y - 3, 'text-anchor': 'middle', 'font-size': '10.8', 'font-weight': '800', fill: '#fff' });
+    t1.textContent = f.mini;
+    const t2 = el('text', { x: p.x, y: p.y + 12, 'text-anchor': 'middle', 'font-size': '9.8', fill: '#f8fafc', 'font-weight': '600' });
+    t2.textContent = `${c}篇 (${st.N ? (c/st.N*100).toFixed(1) : 0}%)`;
+    g.appendChild(t1); g.appendChild(t2);
+    g.addEventListener('mouseenter', evt => {
+      highlightNode(fid, true);
+      showTip(evt, `<strong>前沿概念：${f.short}</strong><br>當前篩選命中 <b>${c} 篇</b>（${st.N ? (c/st.N*100).toFixed(1) : 0}%）<br>五刊 25→26 占比差：<b>${f.d5_delta>=0?'+':''}${f.d5_delta}pp</b>（${f.y25_5}/501 → ${f.y26_5}/641）<br>排除 RFS 四刊：<b>${f.d4_delta>=0?'+':''}${f.d4_delta}pp</b>（${f.y25_4}/442 → ${f.y26_4}/484）${dm.reversed ? '<br><span style="color:#fbbf24">↕ 兩口徑年度方向相反，解讀宜審慎</span>' : ''}`);
+    });
+    g.addEventListener('mousemove', moveTip);
+    g.addEventListener('mouseleave', () => { highlightNode(fid, false); hideTip(); });
+    const selectF = () => setSelection({
+      tag: '跨領域前沿標籤',
+      title: f.short,
+      filterFn: item => item.f.includes(fid),
+      extraChips: [`五刊 ${f.d5_delta>=0?'+':''}${f.d5_delta}pp`, `四刊 ${f.d4_delta>=0?'+':''}${f.d4_delta}pp`]
+    });
+    g.addEventListener('click', selectF);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectF(); } });
+    gF.appendChild(g);
+  });
+
+  dOrder.forEach(did => {
+    const d = DOM_MAP[did];
+    const c = st.domC[did] || 0;
+    const dynCrossPct = c ? ((st.domCrossC[did] || 0) / c * 100).toFixed(1) : '0.0';
+    const p = dPos[did];
+    const r = 24 + Math.sqrt(c / maxD) * 20;
+    const dm = getActiveDeltaMeta(d);
+    const g = el('g', { cursor: 'pointer', tabindex: '0', role: 'button', 'aria-label': d.zh });
+    g.appendChild(el('circle', { cx: p.x, cy: p.y, r, fill: '#fff', stroke: d.color, 'stroke-width': '3.5' }));
+    g.appendChild(el('circle', { cx: p.x, cy: p.y, r: r - 3, fill: d.color, opacity: '0.13' }));
+    const t1 = el('text', { x: p.x, y: p.y - 3, 'text-anchor': 'middle', 'font-size': '10.8', 'font-weight': '800', fill: '#0f172a' });
+    t1.textContent = d.short;
+    const t2 = el('text', { x: p.x, y: p.y + 12, 'text-anchor': 'middle', 'font-size': '10.3', 'font-weight': '800', fill: d.color });
+    t2.textContent = `${c}篇`;
+    g.appendChild(t1); g.appendChild(t2);
+
+    const bx = p.x + (r + 31) * Math.cos(p.a);
+    const by = p.y - (r + 22) * Math.sin(p.a);
+    const dCol = dm.val > 0 ? '#059669' : (dm.val < -0.5 ? '#dc2626' : '#64748b');
+    const revMark = dm.reversed ? '↕' : '';
+    g.appendChild(el('rect', { x: bx - 30, y: by - 9, width: 60, height: 18, rx: 5, fill: '#f8fafc', stroke: dCol, 'stroke-width': '1' }));
+    const tb = el('text', { x: bx, y: by + 3.5, 'text-anchor': 'middle', 'font-size': '9.2', 'font-weight': '800', fill: dCol });
+    tb.textContent = `${dm.val >= 0 ? '+' : ''}${dm.val}pp${revMark}`;
+    g.appendChild(tb);
+
+    g.addEventListener('mouseenter', evt => {
+      highlightNode(did, true);
+      showTip(evt, `<strong>主研究領域：${d.zh}</strong><br>當前篩選共 <b>${c} 篇</b>（${st.N ? (c/st.N*100).toFixed(1) : 0}%）<br>非預設重疊配對：<b>${dynCrossPct}%</b>（${st.domCrossC[did]||0} 篇）<br>五刊 25→26：<b>${d.d5_delta>=0?'+':''}${d.d5_delta}pp</b>（${d.y25_5}/501 → ${d.y26_5}/641）<br>排除 RFS 四刊：<b>${d.d4_delta>=0?'+':''}${d.d4_delta}pp</b>（${d.y25_4}/442 → ${d.y26_4}/484）${dm.reversed ? '<br><span style="color:#fbbf24">↕ 五刊與四刊方向相反</span>' : ''}`);
+    });
+    g.addEventListener('mousemove', moveTip);
+    g.addEventListener('mouseleave', () => { highlightNode(did, false); hideTip(); });
+    const selectD = () => setSelection({
+      tag: '主研究領域',
+      title: d.zh,
+      filterFn: item => item.d === did,
+      extraChips: [`五刊 ${d.d5_delta>=0?'+':''}${d.d5_delta}pp`, `四刊 ${d.d4_delta>=0?'+':''}${d.d4_delta}pp`]
+    });
+    g.addEventListener('click', selectD);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectD(); } });
+    gD.appendChild(g);
+  });
+}
+
+// =========================================================================
+// TAB 2: Three-Layer Association Flow (Alluvial — Non-Conservative)
+// =========================================================================
+function renderTabSankey(st) {
+  const card = document.getElementById('vizCard');
+  card.innerHTML = `
+    <div class="card-header">
+      <div>
+        <div class="card-title">🔀 三層關聯流向圖（Alluvial Association Flow）</div>
+        <div class="card-sub">檢視「期刊 → 主領域 → 前沿」、「主領域 → 前沿 → 方法」及「主領域 → 次研究領域雙重交叉」之對應關聯（點擊流帶檢視論文）</div>
+      </div>
+      <div class="controls-row">
+        <button class="seg-btn ${state.sankeyMode==='jdf'?'active':''}" id="skModeJDF">期刊 → 主領域 → 前沿</button>
+        <button class="seg-btn ${state.sankeyMode==='dfm'?'active':''}" id="skModeDFM">主領域 → 前沿 → 方法</button>
+        <button class="seg-btn ${state.sankeyMode==='jds'?'active':''}" id="skModeJDS">期刊 → 主領域 → 次領域</button>
+      </div>
+    </div>
+    <div class="viz-box" id="sankeyBox"></div>
+    <div class="mobile-jump" id="mobileJumpBtn" onclick="document.getElementById('inspectorPanel').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="method-note">
+      <strong>⚠️ 口徑說明（Codex 審核標註）：</strong>前沿概念與實證方法皆屬<strong>可複選多重標註</strong>，且部分論文無前沿、方法或次研究領域標籤（圖中亦隱藏低於 2 篇之細小流帶）；流帶寬度係依來源與目標節點各自可見總關聯量比例配置，用以呈現結構關聯強度，<strong>不代表守恆之單一論文流量</strong>。
+    </div>
+  `;
+  document.getElementById('skModeJDF').onclick = () => { state.sankeyMode = 'jdf'; renderTabSankey(st); };
+  document.getElementById('skModeDFM').onclick = () => { state.sankeyMode = 'dfm'; renderTabSankey(st); };
+  document.getElementById('skModeJDS').onclick = () => { state.sankeyMode = 'jds'; renderTabSankey(st); };
+  drawSankeySVG(st);
+}
+
+function drawSankeySVG(st) {
+  const W = 940, H = 640, padTop = 36, padBot = 24, colW = 18;
+  const xCols = [135, 460, 785];
+  const mainDoms = META.domains.filter(d => d.id !== 'D11');
+
+  let col0, col1, col2, links01, links12, hdrs;
+  const jColors = { JF:'#1d4ed8', JFE:'#0284c7', RFS:'#7c3aed', JBF:'#059669', JEF:'#ea580c' };
+
+  if (state.sankeyMode === 'jdf') {
+    hdrs = ['五大財金頂刊', '十大主研究領域', '八大前沿概念（可複選）'];
+    col0 = META.journals.map(j => ({ id: j.id, label: j.id, color: jColors[j.id], val: st.jourC[j.id] || 0, type: 'j' })).filter(x => x.val > 0);
+    col1 = mainDoms.map(d => ({ id: d.id, label: d.short, color: d.color, val: st.domC[d.id] || 0, type: 'd' })).filter(x => x.val > 0);
+    col2 = META.frontiers.map(f => ({ id: f.id, label: f.mini, color: f.color, val: st.frontC[f.id] || 0, type: 'f' })).filter(x => x.val > 0);
+    links01 = [];
+    for (const a of col0) for (const b of col1) {
+      const v = st.jdC[a.id + '|' + b.id] || 0;
+      if (v >= 2) links01.push({ s: a, t: b, v, color: a.color });
+    }
+    links12 = [];
+    for (const a of col1) for (const b of col2) {
+      const v = st.dfC[a.id + '|' + b.id] || 0;
+      if (v >= 2) links12.push({ s: a, t: b, v, color: b.color });
+    }
+  } else if (state.sankeyMode === 'dfm') {
+    hdrs = ['十大主研究領域', '八大前沿概念（可複選）', '七大實證方法與資料（可複選）'];
+    col0 = mainDoms.map(d => ({ id: d.id, label: d.short, color: d.color, val: st.domC[d.id] || 0, type: 'd' })).filter(x => x.val > 0);
+    col1 = META.frontiers.map(f => ({ id: f.id, label: f.mini, color: f.color, val: st.frontC[f.id] || 0, type: 'f' })).filter(x => x.val > 0);
+    col2 = META.methods.map(m => ({ id: m.id, label: m.short, color: m.color, val: st.methC[m.id] || 0, type: 'm' })).filter(x => x.val > 0);
+    links01 = [];
+    for (const a of col0) for (const b of col1) {
+      const v = st.dfC[a.id + '|' + b.id] || 0;
+      if (v >= 2) links01.push({ s: a, t: b, v, color: a.color });
+    }
+    links12 = [];
+    for (const a of col1) for (const b of col2) {
+      const v = st.fmC[a.id + '|' + b.id] || 0;
+      if (v >= 2) links12.push({ s: a, t: b, v, color: b.color });
+    }
+  } else {
+    hdrs = ['五大財金頂刊', '主研究領域', '次研究領域（雙領域交叉）'];
+    col0 = META.journals.map(j => ({ id: j.id, label: j.id, color: jColors[j.id], val: st.jourC[j.id] || 0, type: 'j' })).filter(x => x.val > 0);
+    col1 = mainDoms.map(d => ({ id: d.id, label: d.short, color: d.color, val: st.domC[d.id] || 0, type: 'd' })).filter(x => x.val > 0);
+    col2 = mainDoms.map(d => ({ id: d.id, label: d.short, color: d.color, val: st.secDomC[d.id] || 0, type: 'sd' })).filter(x => x.val > 0);
+    links01 = [];
+    for (const a of col0) for (const b of col1) {
+      const v = st.jdC[a.id + '|' + b.id] || 0;
+      if (v >= 2) links01.push({ s: a, t: b, v, color: a.color });
+    }
+    links12 = [];
+    for (const a of col1) for (const b of col2) {
+      const v = st.dsC[a.id + '|' + b.id] || 0;
+      if (v >= 2) links12.push({ s: a, t: b, v, color: b.color });
+    }
+  }
+
+  function layoutCol(nodes, x) {
+    const gap = 8;
+    const usableH = H - padTop - padBot - gap * Math.max(0, nodes.length - 1);
+    const total = nodes.reduce((s, n) => s + n.val, 0) || 1;
+    let y = padTop;
+    nodes.forEach(n => {
+      const h = Math.max(10, (n.val / total) * usableH);
+      n.x = x; n.y = y; n.h = h;
+      n.outOff = 0; n.inOff = 0;
+      y += h + gap;
+    });
+  }
+
+  layoutCol(col0, xCols[0]);
+  layoutCol(col1, xCols[1]);
+  layoutCol(col2, xCols[2]);
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+  document.getElementById('sankeyBox').innerHTML = `<svg class="viz-svg" viewBox="0 0 ${W} ${H}" id="skSvg"></svg>`;
+  const svg = document.getElementById('skSvg');
+
+  hdrs.forEach((h, i) => {
+    const t = el('text', { x: xCols[i] + colW/2, y: 20, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '800', fill: '#0f172a' });
+    t.textContent = h;
+    svg.appendChild(t);
+  });
+
+  function matchNode(p, n) {
+    if (n.type === 'j') return p.j === n.id;
+    if (n.type === 'd') return p.d === n.id;
+    if (n.type === 'sd') return p.sd === n.id;
+    if (n.type === 'f') return p.f.includes(n.id);
+    if (n.type === 'm') return p.m.includes(n.id);
+    return true;
+  }
+
+  function drawLinks(links) {
+    const outSum = {}, inSum = {};
+    links.forEach(l => {
+      outSum[l.s.id + '|' + l.s.type] = (outSum[l.s.id + '|' + l.s.type] || 0) + l.v;
+      inSum[l.t.id + '|' + l.t.type] = (inSum[l.t.id + '|' + l.t.type] || 0) + l.v;
+    });
+    links.forEach(l => {
+      const h1 = (l.v / (outSum[l.s.id + '|' + l.s.type] || 1)) * l.s.h;
+      const h2 = (l.v / (inSum[l.t.id + '|' + l.t.type] || 1)) * l.t.h;
+      const y1a = l.s.y + l.s.outOff, y1b = y1a + h1;
+      const y2a = l.t.y + l.t.inOff, y2b = y2a + h2;
+      l.s.outOff += h1; l.t.inOff += h2;
+
+      const x1 = l.s.x + colW, x2 = l.t.x;
+      const mx = (x1 + x2) / 2;
+      const d = `M${x1},${y1a} C${mx},${y1a} ${mx},${y2a} ${x2},${y2a} L${x2},${y2b} C${mx},${y2b} ${mx},${y1b} ${x1},${y1b} Z`;
+      const path = el('path', { d, fill: l.color, opacity: '0.28', cursor: 'pointer' });
+      path.addEventListener('mouseenter', evt => {
+        path.setAttribute('opacity', '0.78');
+        showTip(evt, `<strong>${l.s.label} → ${l.t.label}</strong><br>共現關聯：<b>${l.v} 篇</b><br><span style="color:#94a3b8">點擊檢視對應論文</span>`);
+      });
+      path.addEventListener('mousemove', moveTip);
+      path.addEventListener('mouseleave', () => { path.setAttribute('opacity', '0.28'); hideTip(); });
+      path.addEventListener('click', () => {
+        setSelection({
+          tag: '關聯流向結合',
+          title: `${l.s.label} → ${l.t.label}`,
+          filterFn: p => matchNode(p, l.s) && matchNode(p, l.t),
+        });
+      });
+      svg.appendChild(path);
+    });
+  }
+
+  drawLinks(links01);
+  drawLinks(links12);
+
+  [col0, col1, col2].forEach((col, ci) => {
+    col.forEach(n => {
+      const rect = el('rect', { x: n.x, y: n.y, width: colW, height: n.h, rx: 4, fill: n.color, cursor: 'pointer' });
+      rect.addEventListener('click', () => {
+        setSelection({ tag: hdrs[ci], title: n.label, filterFn: p => matchNode(p, n) });
+      });
+      svg.appendChild(rect);
+
+      const anchor = ci === 0 ? 'end' : (ci === 2 ? 'start' : 'middle');
+      const tx = ci === 0 ? n.x - 8 : (ci === 2 ? n.x + colW + 8 : n.x + colW/2);
+      const ty = n.y + n.h / 2 + 4;
+      if (ci === 1) {
+        svg.appendChild(el('rect', { x: tx - 56, y: ty - 12, width: 112, height: 17, rx: 4, fill: 'rgba(255,255,255,0.88)', style: 'pointer-events:none;' }));
+      }
+      const txt = el('text', { x: tx, y: ty, 'text-anchor': anchor, 'font-size': '11', 'font-weight': '700', fill: '#0f172a', style: 'pointer-events:none;' });
+      txt.textContent = `${n.label} (${n.val})`;
+      svg.appendChild(txt);
+    });
+  });
+}
+
+// =========================================================================
+// TAB 3: 8x8 Frontier Coupling + Lift (Codex Small-Sample Rules) & 10x8 Matrix
+// =========================================================================
+function renderTabMatrix(st) {
+  const card = document.getElementById('vizCard');
+  const fs = META.frontiers;
+  const ds = META.domains.filter(d => d.id !== 'D11');
+
+  let ffRows = '';
+  for (const a of fs) {
+    let cells = `<th class="row-hdr">${a.mini} (${st.frontC[a.id]||0})</th>`;
+    for (const b of fs) {
+      if (a.id === b.id) {
+        const c = st.frontC[a.id] || 0;
+        cells += `<td class="hm-cell" style="background:#0f172a;color:#fff;" data-ff="${a.id}|${a.id}">${c}<span class="cell-sub">自身</span></td>`;
+      } else {
+        const key = a.id < b.id ? a.id + '|' + b.id : b.id + '|' + a.id;
+        const c = st.ffC[key] || 0;
+        const na = st.frontC[a.id] || 0, nb = st.frontC[b.id] || 0;
+        const exp = (na * nb) / (st.N || 1);
+        const lift = exp > 0 ? c / exp : null;
+        const liftDisp = lift !== null ? lift.toFixed(2) + 'x' : '不可計算';
+        const isHot = (c >= 5 && lift !== null && lift >= 1.5);
+        let bg, fg, mainTxt, subTxt;
+        if (state.matrixMetric === 'count') {
+          if (c <= 2) {
+            bg = c === 0 ? '#f8fafc' : '#f1f5f9';
+            fg = c === 0 ? '#cbd5e1' : '#64748b';
+            mainTxt = c;
+            subTxt = c === 0 ? '' : '稀疏';
+          } else {
+            const ratio = Math.min(1, c / 10);
+            bg = `rgba(29, 78, 216, ${(0.14 + ratio * 0.78).toFixed(2)})`;
+            fg = ratio > 0.5 ? '#fff' : '#0f172a';
+            mainTxt = c;
+            subTxt = lift !== null ? `${lift.toFixed(1)}x` : '—';
+          }
+        } else {
+          // Codex Lift rules: 0-2 gray "資料稀疏", 3-4 pale exploratory, >=5 full centered at 1.0x
+          if (c <= 2 || lift === null) {
+            bg = '#f1f5f9'; fg = '#94a3b8';
+            mainTxt = c;
+            subTxt = '資料稀疏';
+          } else if (c <= 4) {
+            bg = lift >= 1.0 ? '#ecfdf5' : '#fff7ed';
+            fg = lift >= 1.0 ? '#065f46' : '#9a3412';
+            mainTxt = `${c}篇`;
+            subTxt = `${lift.toFixed(2)}x`;
+          } else {
+            if (lift >= 1.0) {
+              const alpha = Math.min(0.90, 0.25 + Math.min(1.5, lift - 1.0) * 0.42);
+              bg = `rgba(5, 150, 105, ${alpha.toFixed(2)})`;
+              fg = alpha > 0.55 ? '#fff' : '#064e3b';
+            } else {
+              bg = '#ffedd5'; fg = '#9a3412';
+            }
+            mainTxt = `${c}篇`;
+            subTxt = `${lift.toFixed(2)}x`;
+          }
+        }
+        const cls = isHot ? 'hm-cell hm-hotspot' : 'hm-cell';
+        cells += `<td class="${cls}" style="background:${bg};color:${fg};" data-ff="${a.id}|${b.id}" data-na="${na}" data-nb="${nb}" data-c="${c}" data-lift="${liftDisp}" data-exp="${exp.toFixed(2)}">${mainTxt}<span class="cell-sub">${subTxt}</span></td>`;
+      }
+    }
+    ffRows += `<tr>${cells}</tr>`;
+  }
+
+  let dfRows = '';
+  for (const d of ds) {
+    const dc = st.domC[d.id] || 1;
+    let cells = `<th class="row-hdr">${d.short} (${st.domC[d.id]||0})</th>`;
+    for (const f of fs) {
+      const c = st.dfC[d.id + '|' + f.id] || 0;
+      const pct = c / dc * 100;
+      const isOverlap = DEFAULT_OVERLAP_PAIRS.has(d.id + '|' + f.id);
+      const isHot = !isOverlap && c >= 8;
+      const intensity = Math.min(1, pct / 40);
+      const bg = c === 0 ? '#f8fafc' : `rgba(14, 116, 144, ${(0.08 + intensity * 0.86).toFixed(2)})`;
+      const fg = intensity > 0.52 ? '#fff' : '#0f172a';
+      const cls = isOverlap ? 'hm-cell hm-native' : (isHot ? 'hm-cell hm-hotspot' : 'hm-cell');
+      cells += `<td class="${cls}" style="background:${bg};color:${fg};" data-df="${d.id}|${f.id}">${c || '—'}<span class="cell-sub">${c ? pct.toFixed(0)+'%' : ''}</span></td>`;
+    }
+    dfRows += `<tr>${cells}</tr>`;
+  }
+
+  card.innerHTML = `
+    <div class="card-header">
+      <div>
+        <div class="card-title">🧩 概念兩兩結合矩陣（8×8 前沿共現 &amp; 10×8 領域滲透率）</div>
+        <div class="card-sub">點擊任何儲存格即時檢視對應論文清單（全體母數 N=${st.N} 含 D11 元財金 1 篇）</div>
+      </div>
+      <div class="controls-row">
+        <button class="seg-btn ${state.matrixMetric==='count'?'active':''}" id="mmCount">依共現篇數著色</button>
+        <button class="seg-btn ${state.matrixMetric==='lift'?'active':''}" id="mmLift">依探索性 Lift 著色</button>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;margin:6px 0 4px;color:#0f172a;">A. 八大前沿概念 8×8 共現與描述性 Lift 矩陣（橘框＝探索性高共現：≥5 篇且 Lift ≥ 1.5×）</div>
+    <div class="matrix-wrap">
+      <table class="heatmap">
+        <thead><tr><th></th>${fs.map(f => `<th>${f.mini}</th>`).join('')}</tr></thead>
+        <tbody>${ffRows}</tbody>
+      </table>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;margin:16px 0 4px;color:#0f172a;">B. 十大主研究領域 × 八大前沿概念 滲透矩陣（黑框＝預設語意重疊配對｜橘框＝非預設跨主題熱點 ≥8 篇）</div>
+    <div class="matrix-wrap">
+      <table class="heatmap">
+        <thead><tr><th></th>${fs.map(f => `<th>${f.mini}</th>`).join('')}</tr></thead>
+        <tbody>${dfRows}</tbody>
+      </table>
+    </div>
+    <div class="mobile-jump" id="mobileJumpBtn" onclick="document.getElementById('inspectorPanel').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="method-note">
+      <strong>📊 小樣本與 Lift 口徑說明（Codex 審核標註）：</strong>Lift ＝ <code>n(A∩B) × N ÷ [n(A) × n(B)]</code>，為相對獨立基準之描述性比值；<strong>0–2 篇一律灰底標示「資料稀疏」且不施以 Lift 強調色</strong>，僅 ≥5 篇且 Lift ≥1.5× 顯示「探索性高共現」橘框。小篇數、標籤定義與篩選會使 Lift 波動，<strong>不能推論統計顯著性或因果關係</strong>。黑框「預設語意重疊配對」為依分類名稱設定之編輯規則（含 D09/D10×F02、D07×F06、D03×F08 之條件重疊）。
+    </div>
+  `;
+
+  document.getElementById('mmCount').onclick = () => { state.matrixMetric = 'count'; renderTabMatrix(st); };
+  document.getElementById('mmLift').onclick = () => { state.matrixMetric = 'lift'; renderTabMatrix(st); };
+
+  card.querySelectorAll('[data-ff]').forEach(td => {
+    const [a, b] = td.getAttribute('data-ff').split('|');
+    if (a !== b) {
+      td.addEventListener('mouseenter', evt => {
+        showTip(evt, `<strong>${FRONT_MAP[a].mini} × ${FRONT_MAP[b].mini}</strong><br>n(A)=${td.getAttribute('data-na')}、n(B)=${td.getAttribute('data-nb')}、n(A∩B)=<b>${td.getAttribute('data-c')} 篇</b>（N=${st.N}）<br>描述性 Lift：<b>${td.getAttribute('data-lift')}</b>（獨立期望 ${td.getAttribute('data-exp')} 篇）`);
+      });
+      td.addEventListener('mousemove', moveTip);
+      td.addEventListener('mouseleave', hideTip);
+    }
+    td.addEventListener('click', () => {
+      if (a === b) {
+        setSelection({ tag: '單一前沿概念', title: FRONT_MAP[a].short, filterFn: p => p.f.includes(a) });
+      } else {
+        setSelection({
+          tag: '前沿概念兩兩共現',
+          title: `${FRONT_MAP[a].mini} × ${FRONT_MAP[b].mini}`,
+          filterFn: p => p.f.includes(a) && p.f.includes(b),
+          extraChips: [`Lift ${td.getAttribute('data-lift')} (期望 ${td.getAttribute('data-exp')})`]
+        });
+      }
+    });
+  });
+
+  card.querySelectorAll('[data-df]').forEach(td => {
+    td.addEventListener('click', () => {
+      const [d, f] = td.getAttribute('data-df').split('|');
+      setSelection({
+        tag: DEFAULT_OVERLAP_PAIRS.has(d+'|'+f) ? '預設語意重疊配對' : '非預設重疊跨主題配對',
+        title: `${DOM_MAP[d].short} × ${FRONT_MAP[f].mini}`,
+        filterFn: p => p.d === d && p.f.includes(f)
+      });
+    });
+  });
+}
+
+// =========================================================================
+// TAB 4: 28 Finance Micro-Concepts 2D Space (Classical MDS + Shepard Check)
+// =========================================================================
+function renderTabMDS(st) {
+  const mv = META.summary.mds_var;
+  const shep = META.summary.mds_shepard;
+  const negE = META.summary.mds_neg_eigs;
+  const card = document.getElementById('vizCard');
+  card.innerHTML = `
+    <div class="card-header">
+      <div>
+        <div class="card-title">✨ 28 大財金微觀概念二維空間分布（全語料 Classical MDS）</div>
+        <div class="card-sub">依全語料（N=${META.summary.N.toLocaleString()}）概念共現輪廓餘弦距離投影之固定 2D 座標（保留正特徵值總量 ${(mv[0]+mv[1]).toFixed(1)}%｜Shepard ρ = ${shep}｜負特徵值 ${negE} 個）</div>
+      </div>
+      <div class="controls-row">
+        <button class="seg-btn ${state.mdsColorMode==='cluster'?'active':''}" id="mdsColCluster">依概念聚類著色</button>
+        <button class="seg-btn ${state.mdsColorMode==='delta'?'active':''}" id="mdsColDelta">依 25→26 占比差著色</button>
+        <div class="range-wrap">
+          共現門檻：<input type="range" id="mdsSlider" min="3" max="24" value="${state.mdsMinCooc}" />
+          <span id="mdsSliderVal">${state.mdsMinCooc} 篇</span>
+        </div>
+      </div>
+    </div>
+    <div class="viz-box" id="mdsBox"></div>
+    <div class="mobile-jump" id="mobileJumpBtn" onclick="document.getElementById('inspectorPanel').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="legend-strip" id="mdsLegend"></div>
+    <div class="method-note">
+      <strong>📐 MDS 方法與解讀提醒（Codex 審核標註）：</strong>此圖距離係計算各概念「共現輪廓向量」間之餘弦距離 <code>√(1 − cos)</code>，二維平面僅保留約 <strong>${(mv[0]+mv[1]).toFixed(1)}%</strong> 之正特徵值總量（Shepard 排序相關 ρ = ${shep}，負特徵值數 = ${negE}），為高維共現結構的粗略投影。<strong>點相近不保證直接共現頻繁，點相遠亦不代表無關聯</strong>；座標軸具旋轉／鏡射任意性、無固定語意極性，請以實際共現連線與點擊論文清單核對。
+    </div>
+  `;
+  document.getElementById('mdsColCluster').onclick = () => { state.mdsColorMode = 'cluster'; renderTabMDS(st); };
+  document.getElementById('mdsColDelta').onclick = () => { state.mdsColorMode = 'delta'; renderTabMDS(st); };
+  document.getElementById('mdsSlider').addEventListener('input', e => {
+    state.mdsMinCooc = Number(e.target.value);
+    document.getElementById('mdsSliderVal').textContent = state.mdsMinCooc + ' 篇';
+    drawMDSSVG(st);
+  });
+  drawMDSSVG(st);
+}
+
+function drawMDSSVG(st) {
+  const mv = META.summary.mds_var;
+  const W = 940, H = 640, padX = 110, padY = 56;
+  // Equal-aspect projection centered in canvas
+  const span = Math.min(W - 2 * padX, H - 2 * padY);
+  const cx0 = W / 2, cy0 = H / 2;
+  const toX = x => cx0 + (x / 1.15) * (span * 0.56);
+  const toY = y => cy0 - (y / 1.15) * (span * 0.48);
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+  document.getElementById('mdsBox').innerHTML = `<svg class="viz-svg" viewBox="0 0 ${W} ${H}" id="mdsSvg"></svg>`;
+  const svg = document.getElementById('mdsSvg');
+
+  const zx = toX(0), zy = toY(0);
+  svg.appendChild(el('line', { x1: 24, y1: zy, x2: W-24, y2: zy, stroke: '#e2e8f0', 'stroke-dasharray': '4,4' }));
+  svg.appendChild(el('line', { x1: zx, y1: 20, x2: zx, y2: H-28, stroke: '#e2e8f0', 'stroke-dasharray': '4,4' }));
+  const ax1 = el('text', { x: W/2, y: H-8, 'text-anchor': 'middle', 'font-size': '11.2', fill: '#64748b', 'font-weight': '600' });
+  ax1.textContent = `Classical MDS 維度 1（正特徵值占比 ${mv[0]}%）× 維度 2（${mv[1]}%，2D 合計 ${(mv[0]+mv[1]).toFixed(1)}%；無固定方向語意）`;
+  svg.appendChild(ax1);
+
+  const gLinks = el('g', {});
+  const gNodes = el('g', {});
+  svg.appendChild(gLinks);
+  svg.appendChild(gNodes);
+
+  for (const [key, c] of Object.entries(st.mcCooc)) {
+    if (c < state.mdsMinCooc) continue;
+    const [a, b] = key.split('|');
+    const ma = MC_MAP[a], mb = MC_MAP[b];
+    const x1 = toX(ma.x), y1 = toY(ma.y), x2 = toX(mb.x), y2 = toY(mb.y);
+    const lw = 1.0 + (c - state.mdsMinCooc + 1) / 6;
+    const exp = ((st.mcC[a]||0)*(st.mcC[b]||0))/(st.N||1);
+    const lift = exp > 0 ? (c/exp).toFixed(2) : '0';
+    const line = el('line', {
+      x1, y1, x2, y2, stroke: '#64748b', 'stroke-width': Math.min(5.5, lw).toFixed(1),
+      opacity: '0.32', cursor: 'pointer'
+    });
+    line.addEventListener('mouseenter', evt => {
+      line.setAttribute('stroke', '#1d4ed8');
+      line.setAttribute('opacity', '0.92');
+      showTip(evt, `<strong>微觀概念共現</strong><br>${ma.zh} × ${mb.zh}<br>共 <b>${c} 篇</b> ｜ 描述性 Lift <b>${lift}x</b>（期望 ${exp.toFixed(1)}）`);
+    });
+    line.addEventListener('mousemove', moveTip);
+    line.addEventListener('mouseleave', () => {
+      line.setAttribute('stroke', '#64748b');
+      line.setAttribute('opacity', '0.32');
+      hideTip();
+    });
+    line.addEventListener('click', () => {
+      setSelection({
+        tag: '微觀概念共現組合',
+        title: `${ma.zh} × ${mb.zh}`,
+        filterFn: p => p.mc.includes(a) && p.mc.includes(b),
+        extraChips: [`描述性 Lift ${lift}x`]
+      });
+    });
+    gLinks.appendChild(line);
+  }
+
+  const maxMC = Math.max(1, ...META.micro_concepts.map(m => st.mcC[m.id] || 0));
+  const items = META.micro_concepts.map(m => {
+    const c = st.mcC[m.id] || 0;
+    const cx = toX(m.x), cy = toY(m.y);
+    const r = 8 + Math.sqrt(c / maxMC) * 19;
+    return { m, c, cx, cy, r, lx: cx, ly: cy - r - 6, w: (m.zh.length * 10.6 + 34), h: 16 };
+  });
+  for (let iter = 0; iter < 150; iter++) {
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j];
+        const dx = a.lx - b.lx, dy = a.ly - b.ly;
+        const minX = (a.w + b.w) * 0.52, minY = (a.h + b.h) * 0.64;
+        if (Math.abs(dx) < minX && Math.abs(dy) < minY) {
+          const px = minX - Math.abs(dx), py = minY - Math.abs(dy);
+          if (py <= px) {
+            const s = dy >= 0 ? 1 : -1;
+            a.ly += s * py * 0.28; b.ly -= s * py * 0.28;
+          } else {
+            const s = dx >= 0 ? 1 : -1;
+            a.lx += s * px * 0.24; b.lx -= s * px * 0.24;
+          }
+        }
+      }
+    }
+    items.forEach(it => {
+      it.lx += (it.cx - it.lx) * 0.04;
+      it.ly += ((it.cy - it.r - 6) - it.ly) * 0.04;
+      it.lx = Math.max(82, Math.min(W - 82, it.lx));
+      it.ly = Math.max(22, Math.min(H - 32, it.ly));
+    });
+  }
+
+  items.forEach(({ m, c, cx, cy, r, lx, ly }) => {
+    const dm = getActiveDeltaMeta(m);
+    let col = MC_CLUSTER_COLORS[m.cluster];
+    if (state.mdsColorMode === 'delta') {
+      col = dm.val >= 1.0 ? '#059669' : (dm.val > 0 ? '#34d399' : (dm.val <= -1.0 ? '#dc2626' : '#f59e0b'));
+    }
+    const g = el('g', { cursor: 'pointer' });
+    if (Math.hypot(lx - cx, ly - cy) > r + 14) {
+      g.appendChild(el('line', { x1: cx, y1: cy, x2: lx, y2: ly, stroke: '#cbd5e1', 'stroke-width': '1' }));
+    }
+    g.appendChild(el('circle', { cx, cy, r, fill: col, opacity: '0.86', stroke: '#fff', 'stroke-width': '2' }));
+    const lbl = el('text', {
+      x: lx, y: ly, 'text-anchor': 'middle', 'font-size': '10.4',
+      'font-weight': c >= maxMC * 0.35 ? '800' : '600', fill: '#0f172a',
+      style: 'paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;'
+    });
+    lbl.textContent = `${m.zh} (${c})`;
+    g.appendChild(lbl);
+
+    g.addEventListener('mouseenter', evt => {
+      showTip(evt, `<strong>${m.zh}</strong> (${m.en})<br>聚類：${m.cluster}<br>當前命中：<b>${c} 篇</b> (${st.N?(c/st.N*100).toFixed(1):0}%)<br>五刊 25→26：<b>${m.d5_delta>=0?'+':''}${m.d5_delta}pp</b>｜排除 RFS 四刊：<b>${m.d4_delta>=0?'+':''}${m.d4_delta}pp</b>${dm.reversed ? '<br><span style="color:#fbbf24">↕ 兩口徑年度方向相反</span>' : ''}`);
+    });
+    g.addEventListener('mousemove', moveTip);
+    g.addEventListener('mouseleave', hideTip);
+    g.addEventListener('click', () => {
+      setSelection({
+        tag: `微觀概念（${m.cluster}）`,
+        title: `${m.zh} (${m.en})`,
+        filterFn: p => p.mc.includes(m.id),
+        extraChips: [`五刊 ${m.d5_delta>=0?'+':''}${m.d5_delta}pp`, `四刊 ${m.d4_delta>=0?'+':''}${m.d4_delta}pp`]
+      });
+    });
+    gNodes.appendChild(g);
+  });
+
+  const legEl = document.getElementById('mdsLegend');
+  if (state.mdsColorMode === 'cluster') {
+    legEl.innerHTML = Object.entries(MC_CLUSTER_COLORS)
+      .map(([k, col]) => `<span><span class="legend-dot" style="background:${col}"></span>${k}</span>`).join('');
+  } else {
+    const scopeTxt = state.scope === 'ex_rfs' ? '排除 RFS 四刊' : '五刊全體';
+    legEl.innerHTML = `
+      <span><strong>${scopeTxt} 25→26 占比差：</strong></span>
+      <span><span class="legend-dot" style="background:#059669"></span>顯著增加 (≥ +1.0pp)</span>
+      <span><span class="legend-dot" style="background:#34d399"></span>溫和增加 (+0.1 ~ +0.9pp)</span>
+      <span><span class="legend-dot" style="background:#f59e0b"></span>持平 / 微降 (-0.9 ~ 0pp)</span>
+      <span><span class="legend-dot" style="background:#dc2626"></span>明顯下降 (≤ -1.0pp)</span>
+    `;
+  }
+}
+
+// =========================================================================
+// TAB 5: Concept x Methodology Matrix & Low-Density Opportunity Explorer
+// =========================================================================
+function renderTabMethods(st) {
+  const card = document.getElementById('vizCard');
+  const ds = META.domains.filter(d => d.id !== 'D11');
+  const ms = META.methods;
+
+  let dmRows = '';
+  for (const d of ds) {
+    const rowMentions = ms.reduce((s, m) => s + (st.dmC[d.id + '|' + m.id] || 0), 0);
+    const rowPapers = st.domMethodPapers[d.id] || 0;
+    let cells = `<th class="row-hdr">${d.short}<br><span style="font-size:10px;color:#64748b;font-weight:500;">${rowPapers}篇 / ${rowMentions}標籤</span></th>`;
+    for (const m of ms) {
+      const c = st.dmC[d.id + '|' + m.id] || 0;
+      const pct = rowMentions ? (c / rowMentions * 100) : 0;
+      const ratio = Math.min(1, pct / 48);
+      const bg = c === 0 ? '#f8fafc' : `rgba(220, 38, 38, ${(0.08 + ratio * 0.85).toFixed(2)})`;
+      const fg = ratio > 0.48 ? '#fff' : '#0f172a';
+      cells += `<td class="hm-cell" style="background:${bg};color:${fg};" data-dm="${d.id}|${m.id}">${c}<span class="cell-sub">${c ? pct.toFixed(0)+'%' : ''}</span></td>`;
+    }
+    dmRows += `<tr>${cells}</tr>`;
+  }
+
+  const gapPresets = [
+    {
+      id: 'g1', title: '💎 氣候金融 / ESG × 準實驗因果或微觀行政資料',
+      desc: '超越 ESG 評分回歸，以天災／保險監管／碳政策外生衝擊搭配房貸與帳戶資料檢驗真實風險分擔',
+      fn: p => (p.f.includes('F01') || p.d === 'D08') && (p.m.includes('M01') || p.m.includes('M03'))
+    },
+    {
+      id: 'g2', title: '💎 AI / LLM / ML × 資產定價與公司理財',
+      desc: '結合時序一致 LLM、高維決策樹（P-Trees）與可實作效率前緣，連結文本／企業文化與資產估值',
+      fn: p => (p.f.includes('F02') || p.m.includes('M04') || p.m.includes('M05')) && (p.d === 'D01' || p.d === 'D02')
+    },
+    {
+      id: 'g3', title: '💎 私募信貸 / NBFI × 銀行穩定與貨幣政策',
+      desc: '拆解傳統銀行對私募信貸基金之表外融資鏈，檢驗貨幣緊縮與存款擠兌下的信用再配置與系統風險',
+      fn: p => (p.f.includes('F06') || p.f.includes('F08')) && (p.d === 'D03' || p.d === 'D05' || p.d === 'D07')
+    },
+    {
+      id: 'g4', title: '💎 家庭理財 / 房貸鎖定 × 勞動不平等或田野實驗',
+      desc: '結合高解析房貸、消費信貸／BNPL 與田野實驗（RCT），量化金融素養差距與政策傳導最後一哩路',
+      fn: p => p.d === 'D04' && (p.m.includes('M03') || p.m.includes('M06') || p.m.includes('M07') || p.f.includes('F04'))
+    }
+  ];
+
+  const base = getFilteredPapers();
+  const gapCardsHtml = gapPresets.map(g => {
+    const cnt = base.filter(g.fn).length;
+    return `<div class="gap-card" data-gap="${g.id}">
+      <h4>${g.title} <span class="stat-chip" style="float:right;color:#1d4ed8;">${cnt} 篇</span></h4>
+      <p>${g.desc}</p>
+    </div>`;
+  }).join('');
+
+  const unannotated = st.N - st.withMethod;
+  card.innerHTML = `
+    <div class="card-header">
+      <div>
+        <div class="card-title">🔬 十大主研究領域 × 七大實證方法與資料標籤矩陣</div>
+        <div class="card-sub">當前範圍共 <strong>${st.withMethod} 篇</strong> 具方法標註（完整摘要 ${st.fullAbs} 篇；總標籤 <strong>${st.methodMentions} 個</strong>；摘要未明示方法 ${unannotated} 篇）</div>
+      </div>
+    </div>
+    <div class="matrix-wrap">
+      <table class="heatmap">
+        <thead><tr><th>主領域（標註篇數 / 標籤數）</th>${ms.map(m => `<th>${m.short}<br>(${st.methC[m.id]||0})</th>`).join('')}</tr></thead>
+        <tbody>${dmRows}</tbody>
+      </table>
+    </div>
+    <div class="method-note">
+      <strong>📋 母體與分母說明（Codex 審核標註）：</strong>格內百分比之分母為<strong>各領域方法總標籤數</strong>（單篇可複選多重方法，如「因果推論＋行政資料」），而非全體論文數。未標註論文（${unannotated} 篇）屬摘要中未明示特定標籤方法，<strong>不可推論為未使用該方法</strong>。
+    </div>
+    <div style="font-size:13.2px;font-weight:800;margin:16px 0 4px;color:#0f172a;">🎯 一鍵調閱：跨領域 × 進階實證方法切入點</div>
+    <div class="gap-grid">${gapCardsHtml}</div>
+    <div class="mobile-jump" id="mobileJumpBtn" onclick="document.getElementById('inspectorPanel').scrollIntoView({behavior:'smooth'})"></div>
+  `;
+
+  card.querySelectorAll('[data-dm]').forEach(td => {
+    td.addEventListener('click', () => {
+      const [d, m] = td.getAttribute('data-dm').split('|');
+      setSelection({
+        tag: '主研究領域 × 實證方法',
+        title: `${DOM_MAP[d].short} × ${METH_MAP[m].short}`,
+        filterFn: p => p.d === d && p.m.includes(m)
+      });
+    });
+  });
+
+  card.querySelectorAll('[data-gap]').forEach(elCard => {
+    const g = gapPresets.find(x => x.id === elCard.getAttribute('data-gap'));
+    elCard.addEventListener('click', () => {
+      setSelection({ tag: '跨領域 × 進階方法檢索', title: g.title.replace('💎 ',''), filterFn: g.fn });
+    });
+  });
+}
+
+// =========================================================================
+// TAB 6: Asset Pricing (CAPM N=65) & Future Finance Research Roadmap
+// =========================================================================
+function renderTabRoadmap(st) {
+  const rm = META.roadmap;
+  const base = getFilteredPapers();
+  const card = document.getElementById('vizCard');
+  const isCapm = state.roadmapView === 'capm';
+
+  let bodyHtml = '';
+  if (isCapm) {
+    const capmTotalInScope = base.filter(p => Boolean(p.ca)).length;
+    const axesHtml = rm.capmAxes.map(ax => {
+      const matchedCount = base.filter(p => p.ca === ax.id).length;
+      const exHtml = ax.exemplars.map(e => {
+        const url = safeDoiUrl(e.doi);
+        return `<div class="ex-item">
+          <span class="j-badge">${escapeHtml(e.j)}</span> <span class="y-badge">${e.y}</span>
+          ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(e.ti)} ↗</a>` : escapeHtml(e.ti)}
+          <div style="color:#64748b;font-size:10.8px;margin-top:2px;">${escapeHtml(e.au)} ｜ DOI: ${escapeHtml(e.doi)}</div>
+        </div>`;
+      }).join('');
+      return `
+        <div class="track-card" style="--tr-col:${ax.color};">
+          <div class="track-head">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:${ax.color};">${escapeHtml(ax.num)} ｜ ${escapeHtml(ax.countNote)}</div>
+              <div class="track-title">${escapeHtml(ax.title)}</div>
+            </div>
+            <span class="tier-pill">核心旗標</span>
+          </div>
+          <div class="track-meta">
+            <div><strong>🏛️ 五刊分布：</strong>${escapeHtml(ax.journals)}</div>
+            <div style="margin-top:3px;"><strong>🎯 核心演進：</strong>${escapeHtml(ax.focus)}</div>
+          </div>
+          <ol class="track-topics">${ax.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ol>
+          <details class="track-exemplars">
+            <summary>📑 展開代表論文（${ax.exemplars.length} 篇，附 DOI）</summary>
+            ${exHtml}
+          </details>
+          <div class="track-actions">
+            <button class="btn-track" data-capm-axis="${ax.id}">🔎 鑽取本主軸全部論文（當前篩選 ${matchedCount} 篇）</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    const dirRows = rm.capmDirections.map(d => {
+      const doiSet = new Set(d.dois.map(x => x.toLowerCase()));
+      const cnt = base.filter(p => doiSet.has(p.doi.toLowerCase())).length;
+      return `<tr>
+        <td style="white-space:nowrap;font-weight:800;color:#1d4ed8;">${escapeHtml(d.num)}</td>
+        <td>
+          <div style="font-weight:800;color:#0f172a;margin-bottom:3px;">${escapeHtml(d.title)}</div>
+          <div style="font-size:11.3px;color:#475569;"><strong>缺口：</strong>${escapeHtml(d.gap)}</div>
+          <div style="font-size:11.3px;color:#475569;margin-top:2px;"><strong>資料／識別：</strong>${escapeHtml(d.dataStrategy)}</div>
+        </td>
+        <td style="width:205px;">
+          <div style="font-size:11.3px;font-weight:700;color:#334155;margin-bottom:6px;">${escapeHtml(d.targetTier)}</div>
+          <button class="btn-track-alt" data-dir-id="${d.id}">📑 對接基準論文（${cnt}/${d.dois.length} 篇）</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    const pitRows = rm.capmPitfalls.map(p => `<tr>
+      <td style="font-weight:700;color:#991b1b;width:38%;">${escapeHtml(p.risk)}</td>
+      <td>${escapeHtml(p.fix)}</td>
+    </tr>`).join('');
+
+    bodyHtml = `
+      <div class="sec-intro">
+        <strong>資本資產定價專題總覽（原專題嚴選 65 篇核心旗標；當前篩選範圍命中 ${capmTotalInScope} 篇）：</strong>由 1,142 篇全語料中精篩並人工歸納為 6 大互斥主軸（已排除純銀行 deposit beta 文獻），呈現當代資產定價由 Factor Zoo 轉向<strong>條件/行為 Π-CAPM、無前視偏差檢定革新、需求體系定價、跨資產聯合 SDF 與新型系統性風險 Beta</strong> 之典範轉移。
+      </div>
+      <div style="font-size:13.8px;font-weight:800;margin:8px 0 8px;color:#0f172a;">一、2025–2026 資本資產定價六大核心研究主軸（點擊直接篩選右側論文）</div>
+      <div class="track-grid">${axesHtml}</div>
+
+      <details class="fold-section" open>
+        <summary><span>二、資本資產定價 6 大高潛力可持續研究方向（人工對照基準 DOI）</span><span style="font-size:11px;color:#64748b;">點擊展開／收合 ▾</span></summary>
+        <div class="matrix-wrap">
+          <table class="sec-table">
+            <thead><tr><th>方向</th><th>研究缺口與資料識別設計</th><th>目標期刊分層與對接文獻</th></tr></thead>
+            <tbody>${dirRows}</tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="fold-section">
+        <summary><span>三、資本資產定價投稿「五大審稿避雷清單」（2026 後邊際貢獻警戒區）</span><span style="font-size:11px;color:#64748b;">點擊展開／收合 ▾</span></summary>
+        <div class="matrix-wrap">
+          <table class="sec-table">
+            <thead><tr><th>高拒稿風險 / 審稿質疑</th><th>具體計量補強與避雷做法</th></tr></thead>
+            <tbody>${pitRows}</tbody>
+          </table>
+        </div>
+      </details>
+    `;
+  } else {
+    const topicsHtml = rm.generalTopics.map(t => {
+      const doiSet = new Set(t.dois.map(x => x.toLowerCase()));
+      const cnt = base.filter(p => doiSet.has(p.doi.toLowerCase())).length;
+      return `
+        <div class="track-card" style="--tr-col:${t.color};">
+          <div class="track-head">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:${t.color};">${escapeHtml(t.num)} ｜ 人工選讀對接基準 ${t.dois.length} 篇</div>
+              <div class="track-title">${escapeHtml(t.title)}</div>
+            </div>
+          </div>
+          <div class="track-meta">
+            <div><strong>❓ 核心研究問題：</strong>${escapeHtml(t.question)}</div>
+            <div style="margin-top:4px;"><strong>🔬 資料與識別／避坑策略：</strong>${escapeHtml(t.strategy)}</div>
+            <div style="margin-top:4px;"><strong>🏛️ 期刊分層參考：</strong>${escapeHtml(t.tier)}</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-track" data-topic-id="${t.id}">📑 檢視對接基準論文（當前篩選 ${cnt}/${t.dois.length} 篇）</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    const jRows = rm.journalProfiles.map(jp => `<tr>
+      <td style="white-space:nowrap;font-weight:800;color:#0f172a;">${escapeHtml(jp.j)} <span style="color:#64748b;font-weight:600;">(n=${jp.n})</span></td>
+      <td style="width:22%;font-size:11.5px;">${escapeHtml(jp.topDomains)}</td>
+      <td>${escapeHtml(jp.style)}</td>
+      <td style="width:28%;">${escapeHtml(jp.fit)}</td>
+    </tr>`).join('');
+
+    const pipeRows = rm.pipelineStages.map(stRow => `<tr>
+      <td style="white-space:nowrap;font-weight:800;color:#1d4ed8;">${escapeHtml(stRow.stage)}</td>
+      <td>${escapeHtml(stRow.financeA)}</td>
+      <td>${escapeHtml(stRow.capmTrack)}</td>
+      <td style="background:#f8fafc;">${escapeHtml(stRow.moat)}</td>
+    </tr>`).join('');
+
+    const gPitRows = rm.generalPitfalls.map(p => `<tr>
+      <td style="font-weight:700;color:#991b1b;width:38%;">${escapeHtml(p.risk)}</td>
+      <td>${escapeHtml(p.fix)}</td>
+    </tr>`).join('');
+
+    bodyHtml = `
+      <div class="sec-intro">
+        <strong>全財金 2025–2026 研究路線（Antigravity 語料探勘 × Codex 審稿人視角）：</strong>以下 8 大高潛力前瞻題目均建立精確的「題目 → 基準論文 DOI」人工對照表，點擊即可於右側 Inspector 直接開啟對接論文；正式啟動前仍須檢索最新 SSRN / NBER 工作論文確認邊界。
+      </div>
+      <div style="font-size:13.8px;font-weight:800;margin:8px 0 8px;color:#0f172a;">一、五大財金期刊結構空白與 8 大高潛力前瞻研究題目</div>
+      <div class="track-grid">${topicsHtml}</div>
+
+      <details class="fold-section" open>
+        <summary><span>二、五本期刊選題觀察對照表（依本樣本 N=1,142 歸納，非官方投稿門檻或錄取預測）</span><span style="font-size:11px;color:#64748b;">點擊展開／收合 ▾</span></summary>
+        <div class="matrix-wrap">
+          <table class="sec-table">
+            <thead><tr><th>期刊</th><th>樣本前三大主領域</th><th>樣本呈現之風格與方法觀察</th><th>建議切入研究定位</th></tr></thead>
+            <tbody>${jRows}</tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="fold-section">
+        <summary><span>三、3–5 年可持續研究管線（Data Moat × Method Moat 雙示範軌道）</span><span style="font-size:11px;color:#64748b;">點擊展開／收合 ▾</span></summary>
+        <div class="matrix-wrap">
+          <table class="sec-table">
+            <thead><tr><th>階段</th><th>管線 A：銀行 — NBFI — 企業信貸網絡</th><th>管線 B：高頻微觀與資金流資產定價</th><th>可複用共用核心資產</th></tr></thead>
+            <tbody>${pipeRows}</tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="fold-section">
+        <summary><span>四、全財金投稿「五大邊際貢獻警戒區」避雷清單</span><span style="font-size:11px;color:#64748b;">點擊展開／收合 ▾</span></summary>
+        <div class="matrix-wrap">
+          <table class="sec-table">
+            <thead><tr><th>2026 後投稿風險較高題材</th><th>具體機制深化與避雷做法</th></tr></thead>
+            <tbody>${gPitRows}</tbody>
+          </table>
+        </div>
+      </details>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="card-header">
+      <div>
+        <div class="card-title">🚀 資產定價專題（N=65）與全財金未來研究路線（Research Roadmap）</div>
+        <div class="card-sub">單頁雙入口整合兩份深度研究報告，所有主軸與題目卡片均以精確旗標或人工驗證 DOI 與右側論文面板連動</div>
+      </div>
+      <div class="controls-row">
+        <button class="seg-btn ${isCapm?'active':''}" id="rmViewCapm">📈 資產定價專題 (65篇)</button>
+        <button class="seg-btn ${!isCapm?'active':''}" id="rmViewGeneral">🚀 全財金研究路線 (8大題目)</button>
+      </div>
+    </div>
+    ${bodyHtml}
+    <div class="mobile-jump" id="mobileJumpBtn" onclick="document.getElementById('inspectorPanel').scrollIntoView({behavior:'smooth'})"></div>
+  `;
+
+  document.getElementById('rmViewCapm').onclick = () => { state.roadmapView = 'capm'; renderTabRoadmap(st); };
+  document.getElementById('rmViewGeneral').onclick = () => { state.roadmapView = 'general'; renderTabRoadmap(st); };
+
+  card.querySelectorAll('[data-capm-axis]').forEach(btn => {
+    const aid = btn.getAttribute('data-capm-axis');
+    const ax = CAPM_AXIS_MAP[aid];
+    btn.onclick = () => {
+      setSelection({
+        tag: `資本資產定價專題｜${ax.num}（原始核心旗標）`,
+        title: ax.title,
+        filterFn: p => p.ca === aid,
+        extraChips: ['母體 65 篇互斥主軸', ax.journals]
+      });
+    };
+  });
+
+  card.querySelectorAll('[data-dir-id]').forEach(btn => {
+    const did = btn.getAttribute('data-dir-id');
+    const d = rm.capmDirections.find(x => x.id === did);
+    const doiSet = new Set(d.dois.map(x => x.toLowerCase()));
+    btn.onclick = () => {
+      setSelection({
+        tag: `資本資產定價方向｜${d.num}（人工選讀對接 DOI）`,
+        title: d.title,
+        filterFn: p => doiSet.has(p.doi.toLowerCase()),
+        extraChips: ['精確對接 DOI 清單']
+      });
+    };
+  });
+
+  card.querySelectorAll('[data-topic-id]').forEach(btn => {
+    const tid = btn.getAttribute('data-topic-id');
+    const t = rm.generalTopics.find(x => x.id === tid);
+    const doiSet = new Set(t.dois.map(x => x.toLowerCase()));
+    btn.onclick = () => {
+      setSelection({
+        tag: `全財金前瞻題目｜${t.num}（人工選讀對接 DOI）`,
+        title: t.title,
+        filterFn: p => doiSet.has(p.doi.toLowerCase()),
+        extraChips: ['精確對接 DOI 清單']
+      });
+    };
+  });
+}
+
+// =========================================================================
+// Main Render Controller & Event Wiring
+// =========================================================================
+function renderAll() {
+  const list = getFilteredPapers();
+  const st = computeStats(list);
+  renderKPIs(st);
+  if (state.tab === 'network') renderTabNetwork(st);
+  else if (state.tab === 'sankey') renderTabSankey(st);
+  else if (state.tab === 'matrix') renderTabMatrix(st);
+  else if (state.tab === 'mds') renderTabMDS(st);
+  else if (state.tab === 'methods') renderTabMethods(st);
+  else if (state.tab === 'roadmap') renderTabRoadmap(st);
+  renderInspector(list);
+}
+
+function resetStaleSelection() {
+  state.selection = null;
+  state.showAllPapers = false;
+}
+
+document.getElementById('btnAbsOnly').onclick = function() {
+  state.absOnly = !state.absOnly;
+  this.classList.toggle('active', state.absOnly);
+  resetStaleSelection();
+  renderAll();
+};
+
+document.getElementById('btnCapmOnly').onclick = function() {
+  state.capmOnly = !state.capmOnly;
+  this.classList.toggle('active', state.capmOnly);
+  resetStaleSelection();
+  renderAll();
+};
+
+document.querySelectorAll('[data-scope]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-scope]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('journalSelect').value = '';
+    state.journal = '';
+    state.scope = btn.getAttribute('data-scope');
+    resetStaleSelection();
+    renderAll();
+  };
+});
+
+document.getElementById('journalSelect').onchange = e => {
+  state.journal = e.target.value;
+  if (state.journal) {
+    document.querySelectorAll('[data-scope]').forEach(b => b.classList.remove('active'));
+  } else {
+    document.querySelector(`[data-scope="${state.scope}"]`).classList.add('active');
+  }
+  resetStaleSelection();
+  renderAll();
+};
+
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.tab = btn.getAttribute('data-tab');
+    renderAll();
+  };
+});
+
+document.getElementById('btnResetSelection').onclick = () => {
+  state.selection = null;
+  state.showAllPapers = false;
+  document.getElementById('paperSearch').value = '';
+  state.searchQuery = '';
+  renderInspector(getFilteredPapers());
+};
+
+document.getElementById('btnExportCsv').onclick = exportCurrentCsv;
+
+document.getElementById('paperSearch').addEventListener('input', e => {
+  state.searchQuery = e.target.value;
+  state.showAllPapers = false;
+  renderInspector(getFilteredPapers());
+});
+
+(function initDynamicHeaderAndYears() {
+  const s = META.summary;
+  const yrs = s.years || [2025, 2026];
+  const yrSpan = yrs.length > 1 ? yrs[0] + '–' + yrs[yrs.length - 1] : String(yrs[0]);
+  const ys = document.getElementById('hdrYearSpan');
+  if (ys) ys.textContent = yrSpan;
+  const b = document.getElementById('hdrTotalBadge');
+  if (b) b.textContent = 'N = ' + s.N.toLocaleString() + ' 實證語料';
+  const l1 = document.getElementById('hdrSyncLine1');
+  const l2 = document.getElementById('hdrSyncLine2');
+  const sync = s.sync || {};
+  if (l1) {
+    l1.textContent = '📊 五大財金期刊實證語料｜最後建置：' + (sync.last_updated_date || '—') +
+      '（五刊 25=' + s.y25_5 + ' / 26=' + s.y26_5 + '；排除 RFS 四刊 25=' + s.y25_4 + ' / 26=' + s.y26_4 + '）';
+  }
+  if (l2) {
+    l2.textContent = '完整摘要：' + s.full_abs.toLocaleString() + ' 篇 (' + (s.full_abs/s.N*100).toFixed(1) + '%)｜方法標註：' +
+      s.with_method.toLocaleString() + ' 篇｜CAPM 核心：' + s.capm_core + ' 篇';
+  }
+  const absBtn = document.getElementById('btnAbsOnly');
+  if (absBtn) absBtn.textContent = '📄 僅完整摘要 (' + s.full_abs.toLocaleString() + ')';
+  const capmBtn = document.getElementById('btnCapmOnly');
+  if (capmBtn) capmBtn.textContent = '📈 僅 CAPM 核心 (' + s.capm_core + ')';
+  const yg = document.getElementById('yearBtnGroup');
+  if (yg) {
+    yg.innerHTML = '<button class="seg-btn active" data-year="all">' + yrSpan + ' 全部</button>' +
+      yrs.map(y => '<button class="seg-btn" data-year="' + y + '">' + y + ' 年</button>').join('');
+    yg.querySelectorAll('[data-year]').forEach(btn => {
+      btn.onclick = () => {
+        yg.querySelectorAll('[data-year]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        state.year = btn.getAttribute('data-year');
+        resetStaleSelection();
+        renderAll();
+      };
+    });
+  }
+})();
+renderAll();
+</script>
+</body>
+</html>

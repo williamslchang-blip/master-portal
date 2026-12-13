@@ -1,0 +1,342 @@
+{
+  "capmAxes": [
+    {
+      "id": "A01",
+      "num": "主軸一",
+      "title": "經典 CAPM、證券市場線（SML）與 Beta／BAB 異象修正",
+      "countNote": "原專題盤點 11 篇（16.9%）",
+      "journals": "RFS (3) · JBF (3) · JFE (2) · JEF (2) · JF (1)",
+      "focus": "從單純記錄 CAPM 失效，轉向精準辨識 CAPM 在何種風險趨避、情緒或波動狀態下成立，並將累積展望理論機率加權正式納入 Π-CAPM 與拆解 BAB 市場中性崩盤。",
+      "color": "#2563eb",
+      "highlights": [
+        "Π-CAPM 將機率加權與偏態資產納入古典平均數—變異數架構，同時解釋偏態折價與低 Beta 異象",
+        "高風險趨避期 SML 呈顯著正斜率（CAPM 成立），高投機期趨平或反轉；BAB 在低波動期後反走高",
+        "管理層策略性公告時點與 BAB 事後市場 Beta 偏離，分別驅動條件 CAPM alpha 與 Beta 崩盤"
+      ],
+      "exemplars": [
+        {"j": "RFS", "y": 2025, "ti": "Π-CAPM: The Classical CAPM with Probability Weighting and Skewed Assets", "au": "Joost Driessen, Sebastian Ebert, Joren Koëter", "doi": "10.1093/rfs/hhaf045"},
+        {"j": "JBF", "y": 2026, "ti": "Risk appetite and (mis)pricing", "au": "Jiaqi Guo, Kai Li, Peng Li, Youwei Li", "doi": "10.1016/j.jbankfin.2026.107657"},
+        {"j": "JFE", "y": 2025, "ti": "The volatility puzzle of the beta anomaly", "au": "Pedro Barroso, Andrew Detzel, Paulo Maio", "doi": "10.1016/j.jfineco.2025.103994"},
+        {"j": "JEF", "y": 2025, "ti": "Market neutrality and beta crashes", "au": "Xia Xu", "doi": "10.1016/j.jempfin.2024.101577"},
+        {"j": "JF", "y": 2026, "ti": "Discretionary Announcement Timing and Stock Returns", "au": "Kerry Back, Bruce I. Carlin, Seyed M. Kazempour, Chloe L. Xie", "doi": "10.1111/jofi.70073"}
+      ]
+    },
+    {
+      "id": "A02",
+      "num": "主軸二",
+      "title": "多因子模型（ICAPM）、隨機折現因子（SDF）與定價核前沿",
+      "countNote": "原專題盤點 13 篇（20.0%）",
+      "journals": "JF (4) · JFE (4) · JBF (2) · JEF (2) · RFS (1)",
+      "focus": "以隨機折現因子（SDF／Pricing Kernel）統一資產定價語言，將經濟導向決策樹（AP-Trees / P-Trees）與 0DTE 選擇權高頻資訊導入非線性定價核與長短期頻率 ICAPM。",
+      "color": "#7c3aed",
+      "highlights": [
+        "AP-Trees 與 P-Trees 內生切割高維股票特徵空間，克服傳統排序組合之維度詛咒",
+        "0DTE 與指數選擇權建立嚴格無套利定價核限制，檢驗風險中立與主觀信念之合理邊界",
+        "跨 17 國高階動差風險（左偏／肥尾）與跨頻率 ICAPM 揭示系統風險之時變結構"
+      ],
+      "exemplars": [
+        {"j": "JF", "y": 2026, "ti": "Do Equity and Options Markets Agree about Volatility?", "au": "Carsten H. Chong, Viktor Todorov", "doi": "10.1111/jofi.70070"},
+        {"j": "JF", "y": 2026, "ti": "Excess Movement in Option‐Implied Beliefs", "au": "Ned Augenblick, Eben Lazarus", "doi": "10.1111/jofi.70086"},
+        {"j": "JF", "y": 2025, "ti": "Forest through the Trees: Building Cross‐Sections of Stock Returns", "au": "Svetlana Bryzgalova, Markus Pelger, Jason Zhu", "doi": "10.1111/jofi.13477"},
+        {"j": "JFE", "y": 2025, "ti": "Growing the efficient frontier on panel trees", "au": "Lin William Cong, Guanhao Feng, Jingyu He et al.", "doi": "10.1016/j.jfineco.2025.104024"},
+        {"j": "JFE", "y": 2025, "ti": "Conditional risk and the pricing kernel", "au": "David Schreindorfer, Tobias Sichert", "doi": "10.1016/j.jfineco.2025.104106"}
+      ]
+    },
+    {
+      "id": "A03",
+      "num": "主軸三",
+      "title": "資產定價實證檢定方法論與穩健推論",
+      "countNote": "原專題盤點 7 篇（10.8%）",
+      "journals": "JBF (3) · RFS (2) · JFE (1) · JEF (1)",
+      "focus": "直面 Factor Zoo 與 p-hacking 危機，全面革新連續時間 Fama-MacBeth、不可交易因子弱識別檢定、因子負荷稀疏性診斷、事前預期報酬拆解與 13,824 種規格之跨國 multiverse 檢驗。",
+      "color": "#059669",
+      "highlights": [
+        "18 京個股債聯合定價模型證明控制公債期限後，既有股票與不可交易因子可壓縮公司債因子動物園",
+        "不可交易因子新檢定法與隱含資金成本（ICC）事前預期報酬拆解，顯著提升線性模型檢定力",
+        "連續時間 Fama-MacBeth、稀疏負荷檢定與全球跨國 multiverse 成為未來實證審稿新門檻"
+      ],
+      "exemplars": [
+        {"j": "JFE", "y": 2026, "ti": "The co-pricing factor zoo", "au": "Alexander Dickerson, Christian Julliard, Philippe Mueller", "doi": "10.1016/j.jfineco.2026.104295"},
+        {"j": "RFS", "y": 2025, "ti": "Continuous-Time Fama-MacBeth Regressions", "au": "Yacine Aït-Sahalia, Jean Jacod, Dacheng Xiu", "doi": "10.1093/rfs/hhaf072"},
+        {"j": "RFS", "y": 2026, "ti": "A Sparsity Test of the Factor Loading Matrix: A Diagnostic Tool in Asset Pricing", "au": "Junnan He, Lingxiao Zhao, Guofu Zhou", "doi": "10.1093/rfs/hhag102"},
+        {"j": "JBF", "y": 2026, "ti": "A new method for asset pricing tests with nontradable factors", "au": "Kuntara Pukthuanthong, Richard Roll, Junbo Wang et al.", "doi": "10.1016/j.jbankfin.2026.107869"},
+        {"j": "JEF", "y": 2026, "ti": "Realized, expected and unexpected returns in asset pricing tests", "au": "Olaf Stotz", "doi": "10.1016/j.jempfin.2026.101707"},
+        {"j": "JBF", "y": 2026, "ti": "Lost in the multiverse: Methodological uncertainty in studying global equity returns", "au": "Nusret Cakici, Christian Fieberg, Gabor Neszveda et al.", "doi": "10.1016/j.jbankfin.2026.107775"}
+      ]
+    },
+    {
+      "id": "A04",
+      "num": "主軸四",
+      "title": "需求體系資產定價（Demand-Based）、資金流與中介摩擦",
+      "countNote": "原專題盤點 14 篇（21.5%）",
+      "journals": "JFE (6) · JF (3) · RFS (2) · JEF (2) · JBF (1)",
+      "focus": "JFE 與 RFS 的核心主線：剖析投資人極低的價格需求彈性、長短期彈性分化、機構共同基準相關需求衝擊、金融中介資本約束與分割套利如何重塑均衡風險溢酬。",
+      "color": "#ea580c",
+      "highlights": [
+        "區分短期價格壓力與長期估值重塑，並將異象報酬拆解為基本面交易與無彈性資金流",
+        "調和古典 CAPM 預測高彈性與實證極低彈性之落差，量化套利與機構基準追蹤產生內生系統風險",
+        "Smart Beta ETF 改變主動基金資金流對多因子 alpha 的敏感度，基金以低 flow-beta 股避險贖回"
+      ],
+      "exemplars": [
+        {"j": "JFE", "y": 2026, "ti": "Short versus long-run demand elasticities in asset pricing", "au": "Philippe van der Beck", "doi": "10.1016/j.jfineco.2026.104337"},
+        {"j": "JFE", "y": 2026, "ti": "Which investors drive anomaly returns and how?", "au": "Yizhang Li, Stanislav Sokolinski, Andrea Tamoni", "doi": "10.1016/j.jfineco.2026.104257"},
+        {"j": "JFE", "y": 2026, "ti": "Intermediation frictions in equity markets", "au": "Bryan Seegmiller", "doi": "10.1016/j.jfineco.2025.104223"},
+        {"j": "JF", "y": 2025, "ti": "Segmented Arbitrage", "au": "Emil N. Siriwardane, Adi Sunderam, Jonathan Wallen", "doi": "10.1111/jofi.13469"},
+        {"j": "RFS", "y": 2026, "ti": "Correlated Demand Shocks and Asset Pricing", "au": "Byungwook Kim", "doi": "10.1093/rfs/hhag094"},
+        {"j": "JEF", "y": 2025, "ti": "Smart beta, “smarter” flows", "au": "Jie Cao, Jason C. Hsu, Linjia Song et al.", "doi": "10.1016/j.jempfin.2025.101580"}
+      ]
+    },
+    {
+      "id": "A05",
+      "num": "主軸五",
+      "title": "宏觀、房市、通膨、氣候與不確定性 Beta",
+      "countNote": "原專題盤點 14 篇（21.5%）",
+      "journals": "JBF (5) · JFE (4) · JF (2) · JEF (2) · RFS (1)",
+      "focus": "在高通膨、高利率與氣候轉型新宏觀環境下，系統性重估 Housing Betas、核心 vs. 能源通膨 Beta、銀行氣候系統性資本缺口（CRISK）、金融債溢酬與政策不確定性 Beta。",
+      "color": "#0d9488",
+      "highlights": [
+        "AFA 主席演說揭示 Housing Betas 之謎：跨十年房市與股市現金流共移但總報酬反向",
+        "股市核心通膨 Beta 為負、能源通膨 Beta 為正，且市場僅對核心通膨風險給予顯著定價",
+        "動態氣候 Beta（CRISK）、企業稅損結轉（TLCF）與中國／全球不確定性 Beta 深化橫斷面定價"
+      ],
+      "exemplars": [
+        {"j": "JF", "y": 2025, "ti": "Presidential Address: Housing Betas", "au": "Monika Piazzesi", "doi": "10.1111/jofi.70000"},
+        {"j": "RFS", "y": 2026, "ti": "Getting to the Core: Inflation Risks Within and Across Asset Classes", "au": "Xiang Fang, Yang Liu, Nikolai Roussanov", "doi": "10.1093/rfs/hhaf050"},
+        {"j": "JFE", "y": 2025, "ti": "CRISK: Measuring the climate risk exposure of the financial system", "au": "Hyeyoon Jung, Robert F. Engle, Richard Berner", "doi": "10.1016/j.jfineco.2025.104076"},
+        {"j": "JF", "y": 2026, "ti": "The Financial Premium", "au": "Jens Dick‐Nielsen, Peter Feldhütter, David Lando", "doi": "10.1111/jofi.70084"},
+        {"j": "JFE", "y": 2026, "ti": "Tax loss carryforwards and firms’ risk", "au": "Jack Favilukis, Ron Giammarino, Jose Pizarro et al.", "doi": "10.1016/j.jfineco.2026.104356"}
+      ]
+    },
+    {
+      "id": "A06",
+      "num": "主軸六",
+      "title": "高頻 Beta 預測、跨資產與加密／商品定價",
+      "countNote": "原專題盤點 6 篇（9.2%）",
+      "journals": "JBF (4) · JEF (2)",
+      "focus": "將資本資產定價延伸至日內高頻實現 Beta（結構斷點與非對稱風險）、多變量共變異數預測、商品四因子定價核，以及金融不確定性與鏈上基本面情緒在加密貨幣橫斷面之定價。",
+      "color": "#db2777",
+      "highlights": [
+        "結構斷點與非對稱風險因子顯著改進高頻實現 Beta 與多變量共變異數矩陣之樣本外預測",
+        "即時總體分位數因子強化日頻 VaR / Expected Shortfall 預測並創造實質經濟價值",
+        "商品四潛在因子定價核、加密資產金融不確定性 Beta 與 Transformer 鏈上情緒拓展跨資產版圖"
+      ],
+      "exemplars": [
+        {"j": "JEF", "y": 2025, "ti": "Forecasting realized betas using predictors indicating structural breaks and asymmetric risk effects", "au": "Jiawen Luo, Zhenbiao Chen, Mingmian Cheng", "doi": "10.1016/j.jempfin.2024.101575"},
+        {"j": "JEF", "y": 2025, "ti": "Forecasting multivariate volatilities with exogenous predictors: An application to industry diversification strategies", "au": "Jiawen Luo, Oguzhan Cepni, Riza Demirer et al.", "doi": "10.1016/j.jempfin.2025.101595"},
+        {"j": "JBF", "y": 2026, "ti": "Risk premia in commodity markets", "au": "Athanasios Sakkas", "doi": "10.1016/j.jbankfin.2026.107760"},
+        {"j": "JBF", "y": 2026, "ti": "Financial uncertainty and the cross-section of cryptocurrency returns", "au": "Gonul Colak, Joshua Della Vedova, Sean Foley et al.", "doi": "10.1016/j.jbankfin.2026.107717"},
+        {"j": "JBF", "y": 2026, "ti": "Fundamental Sentiment and Cryptocurrency Risk Premia", "au": "Ilias Filippou, My T. Nguyen, Ganesh Viswanath-Natraj", "doi": "10.1016/j.jbankfin.2026.107832"}
+      ]
+    }
+  ],
+  "capmDirections": [
+    {
+      "id": "CD01",
+      "num": "方向一",
+      "title": "條件與行為 CAPM 2.0：Π-CAPM、時變風險趨避 SML 與亞洲高散戶市場 Beta 崩盤",
+      "targetTier": "衝刺 RFS / JFE（結構均衡）｜穩健 JEF / JBF（亞太實證）",
+      "gap": "整合 Π-CAPM 機率加權偏態、時變風險趨避 SML 與 BAB 市場中性崩盤，填補「高散戶占比＋漲跌幅／融券摩擦（台、中、韓、印）」統一條件 CAPM 檢驗之空白。",
+      "dataStrategy": "台灣 TEJ＋集保／當沖／融資融券微觀數據或亞太跨國市場；採條件定價檢定、multiverse 穩健檢驗與淨交易成本評估。",
+      "dois": ["10.1093/rfs/hhaf045", "10.1016/j.jbankfin.2026.107657", "10.1016/j.jempfin.2024.101577", "10.1016/j.jfineco.2025.103994"]
+    },
+    {
+      "id": "CD02",
+      "num": "方向二",
+      "title": "以「事前預期報酬拆解＋不可交易因子新檢定」重估氣候、AI 與地緣政治風險溢酬",
+      "targetTier": "衝刺 JFE / RFS（風險補償 vs 衝擊拆解）｜穩健 JBF / JEF（跨國計量）",
+      "gap": "結合隱含資金成本（ICC）／選擇權事前預期報酬與不可交易因子穩健檢定，釐清碳轉型、AI 勞動力曝險與地緣風險究竟屬「真風險溢酬」還是「未預期現金流衝擊」。",
+      "dataStrategy": "CRSP/Compustat/IBES 搭配時序一致 LLM（lookahead-free）逐期曝險指標，保留真正樣本外期間並報告 FDR 與 1,000+ 規格 multiverse。",
+      "dois": ["10.1016/j.jempfin.2026.101707", "10.1016/j.jbankfin.2026.107869", "10.1016/j.jfineco.2026.104374", "10.1111/jofi.70089"]
+    },
+    {
+      "id": "CD03",
+      "num": "方向三",
+      "title": "需求體系資產定價（Demand-Based）× ETF、主動基金與外資資金流的異象拆解",
+      "targetTier": "衝刺 JF / JFE / RFS（日週高頻持股突破 13F 瓶頸）｜穩健 JBF / JEF",
+      "gap": "突破美國季度 13F 低頻限制，建構區分「外資、境內主動基金、被動／Smart Beta ETF、散戶」四類投資人的需求體系，拆解異象中基本面風險 vs. 無彈性資金流比例。",
+      "dataStrategy": "美國 13F/ETF 或台灣日頻三大法人買賣超＋ETF 申贖明細＋集保戶數分級；以指數成分調整或評等規則變動作為外生需求工具變數。",
+      "dois": ["10.1016/j.jfineco.2026.104337", "10.1016/j.jfineco.2026.104257", "10.1093/rfs/hhag094", "10.1016/j.jempfin.2025.101580"]
+    },
+    {
+      "id": "CD04",
+      "num": "方向四",
+      "title": "跨資產聯合 SDF 與內生決策樹定價核（P-Trees × 選擇權／公司債／信用衍生品）",
+      "targetTier": "衝刺 JF / JFE / RFS（聯合非線性 SDF 與分割套利）｜穩健 JEF",
+      "gap": "將 P-Trees 與稀疏負荷診斷從純股票延伸至「股—債—選擇權（含 0DTE）」跨資產聯合定價核，檢驗淨交易成本後之可實作效率前緣與壓力期套利分割斷裂。",
+      "dataStrategy": "CRSP 股票＋TRACE 公司債＋OptionMetrics（或亞太選擇權＋企業債）；採時間滾動樣本外測試、扣除買賣價差與換手成本，對照 FF5 / PCA / IPCA。",
+      "dois": ["10.1016/j.jfineco.2026.104295", "10.1111/jofi.13477", "10.1016/j.jfineco.2025.104024", "10.1093/rfs/hhag102", "10.1093/rfs/hhag022"]
+    },
+    {
+      "id": "CD05",
+      "num": "方向五",
+      "title": "新型系統性風險 Beta：氣候轉型（CRISK 延伸）、核心通膨與企業資產負債表傳導",
+      "targetTier": "衝刺 JFE / RFS（微觀特徵→內生宏觀 Beta）｜穩健 JBF",
+      "gap": "串聯供應鏈暴露、債務到期結構與定價權，解釋同產業企業面對相同通膨、Carbon VIX 或利率衝擊時，股票與公司債 Beta 系統性分化及對信用風險之預警力。",
+      "dataStrategy": "企業財報＋供應鏈揭露＋碳排放／氣候不確定性指數＋CPI 核心／能源分項；採動態 DCC-GARCH／狀態空間模型搭配外生政策衝擊驗證。",
+      "dois": ["10.1093/rfs/hhaf050", "10.1016/j.jfineco.2025.104076", "10.1111/jofi.70000", "10.1016/j.jfineco.2026.104356", "10.1016/j.jfineco.2026.104328"]
+    },
+    {
+      "id": "CD06",
+      "num": "方向六",
+      "title": "高頻結構斷點、非對稱實現 Beta 預測與「可實作」投資組合建構",
+      "targetTier": "衝刺 RFS / JF（連續時間漸近理論）｜穩健 JEF / JBF（高頻預測實證）",
+      "gap": "整合連續時間 vs. 跳躍分離之高頻實現 Beta、結構斷點、非線性共變異數收縮（UPSA）與交易成本目標函數，評估最小變異數／BAB 策略之真實淨經濟價值。",
+      "dataStrategy": "美股 TAQ 或台灣／亞洲日內 5 分鐘成交與選擇權資料；嚴格滾動樣本外測試、涵蓋市場壓力期並扣除價差、衝擊成本與再平衡換手。",
+      "dois": ["10.1016/j.jempfin.2024.101575", "10.1093/rfs/hhaf072", "10.1093/rfs/hhag084", "10.1093/rfs/hhaf087"]
+    }
+  ],
+  "capmPitfalls": [
+    {"risk": "未做多重檢定與跨規格穩健性就宣稱發現新因子", "fix": "參考 co-pricing factor zoo 與 Lost in the multiverse，必報 FDR / Harvey-Liu-Zhu 門檻與跨規格 multiverse 分布。"},
+    {"risk": "直接拿高雜訊「已實現報酬」檢定不可交易總體或 ESG 因子", "fix": "採用弱因子穩健檢定並以 ICC 或選擇權隱含指標拆解事前預期報酬與未預期現金流衝擊。"},
+    {"risk": "宣稱 ML / DL 定價模型高夏普比率卻忽略交易成本與前視偏差", "fix": "依 Implementable Efficient Frontier 與時序一致 LLM 標準，扣除買賣價差、換手衝擊並凍結歷史訓練截止點。"},
+    {"risk": "僅在單一市場重跑 FF5 / BAB 而缺乏制度經濟機制", "fix": "明確扣合漲跌幅、賣空限制、散戶結構或信用扭曲等制度摩擦（如日本殭屍企業對動能之影響）。"},
+    {"risk": "將暫時性需求價格壓力與基本面風險溢酬混為一談", "fix": "檢驗長短期報酬反轉（reversal）或以持股／資金流工具變數區辨外生需求衝擊與風險補償。"}
+  ],
+  "generalTopics": [
+    {
+      "id": "FT01",
+      "num": "題目 1",
+      "title": "時序一致 LLM 能否提前辨識企業信貸契約中的隱性風險轉移？",
+      "tier": "JFE / RFS（跨市場信用傳遞）｜JBF / JEF（可重現違約預測）",
+      "color": "#2563eb",
+      "question": "檢驗信用緊縮前後，銀行聯貸與私募信貸契約文本中的限制條款（covenants）、擔保品稀釋與展期安排如何結構性變化，以及無前視偏差文本指標能否提前預警違約。",
+      "strategy": "結合 SEC 8-K/10-K 契約附件、DealScan／私募信貸庫與違約紀錄；嚴格凍結簽約日前之模型權重與提示詞做滾動樣本外測試，並對照人工盲評與 TF-IDF 基準。",
+      "dois": ["10.1016/j.jfineco.2026.104374", "10.1016/j.jfineco.2026.104401"]
+    },
+    {
+      "id": "FT02",
+      "num": "題目 2",
+      "title": "氣候保險退出與低利率房貸「鎖定效應」的雙重擠壓：誰被困在高災害風險區？",
+      "tier": "JF / JFE / RFS（家庭福利與風險分擔均衡）｜JBF（區域政策與房貸績效）",
+      "color": "#059669",
+      "question": "檢驗高災害風險區保費暴漲或保險商撤出時，手握低固定利率房貸的家庭是否因不願放棄低息而延後搬遷，引發氣候適應僵固性與房貸違約外溢。",
+      "strategy": "串接房貸餘額與歷史利率、房屋交易、高解析淹水／野火暴露與保費退出資料；利用保險監管定價邊界搭配既有利率差（lock-in wedge）做雙重／三重差分。",
+      "dois": ["10.1111/jofi.70029", "10.1093/rfs/hhag030", "10.1016/j.jbankfin.2026.107779"]
+    },
+    {
+      "id": "FT03",
+      "num": "題目 3",
+      "title": "私募信貸的銀行融資鏈（NAV Loans / 訂閱額度）是否製造「隱性系統性傳染」？",
+      "tier": "JFE / RFS（銀行→基金→企業三層傳染鏈）｜JBF（BDC / 單國信貸登記）",
+      "color": "#7c3aed",
+      "question": "檢驗傳統銀行改以「向私募信貸基金提供信貸額度」間接曝險時，銀行資本或流動性衝擊是否透過基金融資鏈傳導至中端企業借款人（表外轉移而非真分散）。",
+      "strategy": "串接銀行對 NDFI 監管申報、私募基金／BDC 融資額度與企業借款資料；在多貸方框架下以借款人固定效果控制信用需求，並利用外生銀行資本／存款衝擊識別。",
+      "dois": ["10.1016/j.jfineco.2026.104401", "10.1093/rfs/hhag092", "10.1016/j.jfineco.2026.104397"]
+    },
+    {
+      "id": "FT04",
+      "num": "題目 4",
+      "title": "後 SVB 時代，數位與社群訊息究竟如何轉化為「真實帳戶提款」？",
+      "tier": "JF / JFE（日內微觀擠兌協調機制）｜JBF（銀行／區域制度衝擊）",
+      "color": "#dc2626",
+      "question": "補齊既有股價或季度存款研究的斷鏈，檢驗「社群訊息曝光 → 行動銀行查詢 → 真實日內提款」因果鏈，以及存保認知與客戶集中度之調節作用。",
+      "strategy": "結合去識別化日內帳戶交易、數位接觸紀錄與時間戳社群訊息，利用事前媒體接觸差異或平台中斷事件做外生識別，區分共同壞消息與訊息放大效果。",
+      "dois": ["10.1016/j.jfineco.2025.104218", "10.1111/jofi.70007", "10.1111/jofi.70034"]
+    },
+    {
+      "id": "FT05",
+      "num": "題目 5",
+      "title": "科技出口管制與關稅衝擊如何透過「全球供應鏈與外幣融資」重塑亞洲企業信用？",
+      "tier": "JFE / RFS（跨境實體鏈＋美元金融雙傳導）｜JBF / JEF（亞洲信用與股價）",
+      "color": "#0d9488",
+      "question": "研究關鍵科技企業遭出口管制時，其上游與亞洲替代供應商（台、韓、日、東協）及往來銀行之美元融資成本、貿易信用與資本支出如何非對稱重組。",
+      "strategy": "結合出口管制清單生效日、供應鏈關係（FactSet Revere／財報）、海關貿易與聯貸／債券發行資料，以管制前事前曝險建構事件研究與異質處理效果估計。",
+      "dois": ["10.1016/j.jfineco.2025.104192", "10.1016/j.jfineco.2026.104311"]
+    },
+    {
+      "id": "FT06",
+      "num": "題目 6",
+      "title": "房貸鎖定效應下的家庭「高成本信貸替代」與借款人金融素養差距",
+      "tier": "JF / JFE（跨信貸溢出與福利損失）｜JBF（特定房貸制度與產品定價）",
+      "color": "#ea580c",
+      "question": "當高利率鎖死既有房貸使家庭無法換屋或現金再融資時，受流動性約束家庭是否轉向更高成本之信用卡、BNPL 或二次抵押，且低金融素養族群承受最大福利損失？",
+      "strategy": "連結房貸存量與新貸、信用局個人負債與消費信貸資料；以原始簽約時點利率差作外生鎖定誘因，在同地區同購屋年內比較跨信貸產品替代彈性。",
+      "dois": ["10.1016/j.jbankfin.2026.107779", "10.1111/jofi.70001", "10.1016/j.jfineco.2025.104093", "10.1093/rfs/hhag076"]
+    },
+    {
+      "id": "FT07",
+      "num": "題目 7",
+      "title": "市場壓力時期，0DTE 選擇權與加密衍生品／DEX 的跨市場價格發現是否結構性失靈？",
+      "tier": "JF / RFS（無套利限制與造市摩擦均衡）｜JEF / JBF（亞洲／加密價格發現）",
+      "color": "#db2777",
+      "question": "檢驗極短到期衍生品（0DTE／永續合約）、現貨市場與鏈上 DEX 在極端波動或造市商庫存受限時，跨市場定價限制如何破裂與修復。",
+      "strategy": "採用毫秒／區塊級精確時間戳報價、現貨與鏈上 gas／優先費資料；嚴格調整交易成本、滑價與延遲，並以交易所中斷做安慰劑測試，避免誤判不可交易價差。",
+      "dois": ["10.1111/jofi.70070", "10.1093/rfs/hhag002", "10.1016/j.jempfin.2026.101779", "10.1093/rfs/hhag072"]
+    },
+    {
+      "id": "FT08",
+      "num": "題目 8",
+      "title": "亞洲經濟體中銀行與非銀行信貸的貨幣政策傳遞：可比較的即時實證與預測評估",
+      "tier": "JFE / RFS（跨國制度中介理論）｜JBF（單國信貸登記）｜JEF（即時預測）",
+      "color": "#0284c7",
+      "question": "比較亞洲主要市場（台、日、韓、中、印）銀行與非銀行貸方對本地及美國貨幣緊縮之非對稱反應，檢驗資金來源結構與監管套利如何放大或削弱政策傳導。",
+      "strategy": "彙整各國可比信貸登記／貸款申報、高頻利率政策意外衝擊與企業財報；以借款人固定效果控需求並保留即時（real-time）資料快照避免事後修訂偏差。",
+      "dois": ["10.1093/rfs/hhaf096", "10.1016/j.jfineco.2026.104398", "10.1093/rfs/hhag071"]
+    }
+  ],
+  "journalProfiles": [
+    {
+      "j": "JF", "n": 161,
+      "topDomains": "公司理財 18.0% · 家庭／房貸／勞動 17.4% · 銀行與穩定 16.8%",
+      "style": "重視具一般化意義的核心金融機制與政策福利含意；方法多元（理論、每日帳戶行政資料、田野實驗、LLM 皆可），但單純新資料集難以達標；樣本內氣候金融佔比（9.3%）為五刊最高。",
+      "fit": "重大金融制度衝擊（高利率存款擠兌、碳定價 vs 綠色金融、生成式 AI 估值、0DTE 定價核限制）之標竿型研究。"
+    },
+    {
+      "j": "JFE", "n": 269,
+      "topDomains": "公司理財 16.7% · 家庭／房貸／勞動 14.5% · 資產定價 13.8%",
+      "style": "樣本中常以超細顆粒度微觀資料（稅務／信貸登記／散戶帳戶／社群／區塊鏈）或結構模型直接觀測跨主體傳遞鏈並量化經濟量級；對無前視偏差 LLM 等工具創新接受度高。",
+      "fit": "能完整打通「衝擊 → 傳遞機制 → 經濟量級」之主力實證論文（出口管制、私募信貸、AI 偏誤實驗、需求體系定價）。"
+    },
+    {
+      "j": "RFS", "n": 216,
+      "topDomains": "公司理財 15.7% · 資產定價 14.4% · 機構／基金／私募 14.4%",
+      "style": "樣本內機構投資人與私募市場佔比最高（14.4%），高度重視市場設計（Market Design）、理論與結構估計緊密結合，以及將實務摩擦提升為均衡機制。",
+      "fit": "資產管理、私募信貸／NBFI、市場設計、DeFi／穩定幣機制，以及結合交易成本與均衡推論之量化／ML 研究。"
+    },
+    {
+      "j": "JBF", "n": 349,
+      "topDomains": "公司理財 16.3% · 銀行與穩定 16.3% · 資產定價 15.5%",
+      "style": "領域分布最均衡且準實驗因果推論（DID/IV/RDD）篇數最多（56 篇）；重視清楚制度問題、銀行／貸款與風險管理實務，對非美與亞洲高品質行政或信貸資料友善。",
+      "fit": "具明確制度識別之銀行監管、信用供給、風險預測、綠色金融與國際／亞洲市場實證研究（如台灣統一發票行政資料範例）。"
+    },
+    {
+      "j": "JEF", "n": 147,
+      "topDomains": "資產定價 23.8% · 微結構／行為 14.3% · 公司理財 12.9% · 實證計量／ML 12.2%",
+      "style": "樣本內資產定價（23.8%）與實證計量／ML（12.2%）合計逾三分之一；偏好衍生品與選擇權、高頻波動率／尾端風險、跨國因子與嚴謹樣本外可實作預測評估。",
+      "fit": "嚴謹樣本外預測、新計量／ML 金融應用、選擇權與加密衍生品微結構，以及具國際／亞洲特色的資產定價檢定。"
+    }
+  ],
+  "pipelineStages": [
+    {
+      "stage": "第 1 年｜基礎建置",
+      "financeA": "描繪銀行與非銀行信貸在借款人選擇、契約條款（含 LLM 解析）與定價之結構差異 → 目標 JBF / JEF",
+      "capmTrack": "建立高頻實現 Beta（連續 vs 跳躍）與 ICC 事前預期報酬框架，檢驗條件 SML 與 BAB 崩盤 → 目標 JEF",
+      "moat": "統一識別碼（ID mapping）、Point-in-time 歷史快照資料庫、交易成本與文本解析標準管線"
+    },
+    {
+      "stage": "第 2 年｜衝擊識別與穩健檢定",
+      "financeA": "識別貨幣緊縮、資本監管或銀行端衝擊如何改變銀行與 NBFI 相對信用供給 → 目標 JBF（強機制衝 JFE/RFS）",
+      "capmTrack": "以不可交易因子穩健檢定＋1,000+ 規格 multiverse 驗證氣候／AI／地緣 Beta → 目標 JBF",
+      "moat": "多貸方配對樣本、時序凍結（lookahead-free）風險因子庫、自動化 FDR 與交錯 DID 程式庫"
+    },
+    {
+      "stage": "第 3–4 年｜跨主體傳導鏈",
+      "financeA": "串接銀行對私募信貸基金融資額度，檢驗銀行壓力如何表外傳導至企業借款人 → 目標 JFE / RFS",
+      "capmTrack": "串接外資／基金／ETF／散戶持股流量，於 Demand System 下拆解風險溢酬 vs 無彈性需求衝擊 → 目標 JFE / RFS",
+      "moat": "「銀行→基金→企業」三層網絡或高頻跨主體持股資料庫、外生工具變數識別模組"
+    },
+    {
+      "stage": "第 4–5 年｜均衡與政策福利",
+      "financeA": "估計信用週期放大效應、系統性風險轉移與跨制度總體審慎監管權衡 → 目標 JF / JFE / RFS",
+      "capmTrack": "整合股—債—選擇權（0DTE）建構非線性聯合 SDF 與中介摩擦均衡模型 → 目標 JF / RFS / JFE",
+      "moat": "跨國制度對照庫、經驗校準之結構均衡模型與跨資產可實作效率前緣評估平台"
+    }
+  ],
+  "generalPitfalls": [
+    {"risk": "純 ESG 評分／新聞情緒跑超額報酬回歸", "fix": "須串接資金流彈性、投資人偏好測量或真實企業減碳／投資行為改變機制，避免停留於簡單相關性。"},
+    {"risk": "直接以商用 LLM 跑歷史股價或文本預測而未控訓練截止日", "fix": "比照 Chronologically consistent LLMs 嚴格凍結歷史權重、語料與提示詞，杜絕前視偏差（look-ahead bias）與資料修訂洩漏。"},
+    {"risk": "堆疊深度學習／加密預測模型卻僅報告毛夏普比率（gross Sharpe）", "fix": "比照 Implementable Efficient Frontier 計入買賣價差、滑價、延遲與換手率，並與透明經濟基準嚴格比較。"},
+    {"risk": "僅以銀行股價與社群貼文相關性宣稱「數位擠兌」", "fix": "須結合真實存款流量、帳戶提款行為或可信的資訊傳播外生識別，區分共同基本面壞消息與社群放大。"},
+    {"risk": "單一市場實證缺乏一般性機制，或事後挖掘子樣本顯著性", "fix": "事前固定主假說與完整規格，將單一市場制度特徵轉化為具普遍均衡含意的金融機制（如跨主體風險再分配）。"}
+  ]
+}
