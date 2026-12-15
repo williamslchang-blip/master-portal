@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>財務個案6｜Howlett Industries：信用政策評估與應收帳款管理抉擇 - 互動教學簡報網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            hbs: { crimson: '#A51C30', dark: '#7A1222', light: '#FDECEF' },
+            brand: { 50: '#F0F5FA', 100: '#E1EBF5', 500: '#1B365D', 600: '#142947', 700: '#0E1D33', 800: '#0A1526', 900: '#060D17' },
+            accent: { 400: '#F59E0B', 500: '#D97706', 600: '#B45309' }
+          },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fadeIn { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .slide-card { max-width: 1120px; width: 100%; animation: fadeIn 0.3s ease-out; }
+    .tab-active-case { background: linear-gradient(135deg, #1B365D, #0E1D33) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(27,54,93,0.4); }
+    .tab-active-tn { background: linear-gradient(135deg, #0f766e, #115e59) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(15,118,110,0.4); }
+    .tab-active-sm { background: linear-gradient(135deg, #A51C30, #7A1222) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(165,28,48,0.4); }
+    @media print { header, footer, #timer-modal, #presentation-overlay, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } .pillar-section { display: block !important; page-break-after: always; } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col">
+
+  <!-- TOP STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md text-slate-900 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 via-indigo-700 to-purple-900 flex items-center justify-center shadow-md ring-2 ring-slate-100">
+            <i class="fa-solid fa-file-invoice-dollar text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">HBS Case Method ‧ 商業信用與應收帳款</span>
+              <span class="text-xs text-slate-500 hidden md:inline font-mono">HBS-FIN-11501-C06</span>
+            </div>
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+              財務個案(六)：Howlett Industries
+              <span class="text-xs text-slate-500 font-normal hidden xl:inline">｜信用政策邊際增量分析、永續 NPV 與壞帳壓力測試</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex items-center space-x-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+          <button id="nav-btn-case" onclick="switchPillar('case')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center gap-2 tab-active-case">
+            <i class="fa-solid fa-book-open"></i> 區塊一：個案內容
+          </button>
+          <button id="nav-btn-tn" onclick="switchPillar('tn')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2">
+            <i class="fa-solid fa-chalkboard-user"></i> 區塊二：教學指引
+          </button>
+          <button id="nav-btn-sm" onclick="switchPillar('sm')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2">
+            <i class="fa-solid fa-calculator"></i> 區塊三：個案解析與試算
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-2 sm:space-x-2.5">
+          <button onclick="toggleTimerModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-300 transition">
+            <i class="fa-solid fa-stopwatch text-amber-500"></i>
+            <span id="timer-display-mini" class="font-mono text-amber-600 font-bold">90:00</span>
+          </button>
+
+          <div class="relative" id="resource-menu-container">
+            <button onclick="toggleResourceMenu()" id="resource-menu-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-slate-900 to-brand-700 hover:from-slate-800 hover:to-brand-600 text-white font-extrabold text-xs shadow-sm transition">
+              <i class="fa-solid fa-layer-group text-amber-300"></i>
+              <span>教材與模型選單</span>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200" id="resource-menu-chevron"></i>
+            </button>
+            <div id="resource-menu-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 animate-fadeIn space-y-1">
+              <button onclick="openPresentationMode(1); toggleResourceMenu();" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/70 hover:bg-amber-100/90 transition">
+                <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-tv text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-amber-900">全螢幕簡報</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-200 text-amber-800 font-bold">28頁 PPT</span></div>
+                  <p class="text-[11px] text-amber-800/80 truncate">哈佛個案標準課堂投影片播放</p>
+                </div>
+              </button>
+              <a href="HI_財務個案_財務理論與實證應用_信用政策與應收帳款管理強化版.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/90 border border-emerald-200 transition">
+                <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-emerald-900">理論講義</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-800 font-bold">14大章節</span></div>
+                  <p class="text-[11px] text-emerald-700/90 truncate">商業信用、骨牌效應與 5C 風控強化版</p>
+                </div>
+              </a>
+              <a href="財務個案6_Howlett_Industries_互動式財務模型.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100/90 border border-blue-200 transition">
+                <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-calculator text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-blue-900">財務模型</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-200 text-blue-800 font-bold">即時模擬</span></div>
+                  <p class="text-[11px] text-blue-700/90 truncate">壞帳雙臨界曲線與停滯性通膨測試</p>
+                </div>
+              </a>
+              <a href="個案六解析.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100/90 border border-purple-200 transition">
+                <div class="w-9 h-9 rounded-lg bg-purple-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-file-waveform text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-purple-900">個案解析講義</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-200 text-purple-800 font-bold">網頁/Word</span></div>
+                  <p class="text-[11px] text-purple-700/90 truncate">四大問題完整數學推導與決策備忘錄</p>
+                </div>
+              </a>
+              <a href="財務個案6_Howlett_Industries_完整解析財務模型.xlsx" download onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+                <div class="w-9 h-9 rounded-lg bg-slate-700 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-file-excel text-sm text-emerald-400"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-800">下載 Excel 模型</span><span class="text-[10px] font-mono text-slate-500">.XLSX</span></div>
+                  <p class="text-[11px] text-slate-500 truncate">6大工作表動態連動精算底稿</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex lg:hidden items-center justify-center space-x-1 pb-3">
+        <button onclick="switchPillar('case')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-500 text-white">個案內容</button>
+        <button onclick="switchPillar('tn')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white">教學指引</button>
+        <button onclick="switchPillar('sm')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-hbs-crimson text-white">個案解析</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- PILLAR 1: 個案內容 -->
+    <div id="pillar-case" class="pillar-section space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-brand-900 via-indigo-950 to-purple-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-700/50">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/40 border border-brand-400/40 text-sky-200 text-xs font-bold mb-4">
+          <i class="fa-solid fa-crown text-amber-400"></i> 哈佛商學院風格個案教材 ‧ 文件編號 HBS-FIN-11501-C06
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
+          Howlett Industries：<br class="hidden sm:inline">信用政策評估與應收帳款管理抉擇
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed mb-6">
+          打破年營收停滯 1.2 億美元的三年僵局！當業務副總怒批財務部死守 Net 30 痛失千萬訂單、財務長警告放寬信用將引爆壞帳與資金佔用風暴，唯有透過邊際增量損益分析與永續 NPV 模型，才能找出最大化近 6,000 萬美元股東價值的最適解答！
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono pt-4 border-t border-slate-700/60">
+          <div><span class="text-slate-400">現行年銷售額：</span><strong class="text-white">$120,000,000</strong></div>
+          <div><span class="text-slate-400">邊際貢獻毛利率：</span><strong class="text-amber-300">30.0% (v=70%)</strong></div>
+          <div><span class="text-slate-400">資金機會成本 R：</span><strong class="text-emerald-400">8.00% / 年</strong></div>
+          <div><span class="text-slate-400">方案三潛在 NPV：</span><strong class="text-sky-300">+$59.92M</strong></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-scale-unbalanced text-brand-500"></i> 決策場景：業務擴張衝刺 vs. 財務風控防禦的正面交鋒
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+            <div class="flex items-center justify-between text-amber-900 font-bold text-xs uppercase tracking-wider">
+              <span>業務與行銷副總裁的強烈控訴</span><span class="text-amber-600">要求放寬審查＋Net 45</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+              「我們產品領先全行業，信用政策卻停留在石器時代！死守 Net 30 又只放款給頂級 A 級客戶，對手早就給 45 到 60 天賒銷期，我們硬生生把幾千萬美元訂單送給對手！」
+            </p>
+            <div class="text-right text-xs font-bold text-amber-900">— Howlett Industries 業務副總裁</div>
+          </div>
+          <div class="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between text-emerald-900 font-bold text-xs uppercase tracking-wider">
+              <span>財務長與司庫的審慎反擊</span><span class="text-emerald-600">警惕骨牌延帳與壞帳暴衝</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+              「放寬信用沒有免費午餐！延長至 45 天會讓原本 1.2 億老客戶全數拖延付款，吸納二三線客戶更會讓壞帳率倍增。唯有邊際毛利遠超壞帳與資金成本，放寬才有價值！」
+            </p>
+            <div class="text-right text-xs font-bold text-emerald-900">— 財務長暨司庫（CFO &amp; Treasurer）</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-4">
+          <h4 class="font-bold text-slate-800 text-sm">個案附表：現行信用政策與三大備選放寬方案參數表</h4>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200 rounded-lg">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr><th class="px-4 py-2.5 text-left">信用政策方案</th><th class="px-4 py-2.5 text-center">信用期限 / DSO</th><th class="px-4 py-2.5 text-right">預期年銷售額</th><th class="px-4 py-2.5 text-right">預期壞帳率</th><th class="px-4 py-2.5 text-left">政策特徵</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="px-4 py-2 font-sans font-bold">現行政策 (Current)</td><td class="px-4 py-2 text-center">Net 30 / 30 天</td><td class="px-4 py-2 text-right">$120,000,000</td><td class="px-4 py-2 text-right">1.50%</td><td class="px-4 py-2 font-sans">嚴格審查，僅核貸優質客戶</td></tr>
+                <tr class="bg-slate-50"><td class="px-4 py-2 font-sans font-bold">備選方案一 (Option 1)</td><td class="px-4 py-2 text-center">Net 30 / 30 天</td><td class="px-4 py-2 text-right">$132,000,000</td><td class="px-4 py-2 text-right">2.50%</td><td class="px-4 py-2 font-sans">放寬審查，維持 30 天帳期</td></tr>
+                <tr><td class="px-4 py-2 font-sans font-bold">備選方案二 (Option 2)</td><td class="px-4 py-2 text-center">Net 45 / 45 天</td><td class="px-4 py-2 text-right">$135,000,000</td><td class="px-4 py-2 text-right">1.80%</td><td class="px-4 py-2 font-sans">嚴格審查，延長至 45 天帳期</td></tr>
+                <tr class="bg-amber-50/80 font-bold"><td class="px-4 py-2.5 font-sans text-amber-900">備選方案三 (Option 3)</td><td class="px-4 py-2.5 text-center">Net 45 / 45 天</td><td class="px-4 py-2.5 text-right text-brand-700">$148,000,000</td><td class="px-4 py-2.5 text-right text-rose-700">3.20%</td><td class="px-4 py-2.5 font-sans">同時放寬審查並延長至 45 天</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-4 pt-4 border-t border-slate-200">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-clipboard-question text-brand-500"></i> 個案四大核心研討問題（Discussion Questions）</h4>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題一（核心指標精算表）：</strong>為現行與方案 1、2、3 精算變動成本、邊際毛利、平均 A/R、8% 資金持有成本、壞帳損失與年度營業淨利潤。</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題二（邊際增量分析）：</strong>以現行政策為基準，量化各方案之增量毛利、增量壞帳、增量資金成本與年度增量營業淨利（ΔProfit）。</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題三（永續 NPV 與最佳決策）：</strong>以 R = 8.0% 永續折現計算轉換淨現值（NPV = ΔProfit / R），推薦最大化股東財富之方案。</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題四（壞帳壓力測試與 5C 風控）：</strong>模擬方案三壞帳升至 4.5% / 5.0% 衝擊，求 6.44% 虧損線與 4.19% 切換線，並建構 5C、評分卡與帳齡防線。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILLAR 2: 教學指引 -->
+    <div id="pillar-tn" class="pillar-section hidden space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-teal-900 to-emerald-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-teal-800">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/30 border border-teal-400/40 text-teal-200 text-xs font-bold mb-4">
+          <i class="fa-solid fa-graduation-cap text-amber-300"></i> 哈佛商學院個案教學指引 ‧ 文件編號 HBS-FIN-11501-TN06
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">《Howlett Industries》教學指引與課堂規劃</h2>
+        <p class="text-sm sm:text-base text-teal-100 max-w-3xl leading-relaxed">
+          破除「零壞帳最優」與「唯營收論」兩極迷思，深入拆解老客戶 72.7% 延帳骨牌效應與 4.19%／6.44% 雙重壞帳警戒線。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-chalkboard text-teal-600"></i> 黑板板書四象限規劃圖（Board Plan）</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+          <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <span class="text-amber-400 font-bold block">【象限 I：參數與四方案概覽】</span>
+            <p>• v = 70% (邊際毛利 30%) ｜ R = 8.0% ｜ 365天<br>• Curr $120M (30d, 1.5%) ｜ Opt1 $132M (30d, 2.5%)<br>• Opt2 $135M (45d, 1.8%) ｜ Opt3 $148M (45d, 3.2%)</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <span class="text-sky-400 font-bold block">【象限 II：A/R 與老客戶骨牌效應】</span>
+            <p>• 平均 A/R：$9.86M → $10.85M → $16.64M → $18.25M<br>• 方案二新增 A/R $6.78M 中，72.7% ($4.93M) 來自老客延帳！</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <span class="text-emerald-400 font-bold block">【象限 III：邊際增量與永續 NPV】</span>
+            <p>• Opt 1：ΔProfit +$2.02M → NPV +$25.26M<br>• Opt 2：ΔProfit +$3.33M → NPV +$41.59M<br>• Opt 3：ΔProfit +$4.79M → NPV +$59.92M (冠軍！)</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <span class="text-purple-400 font-bold block">【象限 IV：雙重衰退警戒線與 5C】</span>
+            <p>• 4.19%：方案三被方案二反超（宜轉方案二！）<br>• 6.44%：方案三跌回現行損益兩平點<br>• 防線：5C 評分卡 + 分級額度 + 帳齡 15 天自動鎖單</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILLAR 3: 個案解析與試算 -->
+    <div id="pillar-sm" class="pillar-section hidden space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-hbs-dark to-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-red-900">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hbs-crimson/50 border border-red-400/40 text-red-100 text-xs font-bold mb-4">
+          <i class="fa-solid fa-calculator text-amber-300"></i> 哈佛商學院個案解析手冊 ‧ 文件編號 HBS-FIN-11501-SM06
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">《Howlett Industries》個案解析與量化精算</h2>
+        <p class="text-sm sm:text-base text-red-100 max-w-3xl leading-relaxed">
+          四大核心問題完整精算：方案三每年淨增 +$4,793,315 利潤、創造 +$59,916,438 永續股東財富，並完整揭示 4.19% 與 6.44% 雙重壞帳壓力測試門檻。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center justify-between flex-wrap gap-2">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-table-list text-hbs-crimson"></i> 四大信用政策邊際增量與永續 NPV 全景對照表</span>
+          <a href="個案六解析.html" class="text-xs font-bold text-hbs-crimson hover:underline flex items-center gap-1">
+            閱讀完整解析講義網頁版 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200 rounded-lg">
+            <thead class="bg-brand-500 text-white font-bold">
+              <tr><th class="px-4 py-3 text-left">核心指標 (相較現行政策)</th><th class="px-4 py-3 text-right">方案一 (Opt 1)</th><th class="px-4 py-3 text-right">方案二 (Opt 2)</th><th class="px-4 py-3 text-right">方案三 (Opt 3)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-mono">
+              <tr><td class="px-4 py-2.5 font-sans">增量邊際貢獻毛利 (+30%)</td><td class="px-4 py-2.5 text-right text-emerald-700">+$3,600,000</td><td class="px-4 py-2.5 text-right text-emerald-700">+$4,500,000</td><td class="px-4 py-2.5 text-right text-emerald-700 font-bold">+$8,400,000</td></tr>
+              <tr class="bg-slate-50"><td class="px-4 py-2.5 font-sans">增量壞帳損失支出</td><td class="px-4 py-2.5 text-right text-rose-600">+$1,500,000</td><td class="px-4 py-2.5 text-right text-rose-600">+$630,000</td><td class="px-4 py-2.5 text-right text-rose-600">+$2,936,000</td></tr>
+              <tr><td class="px-4 py-2.5 font-sans">增量應收帳款資金成本 (8%)</td><td class="px-4 py-2.5 text-right">+$78,904</td><td class="px-4 py-2.5 text-right">+$542,466</td><td class="px-4 py-2.5 text-right">+$670,685</td></tr>
+              <tr class="bg-amber-50/80 font-bold"><td class="px-4 py-2.5 font-sans text-amber-900">年度增量淨營業利潤 (ΔProfit)</td><td class="px-4 py-2.5 text-right">+$2,021,096</td><td class="px-4 py-2.5 text-right">+$3,327,534</td><td class="px-4 py-2.5 text-right text-brand-700">+$4,793,315</td></tr>
+              <tr class="bg-emerald-50/90 font-bold"><td class="px-4 py-3 font-sans text-emerald-900">【永續轉換淨現值 (NPV = ΔProfit / 8%)】</td><td class="px-4 py-3 text-right">+$25,263,699</td><td class="px-4 py-3 text-right">+$41,594,178</td><td class="px-4 py-3 text-right text-emerald-700 text-base">+$59,916,438 (推薦！)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CLASSROOM TIMER MODAL -->
+  <div id="timer-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 animate-fadeIn">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-stopwatch text-amber-500"></i> 課堂教學研討計時器</h3>
+        <button onclick="toggleTimerModal()" class="text-slate-400 hover:text-slate-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="text-center py-4">
+        <div id="timer-modal-display" class="font-mono text-5xl font-black text-slate-900 tracking-tight">90:00</div>
+        <p class="text-xs text-slate-500 mt-2" id="timer-status-label">準備就緒 ‧ 點擊開始</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+        <button onclick="setTimerMinutes(90)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">90 分鐘標準版</button>
+        <button onclick="setTimerMinutes(180)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">180 分鐘 EMBA 版</button>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="startTimer()" id="timer-start-btn" class="flex-1 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow transition">開始計時</button>
+        <button onclick="pauseTimer()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">暫停</button>
+        <button onclick="resetTimer()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">重設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN PRESENTATION OVERLAY (28 SLIDES) -->
+  <div id="presentation-overlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex flex-col">
+    <div class="h-14 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
+      <div class="flex items-center space-x-3">
+        <span class="text-xs font-bold text-amber-400 font-mono" id="slide-number-indicator">Slide 1 / 28</span>
+        <div class="hidden sm:flex items-center space-x-1 text-xs">
+          <span id="ppt-tab-case" class="px-2.5 py-1 rounded-lg font-bold bg-brand-500 text-white">個案內容</span>
+          <span id="ppt-tab-tn" class="px-2.5 py-1 rounded-lg font-bold text-slate-400">教學指引</span>
+          <span id="ppt-tab-sm" class="px-2.5 py-1 rounded-lg font-bold text-slate-400">個案解析</span>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <select id="slide-jump-select" onchange="jumpToSlide(this.value)" class="bg-slate-800 text-slate-200 text-xs rounded px-2 py-1 border border-slate-700 font-mono"></select>
+        <button onclick="closePresentationMode()" class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-bold transition"><i class="fa-solid fa-xmark mr-1"></i> 退出全螢幕</button>
+      </div>
+    </div>
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-8 overflow-y-auto">
+      <div class="slide-card bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl text-slate-100 space-y-6">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-mono font-bold uppercase text-amber-400 tracking-wider" id="ppt-cat-label">區塊一：個案內容</span>
+          <h3 class="text-xl sm:text-3xl font-black text-white mt-1" id="ppt-title-label">載入中...</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1" id="ppt-sub-label">載入中...</p>
+        </div>
+        <div id="ppt-body-container" class="py-4 text-sm sm:text-base leading-relaxed"></div>
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <span id="ppt-notes-label">💡 提示：使用鍵盤左右方向鍵或空白鍵翻頁</span>
+          <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold transition"><i class="fa-solid fa-chevron-left mr-1"></i> 上一頁</button>
+            <button onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-bold transition">下一頁 <i class="fa-solid fa-chevron-right ml-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+    Howlett Industries (HI) 財務個案教學網站 ｜ 商管碩士在職專班 領導與管理課程 ｜ 版權所有 © 2026
+  </footer>
+
+  <script>
+    function switchPillar(pillar) {
+      ['case', 'tn', 'sm'].forEach(p => {
+        const sec = document.getElementById('pillar-' + p);
+        const btn = document.getElementById('nav-btn-' + p);
+        if (p === pillar) {
+          sec.classList.remove('hidden');
+          if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center gap-2 tab-active-' + p;
+        } else {
+          sec.classList.add('hidden');
+          if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleResourceMenu() {
+      const dd = document.getElementById('resource-menu-dropdown');
+      const chev = document.getElementById('resource-menu-chevron');
+      dd.classList.toggle('hidden');
+      chev.style.transform = dd.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+    document.addEventListener('click', (e) => {
+      const c = document.getElementById('resource-menu-container');
+      if (c && !c.contains(e.target)) {
+        const dd = document.getElementById('resource-menu-dropdown');
+        if (dd && !dd.classList.contains('hidden')) { dd.classList.add('hidden'); document.getElementById('resource-menu-chevron').style.transform = 'rotate(0deg)'; }
+      }
+    });
+
+    let timerDuration = 90 * 60, timerRemaining = timerDuration, timerInterval = null, timerRunning = false;
+    function toggleTimerModal() { document.getElementById('timer-modal').classList.toggle('hidden'); }
+    function updateTimerDisplay() {
+      const str = String(Math.floor(timerRemaining / 60)).padStart(2, '0') + ':' + String(timerRemaining % 60).padStart(2, '0');
+      document.getElementById('timer-display-mini').innerText = str;
+      document.getElementById('timer-modal-display').innerText = str;
+    }
+    function setTimerMinutes(m) { pauseTimer(); timerDuration = m * 60; timerRemaining = timerDuration; updateTimerDisplay(); document.getElementById('timer-status-label').innerText = `已設定為 ${m} 分鐘 ‧ 點擊開始`; }
+    function startTimer() { if (timerRunning) return; timerRunning = true; document.getElementById('timer-start-btn').innerText = '計時中...'; timerInterval = setInterval(() => { if (timerRemaining > 0) { timerRemaining--; updateTimerDisplay(); } else { pauseTimer(); alert('課堂研討時間結束！'); } }, 1000); }
+    function pauseTimer() { timerRunning = false; clearInterval(timerInterval); document.getElementById('timer-start-btn').innerText = '繼續計時'; }
+    function resetTimer() { pauseTimer(); timerRemaining = timerDuration; updateTimerDisplay(); document.getElementById('timer-start-btn').innerText = '開始計時'; }
+
+    const hiSlideDeck = [
+      // PART 1: 個案內容 (1-10)
+      { num: 1, pillar: 'case', cat: '區塊一：個案內容｜封面', title: 'Howlett Industries（HI）', sub: '信用政策評估與應收帳款管理抉擇（HBS-FIN-11501-C06）', body: `<div class="text-center py-6 space-y-4 max-w-3xl mx-auto"><div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/20 border border-brand-500/40 text-sky-400 text-xs font-bold"><i class="fa-solid fa-file-invoice-dollar"></i> HARVARD BUSINESS SCHOOL CASE METHOD ‧ 商業信用管理經典教案</div><h3 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-300">打破 1.2 億美元停滯僵局<br>業務擴張 vs. 壞帳風控的 6,000 萬抉擇</h3><p class="text-slate-300 text-sm">邊際毛利率 <strong>30.0%</strong> ｜ 資金成本 <strong>8.00%</strong> ｜ 方案三永續淨現值 <strong>+$59.92M</strong></p></div>`, notes: 'P.1–10 個案內容、P.11–18 教學指引、P.19–28 個案解析與實戰精算。' },
+      { num: 2, pillar: 'case', cat: '區塊一：個案內容｜企業背景', title: '俄亥俄州辦公設備隱形冠軍的成長瓶頸', sub: '年銷售額停滯於 1.2 億美元整整三年', body: `<div class="grid grid-cols-2 gap-6 text-sm"><div class="p-5 rounded-2xl bg-slate-800 border border-slate-700"><strong class="text-emerald-400">產品力領先</strong><p class="text-slate-300 mt-2">高階碎紙機、商用重型裝訂機與文件系統耐用度業界第一。</p></div><div class="p-5 rounded-2xl bg-rose-950/40 border border-rose-500/40"><strong class="text-rose-400">信用政策僵化</strong><p class="text-slate-300 mt-2">死守 Net 30 與頂級 A 級審查門檻，遭給予 45–60 天帳期的競爭對手蠶食市佔。</p></div></div>`, notes: '引導學員思考：好產品為什麼會停滯？' },
+      { num: 3, pillar: 'case', cat: '區塊一：個案內容｜部門對立', title: '年度策略會的正面交鋒：業務副總 vs. 財務長', sub: '「把千萬訂單送給對手」vs.「壞帳與資金佔用黑洞」', body: `<div class="grid grid-cols-2 gap-6 text-xs sm:text-sm"><div class="p-5 rounded-2xl bg-amber-950/40 border border-amber-500/40"><strong class="text-amber-300">業務副總裁主張</strong><p class="text-slate-300 mt-2">立即放寬信用審查並延長帳期至 Net 45，收復流失的中小企業市場！</p></div><div class="p-5 rounded-2xl bg-blue-950/40 border border-blue-500/40"><strong class="text-sky-300">財務長與司庫警告</strong><p class="text-slate-300 mt-2">放寬審查恐致壞帳飆升，延長帳期更會引爆老客戶全面拖欠的骨牌效應！</p></div></div>`, notes: '請全班舉手投票：你站在業務這邊，還是財務這邊？' },
+      { num: 4, pillar: 'case', cat: '區塊一：個案內容｜基準參數', title: '公司核心成本結構與資金參數', sub: '變動成本 70% ｜ 邊際毛利 30% ｜ 資金成本 8.0%', body: `<div class="grid grid-cols-3 gap-4 text-center"><div class="p-5 rounded-2xl bg-slate-800"><div class="text-xs text-slate-400">變動生產成本率 (v)</div><div class="text-3xl font-black text-rose-400 mt-1">70.0%</div></div><div class="p-5 rounded-2xl bg-slate-800"><div class="text-xs text-slate-400">邊際貢獻毛利率 (1−v)</div><div class="text-3xl font-black text-emerald-400 mt-1">30.0%</div></div><div class="p-5 rounded-2xl bg-slate-800"><div class="text-xs text-slate-400">應收帳款資金成本 (R)</div><div class="text-3xl font-black text-amber-400 mt-1">8.00%</div></div></div>`, notes: '全年一律按 365 天計算平均應收帳款餘額。' },
+      { num: 5, pillar: 'case', cat: '區塊一：個案內容｜四大方案', title: '現行政策與三大備選放寬方案矩陣', sub: '單一調整（方案 1、2）vs. 雙管齊下（方案 3）', body: `<div class="overflow-x-auto text-xs font-mono"><table class="min-w-full divide-y divide-slate-700 border border-slate-700"><thead class="bg-slate-800 text-slate-300"><tr><th class="p-2.5 text-left">方案</th><th class="p-2.5 text-center">信用期</th><th class="p-2.5 text-right">DSO</th><th class="p-2.5 text-right">預期年銷額</th><th class="p-2.5 text-right">預期壞帳率</th></tr></thead><tbody><tr><td class="p-2.5 font-sans">現行政策 (Current)</td><td class="p-2.5 text-center">Net 30</td><td class="p-2.5 text-right">30天</td><td class="p-2.5 text-right">$120M</td><td class="p-2.5 text-right">1.50%</td></tr><tr class="bg-slate-800/50"><td class="p-2.5 font-sans">備選方案一 (Opt 1)</td><td class="p-2.5 text-center">Net 30</td><td class="p-2.5 text-right">30天</td><td class="p-2.5 text-right">$132M</td><td class="p-2.5 text-right">2.50%</td></tr><tr><td class="p-2.5 font-sans">備選方案二 (Opt 2)</td><td class="p-2.5 text-center">Net 45</td><td class="p-2.5 text-right">45天</td><td class="p-2.5 text-right">$135M</td><td class="p-2.5 text-right">1.80%</td></tr><tr class="bg-amber-950/40 font-bold text-amber-300"><td class="p-2.5 font-sans">備選方案三 (Opt 3)</td><td class="p-2.5 text-center">Net 45</td><td class="p-2.5 text-right">45天</td><td class="p-2.5 text-right">$148M</td><td class="p-2.5 text-right">3.20%</td></tr></tbody></table></div>`, notes: '請學生特別注意方案三壞帳率高達 3.20%，是現行的兩倍以上！' },
+      { num: 6, pillar: 'case', cat: '區塊一：個案內容｜核心懸念', title: '壞帳翻倍真的划算嗎？兩大核心張力', sub: '高邊際毛利（30%）vs. 老客戶延帳骨牌效應', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm space-y-2"><p>• <strong>問題核心：</strong>方案三雖帶來 +$2,800 萬營收，但壞帳率由 1.5% 翻倍至 3.2%，且全體客戶帳期延至 45 天。</p><p>• 究竟哪一個方案能真正為股東創造最大長期財富？</p></div>`, notes: '讓數據取代直覺爭辯。' },
+      { num: 7, pillar: 'case', cat: '區塊一：個案內容｜作業問題一', title: '個案問題一：各方案核心財務指標綜合試算', sub: '變動成本、邊際毛利、平均 A/R、資金成本、壞帳與營業淨利', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">為現行政策與方案 1、2、3 分別精算六大核心財務指標並彙整比較表。</div>`, notes: '提醒學生 A/R 須以全體銷售額計算！' },
+      { num: 8, pillar: 'case', cat: '區塊一：個案內容｜作業問題二', title: '個案問題二：邊際增量分析（Incremental Analysis）', sub: 'Δ邊際毛利 − Δ壞帳損失 − Δ資金持有成本', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">以現行政策為基準，計算各備選方案的年度增量毛利、增量壞帳、增量資金成本與年度增量淨營業利潤（ΔProfit）。</div>`, notes: '邊際分析是所有企業投資決策的黃金工具。' },
+      { num: 9, pillar: 'case', cat: '區塊一：個案內容｜作業問題三', title: '個案問題三：永續年金淨現值（NPV）與最終決策', sub: 'NPV = ΔProfit / 8.0% ｜ 最大化股東財富', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">將年度增量利潤視為永續現金流以 R = 8.0% 折現，求出轉換淨現值並為管理層提出明確決策建議。</div>`, notes: '把損益表利潤連結到資產定價與股東財富。' },
+      { num: 10, pillar: 'case', cat: '區塊一：個案內容｜作業問題四', title: '個案問題四：經濟衰退壓力測試與 5C 風控架構', sub: '壞帳升至 4.5% / 5.0% 衝擊 ＆ 5C / 評分卡 / 帳齡分析', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">求解方案三損益兩平壞帳率（vs. 現行）與最優切換壞帳率（vs. 方案二），並設計三層信用風控防線。</div>`, notes: '區塊一結束，切入區塊二：教師教學指引。' },
+
+      // PART 2: 教學指引 (11-18)
+      { num: 11, pillar: 'tn', cat: '區塊二：教學指引｜教學定位', title: '破除「零壞帳最優」教條的旗艦教案', sub: 'Ross《Corporate Finance》商業信用政策核心個案', body: `<div class="p-6 rounded-2xl bg-teal-950/50 border border-teal-500/40 text-sm text-slate-200">財務出身的學員往往對 3.2% 壞帳率感到恐懼，但精算結果顯示保守現行政策每年竟浪費近 480 萬美元利潤（NPV 損失近 6,000 萬美元）！</div>`, notes: '極佳的跨部門溝通與 EVA 思維教材。' },
+      { num: 12, pillar: 'tn', cat: '區塊二：教學指引｜五大目標', title: '五大核心學習目標', sub: '邊際分析 ‧ 骨牌效應 ‧ 永續 NPV ‧ 雙臨界線 ‧ 5C 治理', body: `<div class="grid grid-cols-2 gap-3 text-xs"><div class="p-3.5 rounded-xl bg-slate-800">1. 區分增量營收與增量邊際毛利 (30%)</div><div class="p-3.5 rounded-xl bg-slate-800">2. 量化老客戶 72.7% 延帳骨牌外溢效應</div><div class="p-3.5 rounded-xl bg-slate-800">3. 運用永續年金 NPV = ΔProfit / R 評價政策</div><div class="p-3.5 rounded-xl bg-slate-800">4. 區分 6.44% 虧損線與 4.19% 方案切換線</div><div class="p-3.5 rounded-xl bg-slate-800 col-span-2">5. 建構 5C 評分卡、分級額度與帳齡自動鎖單防線</div></div>`, notes: '逐項檢核學習成效。' },
+      { num: 13, pillar: 'tn', cat: '區塊二：教學指引｜文獻錨點', title: '經典學術文獻映射', sub: 'Kim & Atkins, Petersen & Rajan, Altman Z-Score, Ng et al.', body: `<div class="space-y-2 text-xs font-mono"><div class="p-3 bg-slate-800 rounded">Kim & Atkins (1978 JF)：商業信用邊際增量淨現值評價模型</div><div class="p-3 bg-slate-800 rounded">Petersen & Rajan (1997 RFS)：供應商資訊優勢與商業信用存在理論</div><div class="p-3 bg-slate-800 rounded">Ng, Smith & Smith (1999 JF)：邊際毛利率與商業信用放寬正相關實證</div><div class="p-3 bg-slate-800 rounded">Altman (1968 JF)：Z-Score 多變量企業違約預警模型</div></div>`, notes: '強化商管碩士學術厚度。' },
+      { num: 14, pillar: 'tn', cat: '區塊二：教學指引｜課堂節奏', title: '90 分鐘五幕課堂節奏', sub: '角色扮演 → 精算排雷 → NPV 震撼 → 衰退滑桿 → 5C 收斂', body: `<div class="space-y-2 text-xs"><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>00–15m 第一幕：業務 vs 財務交鋒</span><span class="text-amber-400">盲投四方案</span></div><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>15–35m 第二幕：核心指標與骨牌效應</span><span class="text-sky-400">72.7% 老客延帳</span></div><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>35–55m 第三幕：邊際增量與永續 NPV</span><span class="text-emerald-400">方案三 +$59.92M！</span></div><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>55–75m 第四幕：雙重衰退警戒線演練</span><span class="text-purple-400">4.19% vs 6.44%</span></div><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>75–90m 第五幕：5C、帳齡與共同 KPI</span><span class="text-rose-400">Credit-Adjusted EVA</span></div></div>`, notes: '180 分鐘版可加入停滯性通膨分組壓力測試。' },
+      { num: 15, pillar: 'tn', cat: '區塊二：教學指引｜板書規劃', title: '黑板板書四象限佈局（Board Plan）', sub: '邏輯清晰、一目了然', body: `<div class="grid grid-cols-2 gap-3 text-xs font-mono"><div class="p-3 bg-slate-800 rounded"><span class="text-amber-400">象限 I：</span>v=70% / R=8% ｜ 四方案銷售、DSO 與壞帳率</div><div class="p-3 bg-slate-800 rounded"><span class="text-sky-400">象限 II：</span>A/R 暴增剖析（方案二老客戶佔 72.7%！）</div><div class="p-3 bg-slate-800 rounded"><span class="text-emerald-400">象限 III：</span>ΔProfit (+$2.02M/+$3.33M/+$4.79M) & NPV (+$59.92M)</div><div class="p-3 bg-slate-800 rounded"><span class="text-purple-400">象限 IV：</span>雙臨界 4.19% / 6.44% ＋ 5C 評分卡與帳齡鎖單</div></div>`, notes: '四象限保留至課末供學員總結。' },
+      { num: 16, pillar: 'tn', cat: '區塊二：教學指引｜高頻盲點', title: '學生四大認知盲點與破題秘笈', sub: '精準糾偏，杜絕公式誤用', body: `<div class="space-y-2 text-xs"><div class="p-3 bg-slate-800 rounded"><strong>盲點一：</strong>忘扣 70% 變動成本 → 強調每 $1 銷貨僅創 $0.30 毛利！</div><div class="p-3 bg-slate-800 rounded"><strong>盲點二：</strong>只算新客 45 天 A/R → 點破老客 $120M 全數延至 45 天之骨牌效應！</div><div class="p-3 bg-slate-800 rounded"><strong>盲點三：</strong>4.5% 壞帳仍盲選方案三 → 對比次佳方案二，點破 4.19% 切換線！</div><div class="p-3 bg-slate-800 rounded"><strong>盲點四：</strong>A/R 持有成本口徑爭議 → 補充說明變動成本口徑 (v×A/R) 使方案三更強！</div></div>`, notes: '第三與第四點特別能展現 EMBA 教學深度。' },
+      { num: 17, pillar: 'tn', cat: '區塊二：教學指引｜提問金句', title: '蘇格拉底式課堂提問金句', sub: '直擊商業本質與組織激勵', body: `<div class="space-y-3 text-sm text-slate-300"><p>• <strong>冷問：</strong>「如果一家公司的壞帳率是 0.0%，你覺得這家公司的財務長做得很好，還是很糟？」</p><p>• <strong>追問：</strong>「當經濟衰退壞帳率升到 4.5%，方案三還比現行多賺 287 萬，那我們該繼續維持方案三嗎？」（引出 4.19% 切換線！）</p><p>• <strong>收斂：</strong>「要如何重新設計 KPI，讓業務副總和財務長站在同一邊？」</p></div>`, notes: '引發全場熱烈討論的三大靈魂拷問！' },
+      { num: 18, pillar: 'tn', cat: '區塊二：教學指引｜小結', title: '教學指引精華小結', sub: '從零壞帳迷思邁向股東價值最大化', body: `<div class="p-6 rounded-2xl bg-teal-950/60 border border-teal-500/40 text-center space-y-2"><h4 class="text-xl font-bold text-teal-300">零壞帳不等於最優，風險定價才是現代財務的核心</h4><p class="text-xs text-slate-300">切入第三區塊：四大問題完整精算與壓力測試。</p></div>`, notes: '進入區塊三：個案解析。' },
+
+      // PART 3: 個案解析 (19-28)
+      { num: 19, pillar: 'sm', cat: '區塊三：個案解析｜問題一(上)', title: '問題一解答：四方案邊際毛利與平均 A/R', sub: '平均 A/R = Sales × (DSO / 365)', body: `<div class="overflow-x-auto text-xs font-mono"><table class="min-w-full divide-y divide-slate-700 border border-slate-700"><thead class="bg-slate-800 text-slate-300"><tr><th class="p-2 text-left">指標</th><th class="p-2 text-right">現行</th><th class="p-2 text-right">方案一</th><th class="p-2 text-right">方案二</th><th class="p-2 text-right">方案三</th></tr></thead><tbody><tr><td class="p-2 font-sans">邊際毛利 (30%)</td><td class="p-2 text-right">$36.00M</td><td class="p-2 text-right">$39.60M</td><td class="p-2 text-right">$40.50M</td><td class="p-2 text-right text-emerald-400 font-bold">$44.40M</td></tr><tr class="bg-slate-800/50"><td class="p-2 font-sans">平均應收帳款</td><td class="p-2 text-right">$9.86M</td><td class="p-2 text-right">$10.85M</td><td class="p-2 text-right text-amber-300">$16.64M</td><td class="p-2 text-right text-amber-300">$18.25M</td></tr><tr><td class="p-2 font-sans">資金成本 (8%)</td><td class="p-2 text-right">$789k</td><td class="p-2 text-right">$868k</td><td class="p-2 text-right">$1,332k</td><td class="p-2 text-right">$1,460k</td></tr></tbody></table></div>`, notes: '檢視方案二與三 A/R 的跳躍式成長。' },
+      { num: 20, pillar: 'sm', cat: '區塊三：個案解析｜問題一(下)', title: '問題一完整成果：四大方案年度營業淨利潤', sub: '方案三年度營業淨利 $38,204,274 勇奪第一！', body: `<div class="overflow-x-auto text-xs font-mono"><table class="min-w-full divide-y divide-slate-700 border border-slate-700"><thead class="bg-slate-800 text-slate-300"><tr><th class="p-2 text-left">項目</th><th class="p-2 text-right">現行</th><th class="p-2 text-right">方案一</th><th class="p-2 text-right">方案二</th><th class="p-2 text-right">方案三</th></tr></thead><tbody><tr><td class="p-2 font-sans">預期壞帳損失</td><td class="p-2 text-right">$1,800,000</td><td class="p-2 text-right">$3,300,000</td><td class="p-2 text-right">$2,430,000</td><td class="p-2 text-right text-rose-300">$4,736,000</td></tr><tr class="bg-slate-800/50"><td class="p-2 font-sans">信用總成本合計</td><td class="p-2 text-right">$2,589,041</td><td class="p-2 text-right">$4,167,945</td><td class="p-2 text-right">$3,761,507</td><td class="p-2 text-right">$6,195,726</td></tr><tr class="bg-emerald-950/60 font-bold text-emerald-300"><td class="p-2 font-sans">年度營業淨利潤</td><td class="p-2 text-right">$33,410,959</td><td class="p-2 text-right">$35,432,055</td><td class="p-2 text-right">$36,738,493</td><td class="p-2 text-right text-amber-300">$38,204,274</td></tr></tbody></table></div>`, notes: '三大放寬方案全部顯著優於現行保守政策！' },
+      { num: 21, pillar: 'sm', cat: '區塊三：個案解析｜骨牌效應', title: '深度解剖：全客群延帳「骨牌效應」', sub: '方案二新增 $6.78M 應收帳款中，72.7% 來自老客戶！', body: `<div class="grid grid-cols-2 gap-4 text-xs sm:text-sm"><div class="p-5 rounded-xl bg-rose-950/40 border border-rose-500/40"><strong class="text-rose-300">老客戶延帳外溢 (72.7%)</strong><p class="font-mono mt-2">$120M × (45−30)/365 = <strong class="text-white">$4,931,507</strong></p></div><div class="p-5 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-sky-300">新客戶新增 A/R (27.3%)</strong><p class="font-mono mt-2">$15M × 45/365 = <strong class="text-white">$1,849,315</strong></p></div></div>`, notes: '提醒財務團隊切換方案首月須備妥 $8.38M 短期過渡循環額度！' },
+      { num: 22, pillar: 'sm', cat: '區塊三：個案解析｜問題二', title: '問題二解答：邊際增量損益分析對照表', sub: '方案三增量毛利 +$8.40M 完全輾壓增量成本 $3.61M！', body: `<div class="overflow-x-auto text-xs font-mono"><table class="min-w-full divide-y divide-slate-700 border border-slate-700"><thead class="bg-slate-800 text-slate-300"><tr><th class="p-2 text-left">增量項目 (vs. 現行)</th><th class="p-2 text-right">方案一</th><th class="p-2 text-right">方案二</th><th class="p-2 text-right">方案三</th></tr></thead><tbody><tr class="text-emerald-300"><td class="p-2 font-sans">增量邊際毛利 (+30%)</td><td class="p-2 text-right">+$3,600,000</td><td class="p-2 text-right">+$4,500,000</td><td class="p-2 text-right font-bold">+$8,400,000</td></tr><tr><td class="p-2 font-sans">增量壞帳損失</td><td class="p-2 text-right">+$1,500,000</td><td class="p-2 text-right">+$630,000</td><td class="p-2 text-right">+$2,936,000</td></tr><tr><td class="p-2 font-sans">增量資金持有成本</td><td class="p-2 text-right">+$78,904</td><td class="p-2 text-right">+$542,466</td><td class="p-2 text-right">+$670,685</td></tr><tr class="bg-amber-950/60 font-bold text-amber-300"><td class="p-2 font-sans">年度增量淨利 (ΔProfit)</td><td class="p-2 text-right">+$2,021,096</td><td class="p-2 text-right">+$3,327,534</td><td class="p-2 text-right text-emerald-300">+$4,793,315</td></tr></tbody></table></div>`, notes: '方案三每年額外多賺 479.3 萬美元！' },
+      { num: 23, pillar: 'sm', cat: '區塊三：個案解析｜問題三', title: '問題三解答：永續淨現值 NPV 高達 +$59.92M！', sub: '以資金成本 R = 8.0% 資本化折現（NPV = ΔProfit / 0.08）', body: `<div class="grid grid-cols-3 gap-4 text-center font-mono"><div class="p-5 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-xs text-slate-400 font-sans">方案一 NPV₁</div><div class="text-xl font-black text-sky-400 mt-1">+$25.26M</div></div><div class="p-5 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-xs text-slate-400 font-sans">方案二 NPV₂</div><div class="text-xl font-black text-amber-400 mt-1">+$41.59M</div></div><div class="p-5 rounded-2xl bg-emerald-950/60 border-2 border-emerald-500"><div class="text-xs text-emerald-300 font-sans font-bold">方案三 NPV₃ (推薦！)</div><div class="text-2xl font-black text-emerald-300 mt-1">+$59.92M</div></div></div>`, notes: '精確值 +$59,916,438，創造近六千萬美元股東財富！' },
+      { num: 24, pillar: 'sm', cat: '區塊三：個案解析｜問題四(上)', title: '問題四解答：損益兩平壞帳率高達 6.44%！', sub: '方案三具備 3.24 個百分點的強大虧損安全邊際', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-center space-y-2"><div>$$d^*_{\\text{vs Current}} = \\frac{\\$1,800,000 + (\\$8,400,000 - \\$670,685)}{\\$148,000,000} = \\mathbf{6.44\\%}$$</div><p class="text-xs sm:text-sm text-slate-300">即使衰退使壞帳升至 <strong>4.5%</strong>（+$2.87M）或 <strong>5.0%</strong>（+$2.13M），方案三依然大幅優於現行政策！</p></div>`, notes: '展現高毛利企業對壞帳的強大承壓能力。' },
+      { num: 25, pillar: 'sm', cat: '區塊三：個案解析｜問題四(中)', title: '進階洞察：4.19% 是「退守方案二」的黃金切換點！', sub: '永遠與次佳方案（方案二）比較，而非只跟現狀比較', body: `<div class="p-6 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-xs sm:text-sm space-y-2"><p>• 令方案三淨利 = 方案二淨利 ($36,738,493)，解得切換臨界壞帳率 <strong class="text-amber-300">d** = 4.19%</strong>！</p><p>• 壞帳達 <strong>4.5%</strong> 時：方案三淨利 ($36.28M) 已低於方案二 ($36.74M) <strong>$458k</strong>；達 <strong>5.0%</strong> 時落後 <strong>$1.20M</strong>！</p><p>• <strong>動態策略：</strong>景氣平穩採方案三衝刺；一旦壞帳逼近 4.19%，果斷收緊審查退守方案二！</p></div>`, notes: '可即時開啟互動模型拖動壞帳率滑桿至 4.5% 驗證冠軍切換！' },
+      { num: 26, pillar: 'sm', cat: '區塊三：個案解析｜停滯性通膨', title: '延伸壓力測試：成本漲至 78% × 升息至 10%', sub: '停滯性通膨環境下方案二以 +$1.99M 完勝方案三 (+$462k)', body: `<div class="p-6 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-xs sm:text-sm space-y-2"><p>• 當原料通膨壓縮邊際毛利率至 22%（v=78%）、資金成本升至 10% 且壞帳達 4.5%：</p><p>• 方案三增量淨利暴跌 90% 至 <strong>+$461,644</strong>，遠輸方案二的 <strong>+$1,991,918</strong>！</p><p>• 證明高通膨低毛利時期必須從積極擴張轉為「嚴選客戶＋穩健帳期」！</p></div>`, notes: '互動模型中可一鍵切換「停滯性通膨」情境演示。' },
+      { num: 27, pillar: 'sm', cat: '區塊三：個案解析｜問題四(下)', title: '問題四策略落地：三層全面信用風險防範架構', sub: '5C 評估 × 動態評分卡 × 帳齡分析自動鎖單', body: `<div class="grid grid-cols-3 gap-3 text-xs"><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-amber-400">1. 5C + Altman Z-Score</strong><p class="text-slate-300 mt-1">品德、能力、資本、UCC-1 設備抵押與景氣五維審查。</p></div><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-emerald-400">2. 評分卡與分級天花板</strong><p class="text-slate-300 mt-1">二三線客戶設小額試單限額，搭配信用保險分散風險。</p></div><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-sky-400">3. 帳齡表與自動鎖單</strong><p class="text-slate-300 mt-1">追蹤 0/30/45/60+ 天帳齡，逾期 15 天自動鎖單並啟動催收。</p></div></div>`, notes: '另建議導入 Credit-Adjusted EVA 化解業務與財務 KPI 衝突。' },
+      { num: 28, pillar: 'sm', cat: '區塊三：個案解析｜課程結語', title: '個案六學習成果總結', sub: '邊際增量 ‧ 骨牌效應 ‧ 永續 NPV ‧ 5C 風險治理', body: `<div class="text-center py-6 space-y-4 max-w-2xl mx-auto"><i class="fa-solid fa-award text-amber-400 text-4xl"></i><h4 class="text-2xl font-black text-white">恭喜完成財務個案六研討！</h4><p class="text-xs sm:text-sm text-slate-300 leading-relaxed">您已完整掌握商業信用決策核心武器：邊際增量損益分析、全客群延帳骨牌剖析、永續 NPV 價值評價、4.19%/6.44% 雙重衰退警戒線與 5C 應收帳款治理架構！</p></div>`, notes: '最後一頁，觸發彩帶慶祝特效！' }
+    ];
+
+    let curSlide = 0;
+    function initSlideSelect() {
+      const sel = document.getElementById('slide-jump-select'); if (!sel) return; sel.innerHTML = '';
+      hiSlideDeck.forEach(s => { const o = document.createElement('option'); o.value = s.num; o.text = `P.${s.num} ${s.title.substring(0, 16)}...`; sel.appendChild(o); });
+    }
+    function openPresentationMode(n = 1) { curSlide = Math.max(0, Math.min(hiSlideDeck.length - 1, n - 1)); renderSlide(); document.getElementById('presentation-overlay').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function closePresentationMode() { document.getElementById('presentation-overlay').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+    function nextSlide() { if (curSlide < hiSlideDeck.length - 1) { curSlide++; renderSlide(); if (curSlide === hiSlideDeck.length - 1 && window.confetti) confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } }); } }
+    function prevSlide() { if (curSlide > 0) { curSlide--; renderSlide(); } }
+    function jumpToSlide(n) { curSlide = parseInt(n) - 1; renderSlide(); }
+    function renderSlide() {
+      const s = hiSlideDeck[curSlide];
+      document.getElementById('slide-number-indicator').innerText = `Slide ${s.num} / ${hiSlideDeck.length}`;
+      const sel = document.getElementById('slide-jump-select'); if (sel) sel.value = s.num;
+      ['case', 'tn', 'sm'].forEach(p => {
+        const el = document.getElementById('ppt-tab-' + p);
+        const cls = { case: 'bg-brand-500 text-white', tn: 'bg-teal-600 text-white', sm: 'bg-hbs-crimson text-white' };
+        el.className = 'px-2.5 py-1 rounded-lg font-bold transition ' + (s.pillar === p ? cls[p] : 'text-slate-400');
+      });
+      document.getElementById('ppt-cat-label').innerText = s.cat;
+      document.getElementById('ppt-title-label').innerText = s.title;
+      document.getElementById('ppt-sub-label').innerText = s.sub;
+      document.getElementById('ppt-body-container').innerHTML = s.body;
+      document.getElementById('ppt-notes-label').innerText = s.notes || '💡 提示：使用鍵盤左右方向鍵或空白鍵翻頁';
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('presentation-overlay').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+        else if (e.key === 'Escape') { e.preventDefault(); closePresentationMode(); }
+      }
+    });
+    window.addEventListener('DOMContentLoaded', () => { initSlideSelect(); updateTimerDisplay(); });
+  </script>
+</body>
+</html>

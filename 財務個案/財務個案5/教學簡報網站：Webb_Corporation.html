@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>財務個案5｜Webb Corporation：現金管理、集中銀行與收款浮差抉擇 - 互動教學簡報網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            hbs: { crimson: '#A51C30', dark: '#7A1222', light: '#FDECEF' },
+            brand: { 50: '#F0F5FA', 100: '#E1EBF5', 500: '#1B365D', 600: '#142947', 700: '#0E1D33', 800: '#0A1526', 900: '#060D17' },
+            accent: { 400: '#F59E0B', 500: '#D97706', 600: '#B45309' }
+          },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fadeIn { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .slide-card { max-width: 1120px; width: 100%; animation: fadeIn 0.3s ease-out; }
+    .tab-active-case { background: linear-gradient(135deg, #1B365D, #0E1D33) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(27,54,93,0.4); }
+    .tab-active-tn { background: linear-gradient(135deg, #0f766e, #115e59) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(15,118,110,0.4); }
+    .tab-active-sm { background: linear-gradient(135deg, #A51C30, #7A1222) !important; color: #fff !important; box-shadow: 0 10px 20px -5px rgba(165,28,48,0.4); }
+    @media print { header, footer, #timer-modal, #presentation-overlay, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } .pillar-section { display: block !important; page-break-after: always; } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col">
+
+  <!-- TOP STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md text-slate-900 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 via-cyan-700 to-indigo-900 flex items-center justify-center shadow-md ring-2 ring-slate-100">
+            <i class="fa-solid fa-building-columns text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">HBS Case Method ‧ 現金與集中銀行管理</span>
+              <span class="text-xs text-slate-500 hidden md:inline font-mono">HBS-FIN-11501-C05</span>
+            </div>
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+              財務個案(五)：Webb Corporation
+              <span class="text-xs text-slate-500 font-normal hidden xl:inline">｜收款浮差、區域鎖箱系統與 Wire vs. ACH 無差異點</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex items-center space-x-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+          <button id="nav-btn-case" onclick="switchPillar('case')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center gap-2 tab-active-case">
+            <i class="fa-solid fa-book-open"></i> 區塊一：個案內容
+          </button>
+          <button id="nav-btn-tn" onclick="switchPillar('tn')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2">
+            <i class="fa-solid fa-chalkboard-user"></i> 區塊二：教學指引
+          </button>
+          <button id="nav-btn-sm" onclick="switchPillar('sm')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2">
+            <i class="fa-solid fa-calculator"></i> 區塊三：個案解析與試算
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-2 sm:space-x-2.5">
+          <button onclick="toggleTimerModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-300 transition" title="90分鐘/180分鐘課堂計時器">
+            <i class="fa-solid fa-stopwatch text-amber-500"></i>
+            <span id="timer-display-mini" class="font-mono text-amber-600 font-bold">90:00</span>
+          </button>
+
+          <div class="relative" id="resource-menu-container">
+            <button onclick="toggleResourceMenu()" id="resource-menu-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-slate-900 to-brand-700 hover:from-slate-800 hover:to-brand-600 text-white font-extrabold text-xs shadow-sm transition">
+              <i class="fa-solid fa-layer-group text-amber-300"></i>
+              <span>教材與模型選單</span>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200" id="resource-menu-chevron"></i>
+            </button>
+            <div id="resource-menu-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 animate-fadeIn space-y-1">
+              <button onclick="openPresentationMode(1); toggleResourceMenu();" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/70 hover:bg-amber-100/90 transition">
+                <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-tv text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-amber-900">全螢幕簡報</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-200 text-amber-800 font-bold">28頁 PPT</span></div>
+                  <p class="text-[11px] text-amber-800/80 truncate">哈佛個案標準課堂投影片播放</p>
+                </div>
+              </button>
+              <a href="WC_財務個案_財務理論與實證應用_現金管理與集中銀行強化版.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/90 border border-emerald-200 transition">
+                <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-emerald-900">理論講義</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-800 font-bold">14大章節</span></div>
+                  <p class="text-[11px] text-emerald-700/90 truncate">浮差管理、鎖箱與現代支付強化版</p>
+                </div>
+              </a>
+              <a href="財務個案5_Webb_Corporation_互動式財務模型.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100/90 border border-blue-200 transition">
+                <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-calculator text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-blue-900">財務模型</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-200 text-blue-800 font-bold">即時模擬</span></div>
+                  <p class="text-[11px] text-blue-700/90 truncate">動態無差異曲線與升降息翻轉測試</p>
+                </div>
+              </a>
+              <a href="個案五解析.html" onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100/90 border border-purple-200 transition">
+                <div class="w-9 h-9 rounded-lg bg-purple-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-file-waveform text-sm"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-black text-purple-900">個案解析講義</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-200 text-purple-800 font-bold">網頁/Word</span></div>
+                  <p class="text-[11px] text-purple-700/90 truncate">五大問題完整數學推導與決策備忘錄</p>
+                </div>
+              </a>
+              <a href="財務個案5_Webb_Corporation_完整解析財務模型.xlsx" download onclick="toggleResourceMenu()" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+                <div class="w-9 h-9 rounded-lg bg-slate-700 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-file-excel text-sm text-emerald-400"></i></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-800">下載 Excel 模型</span><span class="text-[10px] font-mono text-slate-500">.XLSX</span></div>
+                  <p class="text-[11px] text-slate-500 truncate">6大工作表動態連動精算底稿</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex lg:hidden items-center justify-center space-x-1 pb-3">
+        <button onclick="switchPillar('case')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-500 text-white">個案內容</button>
+        <button onclick="switchPillar('tn')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white">教學指引</button>
+        <button onclick="switchPillar('sm')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-hbs-crimson text-white">個案解析</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- PILLAR 1: 個案內容 -->
+    <div id="pillar-case" class="pillar-section space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-cyan-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-700/50">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/40 border border-brand-400/40 text-sky-200 text-xs font-bold mb-4">
+          <i class="fa-solid fa-crown text-amber-400"></i> 哈佛商學院風格個案教材 ‧ 文件編號 HBS-FIN-11501-C05
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
+          Webb Corporation：<br class="hidden sm:inline">現金管理、集中銀行與收款浮差抉擇
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed mb-6">
+          破解全美支票湧入聖路易總部造成的「6 天 463 萬美元資金黑洞」！導入四大區域銀行鎖箱系統壓縮浮差至 2.5 天，並深度精算每筆 $14 電匯 vs. $0.50 自動清算（ACH）的無差異臨界點與商業道德底線！
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono pt-4 border-t border-slate-700/60">
+          <div><span class="text-slate-400">日均總收款 (4區)：</span><strong class="text-white">$772,000</strong></div>
+          <div><span class="text-slate-400">浮差壓縮效益：</span><strong class="text-amber-300">6.0 → 2.5 天</strong></div>
+          <div><span class="text-slate-400">國庫券年利率：</span><strong class="text-emerald-400">5.00% / 年</strong></div>
+          <div><span class="text-slate-400">歸集通道費率：</span><strong class="text-sky-300">Wire $14 vs ACH $0.5</strong></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-envelope-open-text text-brand-500"></i> 決策場景：6 天收款浮差瓶頸與四大區域鎖箱藍圖
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+            <div class="flex items-center justify-between text-amber-900 font-bold text-xs uppercase tracking-wider">
+              <span>財務長（CFO）的變革委託</span><span class="text-amber-600">四大區域鎖箱＋集中歸集</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+              「全美 4 區每天寄來 77.2 萬美元支票，卻整整卡在郵袋與清算流程 6 天！我們擬在舊金山、芝加哥、達拉斯、費城設立區域鎖箱將浮差壓至 2.5 天。請精算釋放現金與年化收益，並回答每日歸集該用 $14 電匯還是 $0.50 的 ACH？」
+            </p>
+            <div class="text-right text-xs font-bold text-amber-900">— Webb Corporation 財務長（CFO）</div>
+          </div>
+          <div class="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between text-emerald-900 font-bold text-xs uppercase tracking-wider">
+              <span>司庫（Treasurer）的倫理考驗</span><span class="text-emerald-600">Remote Disbursement 爭議</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+              「有顧問建議順便把付款支票戶搬到阿拉斯加偏遠小銀行，故意拉長供應商兌現時間多賺幾天利息。這種做法在《Check 21 Act》與 ESG 供應鏈時代究竟合不合倫理？會帶來何種商譽反噬？」
+            </p>
+            <div class="text-right text-xs font-bold text-emerald-900">— 企業司庫（Corporate Treasurer）</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-4">
+          <h4 class="font-bold text-slate-800 text-sm">個案附表一（Exhibit 1）：現行系統 vs. 區域鎖箱收款浮差拆解表</h4>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200 rounded-lg">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr><th class="px-4 py-2.5 text-left">現金收款流程環節</th><th class="px-4 py-2.5 text-right">現行單一總部</th><th class="px-4 py-2.5 text-right">擬議區域鎖箱</th><th class="px-4 py-2.5 text-right">浮差縮短效益</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="px-4 py-2 font-sans">郵寄浮差天數 (Mail Float)</td><td class="px-4 py-2 text-right">3.0 天</td><td class="px-4 py-2 text-right">1.0 天</td><td class="px-4 py-2 text-right text-emerald-700">縮短 2.0 天</td></tr>
+                <tr class="bg-slate-50"><td class="px-4 py-2 font-sans">內部處理浮差天數 (Processing Float)</td><td class="px-4 py-2 text-right">1.5 天</td><td class="px-4 py-2 text-right">0.5 天</td><td class="px-4 py-2 text-right text-emerald-700">縮短 1.0 天</td></tr>
+                <tr><td class="px-4 py-2 font-sans">票據清算浮差天數 (Clearing Float)</td><td class="px-4 py-2 text-right">1.5 天</td><td class="px-4 py-2 text-right">1.0 天</td><td class="px-4 py-2 text-right text-emerald-700">縮短 0.5 天</td></tr>
+                <tr class="bg-amber-50/80 font-bold"><td class="px-4 py-2.5 font-sans text-amber-900">【總收款浮差天數 (Total Collection Float)】</td><td class="px-4 py-2.5 text-right text-rose-700">6.0 天</td><td class="px-4 py-2.5 text-right text-brand-700">2.5 天</td><td class="px-4 py-2.5 text-right text-emerald-700">淨縮短 3.5 天</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-4 pt-4 border-t border-slate-200">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-clipboard-question text-brand-500"></i> 個案五大核心研討問題（Discussion Questions）</h4>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題一（現行系統總浮差金額計算）：</strong>計算現行 6.0 天體系下每日凍結總浮差金額與每年潛在利息損失（r = 5.0%）。</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題二（鎖箱系統釋放資金效益分析）：</strong>導入 4 區鎖箱壓縮至 2.5 天後，永久釋放多少可用現金？每年新增多少無風險利息收益？</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題三（集中銀行調撥通道評估：Wire vs. ACH）：</strong>綜合比較 1,460 筆全年手續費與延遲 1 天利息損失，該選電匯還是 ACH？每年淨省多少？</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題四（轉帳金額無差異點 $T^*$ 分析）：</strong>推導使電匯與 ACH 總成本相等之無差異金額公式，求出 5% 利率下臨界金額與通道切換準則。</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-brand-500">問題五（現金管理倫理與商業道德探討）：</strong>剖析偏遠銀行延遲付款浮差之商譽代價、《Check 21 Act》法規防堵與 ESG 永續支付原則。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILLAR 2: 教學指引 -->
+    <div id="pillar-tn" class="pillar-section hidden space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-teal-900 to-emerald-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-teal-800">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/30 border border-teal-400/40 text-teal-200 text-xs font-bold mb-4">
+          <i class="fa-solid fa-graduation-cap text-amber-300"></i> 哈佛商學院個案教學指引 ‧ 文件編號 HBS-FIN-11501-TN05
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">《Webb Corporation》教學指引與課堂規劃</h2>
+        <p class="text-sm sm:text-base text-teal-100 max-w-3xl leading-relaxed">
+          透過「28 倍手續費幻覺大翻轉」與「降息週期無差異點動態滑桿」，帶領學員徹底掌握浮差評價、鎖箱淨現值與企業司庫商業倫理。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-chalkboard text-teal-600"></i> 黑板板書四象限規劃圖（Board Plan）</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+          <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <span class="text-amber-400 font-bold block">【象限 I：現行 6 天浮差診斷】</span>
+            <p>• 4 區 × $193,000 = $772,000 / 天<br>• 總浮差 = 3.0 + 1.5 + 1.5 = 6.0 天<br>• 凍結資金 = $4,632,000 ｜ 年息損 = $231,600 (5%)</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <span class="text-sky-400 font-bold block">【象限 II：4 區鎖箱釋放效益】</span>
+            <p>• 舊金山 / 芝加哥 / 達拉斯 / 費城<br>• 浮差 6.0 → 2.5 天 (縮短 3.5 天)<br>• 永久釋放現金 = $2,702,000 ｜ 年增息 = +$135,100</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <span class="text-emerald-400 font-bold block">【象限 III：Wire vs. ACH 震撼翻盤】</span>
+            <p>• Wire：1,460筆 × $14 = $20,440 (+ $0 息損)<br>• ACH：1,460筆 × $0.5 = $730 (+ $38,600 息損) = $39,330<br>• 結論：Wire 完勝！每年淨省 $18,890！</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <span class="text-purple-400 font-bold block">【象限 IV：無差異點 T* 與 ESG 倫理】</span>
+            <p>• T* = $13.50 / (0.05/365) = $98,550<br>• 臨界利率 r* = 2.553% (降息至 2% 翻轉選 ACH！)<br>• 否決 Remote Disbursement (Check 21 + 供應鏈誠信)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILLAR 3: 個案解析與試算 -->
+    <div id="pillar-sm" class="pillar-section hidden space-y-8 animate-fadeIn">
+      <div class="bg-gradient-to-r from-hbs-dark to-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-red-900">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hbs-crimson/50 border border-red-400/40 text-red-100 text-xs font-bold mb-4">
+          <i class="fa-solid fa-calculator text-amber-300"></i> 哈佛商學院個案解析手冊 ‧ 文件編號 HBS-FIN-11501-SM05
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">《Webb Corporation》個案解析與量化精算</h2>
+        <p class="text-sm sm:text-base text-red-100 max-w-3xl leading-relaxed">
+          五大核心問題完整精算彙總：鎖箱永久釋放 $2.702M 現金、年增 $135,100 利息、電匯較 ACH 淨省 $18,890、無差異轉帳金額 $98,550 與臨界利率 2.553%。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 flex items-center justify-between flex-wrap gap-2">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-table-list text-hbs-crimson"></i> 集中銀行歸集通道全景比較表（1,460 筆/年）</span>
+          <a href="個案五解析.html" class="text-xs font-bold text-hbs-crimson hover:underline flex items-center gap-1">
+            閱讀完整解析講義網頁版 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200 rounded-lg">
+            <thead class="bg-brand-500 text-white font-bold">
+              <tr><th class="px-4 py-3 text-left">分析維度</th><th class="px-4 py-3 text-right">方案 A：電匯 (Wire)</th><th class="px-4 py-3 text-right">方案 B：自動清算 (ACH)</th><th class="px-4 py-3 text-right">方案差異 (Wire − ACH)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-mono">
+              <tr><td class="px-4 py-2.5 font-sans">每筆轉帳手續費</td><td class="px-4 py-2.5 text-right">$14.00</td><td class="px-4 py-2.5 text-right">$0.50</td><td class="px-4 py-2.5 text-right">+$13.50</td></tr>
+              <tr class="bg-slate-50"><td class="px-4 py-2.5 font-sans">全年手續費總額 (1,460筆)</td><td class="px-4 py-2.5 text-right">$20,440</td><td class="px-4 py-2.5 text-right">$730</td><td class="px-4 py-2.5 text-right">+$19,710</td></tr>
+              <tr><td class="px-4 py-2.5 font-sans">在途延遲天數 / 單筆息損</td><td class="px-4 py-2.5 text-right">0 天 / $0.00</td><td class="px-4 py-2.5 text-right text-rose-600">1.0 天 / $26.44</td><td class="px-4 py-2.5 text-right text-emerald-700">-$26.44</td></tr>
+              <tr class="bg-slate-50"><td class="px-4 py-2.5 font-sans">全年延遲利息損失總額</td><td class="px-4 py-2.5 text-right">$0</td><td class="px-4 py-2.5 text-right text-rose-700 font-bold">$38,600</td><td class="px-4 py-2.5 text-right text-emerald-700 font-bold">-$38,600</td></tr>
+              <tr class="bg-emerald-50/90 font-bold"><td class="px-4 py-3 font-sans text-emerald-900">【全年度歸集總成本合計】</td><td class="px-4 py-3 text-right text-emerald-700 text-base">$20,440</td><td class="px-4 py-3 text-right text-rose-700">$39,330</td><td class="px-4 py-3 text-right text-emerald-700">Wire 淨省 $18,890！</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CLASSROOM TIMER MODAL -->
+  <div id="timer-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 animate-fadeIn">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-stopwatch text-amber-500"></i> 課堂教學研討計時器</h3>
+        <button onclick="toggleTimerModal()" class="text-slate-400 hover:text-slate-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="text-center py-4">
+        <div id="timer-modal-display" class="font-mono text-5xl font-black text-slate-900 tracking-tight">90:00</div>
+        <p class="text-xs text-slate-500 mt-2" id="timer-status-label">準備就緒 ‧ 點擊開始</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+        <button onclick="setTimerMinutes(90)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">90 分鐘標準版</button>
+        <button onclick="setTimerMinutes(180)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">180 分鐘 EMBA 版</button>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="startTimer()" id="timer-start-btn" class="flex-1 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow transition">開始計時</button>
+        <button onclick="pauseTimer()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">暫停</button>
+        <button onclick="resetTimer()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">重設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN PRESENTATION OVERLAY (28 SLIDES) -->
+  <div id="presentation-overlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex flex-col">
+    <div class="h-14 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
+      <div class="flex items-center space-x-3">
+        <span class="text-xs font-bold text-amber-400 font-mono" id="slide-number-indicator">Slide 1 / 28</span>
+        <div class="hidden sm:flex items-center space-x-1 text-xs">
+          <span id="ppt-tab-case" class="px-2.5 py-1 rounded-lg font-bold bg-brand-500 text-white">個案內容</span>
+          <span id="ppt-tab-tn" class="px-2.5 py-1 rounded-lg font-bold text-slate-400">教學指引</span>
+          <span id="ppt-tab-sm" class="px-2.5 py-1 rounded-lg font-bold text-slate-400">個案解析</span>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <select id="slide-jump-select" onchange="jumpToSlide(this.value)" class="bg-slate-800 text-slate-200 text-xs rounded px-2 py-1 border border-slate-700 font-mono"></select>
+        <button onclick="closePresentationMode()" class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-bold transition"><i class="fa-solid fa-xmark mr-1"></i> 退出全螢幕</button>
+      </div>
+    </div>
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-8 overflow-y-auto">
+      <div class="slide-card bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl text-slate-100 space-y-6">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-mono font-bold uppercase text-amber-400 tracking-wider" id="ppt-cat-label">區塊一：個案內容</span>
+          <h3 class="text-xl sm:text-3xl font-black text-white mt-1" id="ppt-title-label">載入中...</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1" id="ppt-sub-label">載入中...</p>
+        </div>
+        <div id="ppt-body-container" class="py-4 text-sm sm:text-base leading-relaxed"></div>
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <span id="ppt-notes-label">💡 提示：使用鍵盤左右方向鍵或空白鍵翻頁</span>
+          <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold transition"><i class="fa-solid fa-chevron-left mr-1"></i> 上一頁</button>
+            <button onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-bold transition">下一頁 <i class="fa-solid fa-chevron-right ml-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+    Webb Corporation (WC) 財務個案教學網站 ｜ 商管碩士在職專班 領導與管理課程 ｜ 版權所有 © 2026
+  </footer>
+
+  <script>
+    function switchPillar(pillar) {
+      ['case', 'tn', 'sm'].forEach(p => {
+        const sec = document.getElementById('pillar-' + p);
+        const btn = document.getElementById('nav-btn-' + p);
+        if (p === pillar) {
+          sec.classList.remove('hidden');
+          if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 flex items-center gap-2 tab-active-' + p;
+        } else {
+          sec.classList.add('hidden');
+          if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center gap-2';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleResourceMenu() {
+      const dd = document.getElementById('resource-menu-dropdown');
+      const chev = document.getElementById('resource-menu-chevron');
+      dd.classList.toggle('hidden');
+      chev.style.transform = dd.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+    document.addEventListener('click', (e) => {
+      const c = document.getElementById('resource-menu-container');
+      if (c && !c.contains(e.target)) {
+        const dd = document.getElementById('resource-menu-dropdown');
+        if (dd && !dd.classList.contains('hidden')) { dd.classList.add('hidden'); document.getElementById('resource-menu-chevron').style.transform = 'rotate(0deg)'; }
+      }
+    });
+
+    let timerDuration = 90 * 60, timerRemaining = timerDuration, timerInterval = null, timerRunning = false;
+    function toggleTimerModal() { document.getElementById('timer-modal').classList.toggle('hidden'); }
+    function updateTimerDisplay() {
+      const str = String(Math.floor(timerRemaining / 60)).padStart(2, '0') + ':' + String(timerRemaining % 60).padStart(2, '0');
+      document.getElementById('timer-display-mini').innerText = str;
+      document.getElementById('timer-modal-display').innerText = str;
+    }
+    function setTimerMinutes(m) { pauseTimer(); timerDuration = m * 60; timerRemaining = timerDuration; updateTimerDisplay(); document.getElementById('timer-status-label').innerText = `已設定為 ${m} 分鐘 ‧ 點擊開始`; }
+    function startTimer() {
+      if (timerRunning) return; timerRunning = true;
+      document.getElementById('timer-start-btn').innerText = '計時中...';
+      timerInterval = setInterval(() => { if (timerRemaining > 0) { timerRemaining--; updateTimerDisplay(); } else { pauseTimer(); alert('課堂研討時間結束！'); } }, 1000);
+    }
+    function pauseTimer() { timerRunning = false; clearInterval(timerInterval); document.getElementById('timer-start-btn').innerText = '繼續計時'; }
+    function resetTimer() { pauseTimer(); timerRemaining = timerDuration; updateTimerDisplay(); document.getElementById('timer-start-btn').innerText = '開始計時'; }
+
+    const wcSlideDeck = [
+      // PART 1: 個案內容 (1-10)
+      { num: 1, pillar: 'case', cat: '區塊一：個案內容｜封面', title: 'Webb Corporation（WC）', sub: '現金管理、集中銀行與收款浮差抉擇（HBS-FIN-11501-C05）', body: `<div class="text-center py-6 space-y-4 max-w-3xl mx-auto"><div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/20 border border-brand-500/40 text-sky-400 text-xs font-bold"><i class="fa-solid fa-building-columns"></i> HARVARD BUSINESS SCHOOL CASE METHOD ‧ 企業現金管理經典教案</div><h3 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-300">破解 6 天 463 萬美元資金黑洞<br>區域鎖箱與 Wire vs. ACH 決戰</h3><p class="text-slate-300 text-sm">全美 4 大區域日收款 <strong>$772,000</strong> ｜ 國庫券年利率 <strong>5.00%</strong> ｜ 歸集通道無差異點 <strong>$98,550</strong></p></div>`, notes: 'P.1–10 個案內容、P.11–18 教學指引、P.19–28 個案解析與實戰精算。' },
+      { num: 2, pillar: 'case', cat: '區塊一：個案內容｜企業背景', title: '全美郵購與電商巨頭的收款運作瓶頸', sub: '聖路易單一總部集中收款體系造成嚴重浮差延遲', body: `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm"><div class="p-5 rounded-2xl bg-slate-800 border border-slate-700"><strong class="text-amber-400">營收爆發</strong><p class="text-slate-300 mt-2">戶外休閒、園藝與居家用品全美直購，每日收款高達 $772,000（全年 $2.8178 億美元）。</p></div><div class="p-5 rounded-2xl bg-rose-950/40 border border-rose-500/40"><strong class="text-rose-400">6.0 天資金黑洞</strong><p class="text-slate-300 mt-2">全美支票平郵寄回密蘇里聖路易總部人工拆信再送銀行清算，導致數百萬現金無息漂浮！</p></div></div>`, notes: '冷問：每天有幾百萬美元卡在郵袋與清算中，這家公司每年白白損失多少利息？' },
+      { num: 3, pillar: 'case', cat: '區塊一：個案內容｜浮差結構', title: '收款浮差三維拆解：6.0 天 → 2.5 天', sub: '郵寄 3.0 天 + 處理 1.5 天 + 清算 1.5 天', body: `<div class="grid grid-cols-3 gap-4 text-center text-xs sm:text-sm"><div class="p-5 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-slate-400">郵寄浮差</div><div class="text-2xl font-black text-sky-400 mt-1">3.0 → 1.0 天</div><div class="text-emerald-400 mt-1">省 2.0 天</div></div><div class="p-5 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-slate-400">內部處理浮差</div><div class="text-2xl font-black text-amber-400 mt-1">1.5 → 0.5 天</div><div class="text-emerald-400 mt-1">省 1.0 天</div></div><div class="p-5 rounded-2xl bg-slate-800 border border-slate-700"><div class="text-slate-400">票據清算浮差</div><div class="text-2xl font-black text-purple-400 mt-1">1.5 → 1.0 天</div><div class="text-emerald-400 mt-1">省 0.5 天</div></div></div>`, notes: '合計浮差淨縮短 3.5 天（降幅達 58.3%）！' },
+      { num: 4, pillar: 'case', cat: '區塊一：個案內容｜區域鎖箱藍圖', title: '四大核心區域銀行鎖箱佈局', sub: '西部舊金山 ‧ 中西部芝加哥 ‧ 南部達拉斯 ‧ 東部費城', body: `<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center text-xs"><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-sky-400">西部：舊金山</strong><div class="text-lg font-mono font-bold mt-1">$193,000/天</div></div><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-emerald-400">中西部：芝加哥</strong><div class="text-lg font-mono font-bold mt-1">$193,000/天</div></div><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-amber-400">南部：達拉斯</strong><div class="text-lg font-mono font-bold mt-1">$193,000/天</div></div><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-purple-400">東部：費城</strong><div class="text-lg font-mono font-bold mt-1">$193,000/天</div></div></div>`, notes: '銀行派專人每日多次取信、光學掃描即時存入當地帳戶，再每日歸集至聖路易總部主帳戶。' },
+      { num: 5, pillar: 'case', cat: '區塊一：個案內容｜歸集通道對決', title: '集中銀行兩大資金歸集軌道', sub: '方案 A：電匯 Wire ($14/筆, 0天) vs. 方案 B：ACH ($0.50/筆, 1天)', body: `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm"><div class="p-6 rounded-2xl bg-blue-950/50 border border-blue-500/40"><strong class="text-sky-300 text-base">方案 A：電匯（Wire Transfer）</strong><p class="text-slate-300 mt-2">• 每筆手續費：<strong>$14.00 美元</strong><br>• 清算速度：<strong>當日即時到帳（0 天延遲）</strong><br>• 每年總筆數：4 × 365 = 1,460 筆</p></div><div class="p-6 rounded-2xl bg-amber-950/50 border border-amber-500/40"><strong class="text-amber-300 text-base">方案 B：自動清算（ACH）</strong><p class="text-slate-300 mt-2">• 每筆手續費：<strong>僅 $0.50 美元</strong>（便宜 28 倍！）<br>• 清算速度：<strong>次日到帳（1.0 天延遲）</strong><br>• 短期無風險年利率：<strong>5.00% / 年</strong></p></div></div>`, notes: '此時請全班舉手投票：你直覺會選電匯還是 ACH？' },
+      { num: 6, pillar: 'case', cat: '區塊一：個案內容｜作業問題一', title: '個案問題一：現行系統總浮差與年息損失', sub: '量化 6.0 天浮差在任意營業日凍結的資金規模', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">計算現行單一總部體系下：(1) 每日平均被凍結在途之總收款浮差金額；(2) 以 5.0% 年利率計算之潛在年度利息損失。</div>`, notes: '引導學生把「時間」換算成「資產負債表上凍結的現金」。' },
+      { num: 7, pillar: 'case', cat: '區塊一：個案內容｜作業問題二', title: '個案問題二：區域鎖箱釋放現金與年增收益', sub: '浮差由 6.0 天壓縮至 2.5 天之永久流動性紅利', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">導入 4 個區域鎖箱後：(1) 永久釋放多少每日平均可用現金餘額？(2) 全數投入 5% 短期國庫券每年創造多少額外利息收入？</div>`, notes: '強調這是「永久性釋放」，因此利息收益是每年持續產生的！' },
+      { num: 8, pillar: 'case', cat: '區塊一：個案內容｜作業問題三', title: '個案問題三：Wire vs. ACH 全年歸集總成本決策', sub: '顯性手續費 vs. 隱性在途資金機會成本', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">分別精算 1,460 筆歸集之電匯與 ACH 全年度手續費與延遲利息損失，判定 Webb 應採用何者並計算每年淨省金額。</div>`, notes: '破除 28 倍手續費幻覺的核心算式！' },
+      { num: 9, pillar: 'case', cat: '區塊一：個案內容｜作業問題四', title: '個案問題四：單筆轉帳無差異點（$T^*$）推導', sub: '建立跨金額、跨利率環境之動態通道切換法則', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">推導使電匯與 ACH 總成本相等之無差異轉帳金額公式 $T^*$，計算 5% 利率下臨界值並討論降息情境之決策反轉。</div>`, notes: '訓練微觀邊際分析建模能力。' },
+      { num: 10, pillar: 'case', cat: '區塊一：個案內容｜作業問題五', title: '個案問題五：偏遠銀行延遲付款與商業道德', sub: 'Remote Disbursement × Check 21 Act × ESG 治理', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-sm">剖析刻意在偏遠地區小銀行簽發支票拖延供應商入帳是否合乎倫理？會面臨何種供應鏈反噬與《Check 21 Act》約束？</div>`, notes: '區塊一結束，切入區塊二：教師教學指引。' },
+
+      // PART 2: 教學指引 (11-18)
+      { num: 11, pillar: 'tn', cat: '區塊二：教學指引｜教學定位', title: '最經典的「顯性費率 vs. 隱性機會成本」翻轉教案', sub: 'Ross《Corporate Finance》企業現金管理旗艦個案', body: `<div class="p-6 rounded-2xl bg-teal-950/50 border border-teal-500/40 text-sm text-slate-200">超過七成學員直覺認定 $0.50 的 ACH 完勝 $14 的電匯，但當算完 1 天延遲竟蒸發 $38,600 利息、電匯反而便宜 $18,890 時，瞬間震撼全場！</div>`, notes: '善用開局舉手投票營造戲劇張力。' },
+      { num: 12, pillar: 'tn', cat: '區塊二：教學指引｜五大目標', title: '五大核心學習目標', sub: '從浮差量化到現代即時支付與 ESG 治理', body: `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div class="p-3.5 rounded-xl bg-slate-800">1. 解構 Mail / Processing / Clearing 三維浮差</div><div class="p-3.5 rounded-xl bg-slate-800">2. 精通區域鎖箱系統 NPV 與服務費上限評估</div><div class="p-3.5 rounded-xl bg-slate-800">3. 突破 28 倍手續費幻覺，量化隱性機會成本</div><div class="p-3.5 rounded-xl bg-slate-800">4. 推導無差異金額 T* 與利率翻轉點 r*</div><div class="p-3.5 rounded-xl bg-slate-800 md:col-span-2">5. 連結 Check 21 Act、FedNow 與 ESG 負責任支付治理</div></div>`, notes: '課末逐項驗收學習成效。' },
+      { num: 13, pillar: 'tn', cat: '區塊二：教學指引｜文獻錨點', title: '經典學術文獻映射', sub: 'Gitman, Maier & Vander Weide, Stone & Hill, Federal Reserve', body: `<div class="space-y-2 text-xs font-mono"><div class="p-3 bg-slate-800 rounded">Gitman et al. (1976)：企業收付款浮差三維架構與價值衡量</div><div class="p-3 bg-slate-800 rounded">Maier & Vander Weide (1974 MS)：區域鎖箱選址與效益最大化</div><div class="p-3 bg-slate-800 rounded">Stone & Hill (1980 FM)：集中銀行歸集軌道無差異模型</div><div class="p-3 bg-slate-800 rounded">Federal Reserve (2004/2023)：Check 21 電子影像與 FedNow 即時支付</div></div>`, notes: '強化 MBA/EMBA 理論深度。' },
+      { num: 14, pillar: 'tn', cat: '區塊二：教學指引｜課堂節奏', title: '90 分鐘五幕推進時間表', sub: '投票懸念 → 鎖箱精算 → 通道翻盤 → 降息模擬 → 倫理收斂', body: `<div class="space-y-2 text-xs"><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>00–15m 第一幕：6 天資金黑洞與投票</span><span class="text-amber-400">Wire vs. ACH 盲投</span></div><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>15–35m 第二幕：鎖箱釋放 $2.702M</span><span class="text-sky-400">年息收益 $135,100</span></div><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>35–55m 第三幕：歸集成本震撼大反轉</span><span class="text-emerald-400">Wire 淨省 $18,890</span></div><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>55–75m 第四幕：T* 推導與降息滑桿</span><span class="text-purple-400">r=2% 翻轉選 ACH</span></div><div class="flex justify-between p-2.5 bg-slate-800 rounded"><span>75–90m 第五幕：Remote Disbursement 辯論</span><span class="text-rose-400">Check 21 與 ESG</span></div></div>`, notes: '180 分鐘版可加開「供應商報復漲價」小組辯論。' },
+      { num: 15, pillar: 'tn', cat: '區塊二：教學指引｜板書佈局', title: '黑板板書四象限規劃（Board Plan）', sub: '四區一覽全案數學脈絡', body: `<div class="grid grid-cols-2 gap-3 text-xs font-mono"><div class="p-3 bg-slate-800 rounded"><span class="text-amber-400">象限 I：</span>6天浮差 → 凍結 $4.632M → 年損 $231.6k</div><div class="p-3 bg-slate-800 rounded"><span class="text-sky-400">象限 II：</span>鎖箱省 3.5 天 → 釋放 $2.702M → 年賺 $135.1k</div><div class="p-3 bg-slate-800 rounded"><span class="text-emerald-400">象限 III：</span>Wire $20,440 vs ACH $39,330 → Wire 省 $18,890</div><div class="p-3 bg-slate-800 rounded"><span class="text-purple-400">象限 IV：</span>T* = $98,550 ｜ r* = 2.553% ｜ ESG 誠信支付</div></div>`, notes: '建議四象限同步保留至結課。' },
+      { num: 16, pillar: 'tn', cat: '區塊二：教學指引｜認知盲點', title: '學生四大高頻盲點與破題秘笈', sub: '精準糾偏，建立司庫量化思維', body: `<div class="space-y-2 text-xs"><div class="p-3 bg-slate-800 rounded"><strong>盲點一：</strong>被 28 倍手續費誤導 → 對照單筆 $13.50 差額 vs. $26.44 利息損失。</div><div class="p-3 bg-slate-800 rounded"><strong>盲點二：</strong>算 ACH 息損漏乘 4 區 → 4 區日總額 $772,000 × 5% = $38,600。</div><div class="p-3 bg-slate-800 rounded"><strong>盲點三：</strong>混淆 365 vs 250 天 → 統一採 Actual/365 連續計息。</div><div class="p-3 bg-slate-800 rounded"><strong>盲點四：</strong>以為 Wire 永遠最優 → 拖動模型利率至 2.0%，現場示範 ACH 逆轉勝！</div></div>`, notes: '搭配互動模型現場操作效果最佳。' },
+      { num: 17, pillar: 'tn', cat: '區塊二：教學指引｜提問金句', title: '蘇格拉底式課堂引導提問', sub: '層層追問，直指財務核心', body: `<div class="space-y-3 text-sm text-slate-300"><p>• <strong>冷問：</strong>「如果銀行對這 4 個鎖箱每年收取 $120,000 服務費，你會簽約嗎？」（答案：不簽！扣除電匯費淨效益上限僅 $114,660）</p><p>• <strong>追問：</strong>「既然電匯 $14 這麼貴，改成每 2 天電匯一次省一半手續費行不行？」（答案：不行！滯留利息多虧 $19,300）</p><p>• <strong>收斂：</strong>「Same-Day ACH 上線後，傳統高價電匯還有生存空間嗎？」</p></div>`, notes: '激發學員從靜態計算邁向動態商業思考。' },
+      { num: 18, pillar: 'tn', cat: '區塊二：教學指引｜小結', title: '教學指引精華小結', sub: '看不見的機會成本，往往比看得見的手續費昂貴得多', body: `<div class="p-6 rounded-2xl bg-teal-950/60 border border-teal-500/40 text-center space-y-2"><h4 class="text-xl font-bold text-teal-300">浮差管理的核心：把時間轉化為永久複利資本</h4><p class="text-xs text-slate-300">準備切入第三區塊：五大問題完整推導與標準精算。</p></div>`, notes: '進入區塊三：個案解析。' },
+
+      // PART 3: 個案解析 (19-28)
+      { num: 19, pillar: 'sm', cat: '區塊三：個案解析｜問題一', title: '問題一解答：現行系統凍結浮差 $4,632,000', sub: '每日收款 $772,000 × 6.0 天 ｜ 全年利息損失 $231,600', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 font-mono text-sm space-y-2"><p>• 全公司日收款 = 4 × $193,000 = <strong class="text-sky-400">$772,000 / 天</strong></p><p>• 現行總浮差金額 = $772,000 × 6.0 天 = <strong class="text-rose-400">$4,632,000</strong></p><p>• 每年潛在利息損失 = $4,632,000 × 5.0% = <strong class="text-amber-300">$231,600 / 年</strong>（每日 $634.52）</p></div>`, notes: '每天白白蒸發 $634.52 無風險利息！' },
+      { num: 20, pillar: 'sm', cat: '區塊三：個案解析｜問題二', title: '問題二解答：鎖箱永久釋放 $2,702,000 現金', sub: '浮差淨縮短 3.5 天 ｜ 每年新增無風險利息 +$135,100', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 font-mono text-sm space-y-2"><p>• 浮差縮短幅度 ΔFloat = 6.0 − 2.5 = <strong class="text-emerald-400">3.5 天</strong> (-58.3%)</p><p>• 永久釋放可用現金 = $772,000 × 3.5 = <strong class="text-emerald-400">$2,702,000</strong></p><p>• 每年新增利息收益 = $2,702,000 × 5.0% = <strong class="text-amber-300">+$135,100 / 年</strong></p></div>`, notes: '扣除電匯費 $20,440 後，系統年度淨盈餘達 $114,660（永續現值 $2.293M）！' },
+      { num: 21, pillar: 'sm', cat: '區塊三：個案解析｜問題三(上)', title: '問題三解答：電匯 vs. ACH 成本拆解', sub: '全年 1,460 筆歸集（4 中心 × 365 天）', body: `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs sm:text-sm"><div class="p-5 rounded-xl bg-blue-950/50 border border-blue-500/40 space-y-2"><strong class="text-sky-300">方案 A：電匯 (Wire)</strong><p>• 年手續費：1,460 × $14 = $20,440<br>• 年延遲息：$0（0天延遲）<br>• <strong class="text-emerald-400">總成本 = $20,440 / 年</strong></p></div><div class="p-5 rounded-xl bg-rose-950/40 border border-rose-500/40 space-y-2"><strong class="text-rose-300">方案 B：自動清算 (ACH)</strong><p>• 年手續費：1,460 × $0.5 = $730<br>• 年延遲息：$772,000 × 5% = $38,600<br>• <strong class="text-rose-400">總成本 = $39,330 / 年</strong></p></div></div>`, notes: '對比單筆：$14.00 vs. ($0.50 + $26.44 = $26.94)！' },
+      { num: 22, pillar: 'sm', cat: '區塊三：個案解析｜問題三(下)', title: '問題三決策結論：果斷採用電匯（Wire Transfer）', sub: '每年淨省 $18,890 ｜ 每日淨省 $51.75', body: `<div class="p-6 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 text-sm space-y-2"><p>• 電匯全年總成本 <strong>$20,440</strong> vs. ACH 全年總成本 <strong>$39,330</strong>。</p><p>• 採用電匯每年淨節省 <strong class="text-emerald-300 text-lg">$18,890 美元</strong>！</p><p>• 進階驗證：若改為每 2 天電匯一次，總成本反升至 $29,520（$10,220 費 + $19,300 滯留息），證實「每日電匯」為全局最優解。</p></div>`, notes: '徹底顛覆「28 倍手續費幻覺」！' },
+      { num: 23, pillar: 'sm', cat: '區塊三：個案解析｜問題四(上)', title: '問題四解答：無差異轉帳金額 $T^* = \$98,550$', sub: '令 Wire Fee = ACH Fee + T* × i × 1 天', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-center space-y-3"><div class="text-lg">$$T^* = \\frac{\\text{Wire Fee} - \\text{ACH Fee}}{i} = \\frac{\\$14.00 - \\$0.50}{0.05 / 365} = \\frac{\\$4,927.50}{0.05} = \\mathbf{\\$98,550}$$</div><p class="text-xs sm:text-sm text-slate-300">單筆 $T > \\$98,550 \\Rightarrow$ <strong>電匯</strong>；單筆 $T < \\$98,550 \\Rightarrow$ <strong>ACH</strong>。Webb 單筆 $193,000 為 $T^*$ 之 1.96 倍！</p></div>`, notes: 'MathJax 精準呈現公式推導。' },
+      { num: 24, pillar: 'sm', cat: '區塊三：個案解析｜問題四(下)', title: '延伸壓力測試：降息至 2.0% 造成決策大翻轉！', sub: '通道翻轉臨界年利率 r* = 2.553%', body: `<div class="p-6 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-xs sm:text-sm space-y-2"><p>• 反解臨界利率：$r^* = (\\$13.50 \\times 365) / \\$193,000 = \\mathbf{2.553\\%}$。</p><p>• 若聯準會降息至 <strong>2.00%</strong>：新無差異點躍升至 <strong>$246,375 > $193,000</strong>！</p><p>• 此時 ACH 全年總成本降至 <strong>$16,170</strong>，反較電匯（$20,440）每年淨省 <strong>$4,270</strong>！</p></div>`, notes: '可即時開啟互動模型點擊「聯準會降息翻轉」按鈕驗證！' },
+      { num: 25, pillar: 'sm', cat: '區塊三：個案解析｜問題五(上)', title: '問題五解答：偏遠銀行延遲付款為何得不償失？', sub: '供應鏈重複賽局之漲價報復遠超浮差利息', body: `<div class="p-6 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-xs sm:text-sm space-y-2"><p>• 假設年應付供應商貨款 $1.8 億美元，偏遠銀行刻意拖延 2 天僅賺 <strong>$49,315</strong> 微薄利息。</p><p>• 供應商一旦察覺並將報價微調 <strong>0.50%</strong>，採購成本立即暴增 <strong class="text-rose-400">$900,000</strong>（損失高達利息的 18 倍）！</p><p>• 惡意製造付款浮差將摧毀商業信譽、喪失急單優先權與現金折扣。</p></div>`, notes: '量化證明「不道德往往也不經濟」。' },
+      { num: 26, pillar: 'sm', cat: '區塊三：個案解析｜問題五(下)', title: '法規防堵與科技終結：《Check 21 Act》', sub: '電子影像替代支票徹底消滅地理清算套利', body: `<div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 text-xs sm:text-sm space-y-2"><p>• <strong>Check 21 Act (2004)：</strong>美國國會賦予銀行數位掃描「替代支票（Substitute Check）」法律效力，無須飛機實體運送紙本支票，實現跨州即日電子清算。</p><p>• 企圖利用阿拉斯加或偏遠小鎮銀行拉長郵政清算時間的套利手法，已遭法規與科技雙重淘汰。</p></div>`, notes: '連結美國金融法規史與 911 事件背景。' },
+      { num: 27, pillar: 'sm', cat: '區塊三：個案解析｜現代支付展望', title: '邁向零浮差：Same-Day ACH 與 FedNow 即時支付', sub: '從鎖箱優化進化至 7×24 即時企業司庫', body: `<div class="grid grid-cols-2 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-emerald-400">Same-Day ACH ($1.50, 0天)</strong><p class="text-slate-300 mt-1">全年歸集總成本驟降至 <strong>$2,190</strong>，較傳統電匯每年再省 $18,250！</p></div><div class="p-4 rounded-xl bg-slate-800 border border-slate-700"><strong class="text-sky-400">FedNow / RTP + ESG 治理</strong><p class="text-slate-300 mt-1">以科技加速收款、於到期日準時電子付款，透過動態折扣達成供應鏈共榮。</p></div></div>`, notes: '將經典個案延伸至 2026 年當代金融科技前沿！' },
+      { num: 28, pillar: 'sm', cat: '區塊三：個案解析｜課程結語', title: '個案五學習成果總結', sub: '浮差評價 ‧ 區域鎖箱 ‧ 無差異點模型 ‧ 商業道德', body: `<div class="text-center py-6 space-y-4 max-w-2xl mx-auto"><i class="fa-solid fa-award text-amber-400 text-4xl"></i><h4 class="text-2xl font-black text-white">恭喜完成財務個案五研討！</h4><p class="text-xs sm:text-sm text-slate-300 leading-relaxed">您已完整掌握企業現金管理核心工具：收款浮差量化、區域鎖箱淨現值評估、Wire vs. ACH 無差異點與利率翻轉分析，以及 Check 21 時代的永續支付倫理！</p></div>`, notes: '最後一頁，觸發彩帶慶祝特效！' }
+    ];
+
+    let curSlide = 0;
+    function initSlideSelect() {
+      const sel = document.getElementById('slide-jump-select');
+      if (!sel) return;
+      sel.innerHTML = '';
+      wcSlideDeck.forEach(s => { const o = document.createElement('option'); o.value = s.num; o.text = `P.${s.num} ${s.title.substring(0, 16)}...`; sel.appendChild(o); });
+    }
+    function openPresentationMode(n = 1) { curSlide = Math.max(0, Math.min(wcSlideDeck.length - 1, n - 1)); renderSlide(); document.getElementById('presentation-overlay').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function closePresentationMode() { document.getElementById('presentation-overlay').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+    function nextSlide() { if (curSlide < wcSlideDeck.length - 1) { curSlide++; renderSlide(); if (curSlide === wcSlideDeck.length - 1 && window.confetti) confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } }); } }
+    function prevSlide() { if (curSlide > 0) { curSlide--; renderSlide(); } }
+    function jumpToSlide(n) { curSlide = parseInt(n) - 1; renderSlide(); }
+    function renderSlide() {
+      const s = wcSlideDeck[curSlide];
+      document.getElementById('slide-number-indicator').innerText = `Slide ${s.num} / ${wcSlideDeck.length}`;
+      const sel = document.getElementById('slide-jump-select'); if (sel) sel.value = s.num;
+      ['case', 'tn', 'sm'].forEach(p => {
+        const el = document.getElementById('ppt-tab-' + p);
+        const cls = { case: 'bg-brand-500 text-white', tn: 'bg-teal-600 text-white', sm: 'bg-hbs-crimson text-white' };
+        el.className = 'px-2.5 py-1 rounded-lg font-bold transition ' + (s.pillar === p ? cls[p] : 'text-slate-400');
+      });
+      document.getElementById('ppt-cat-label').innerText = s.cat;
+      document.getElementById('ppt-title-label').innerText = s.title;
+      document.getElementById('ppt-sub-label').innerText = s.sub;
+      document.getElementById('ppt-body-container').innerHTML = s.body;
+      document.getElementById('ppt-notes-label').innerText = s.notes || '💡 提示：使用鍵盤左右方向鍵或空白鍵翻頁';
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('presentation-overlay').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+        else if (e.key === 'Escape') { e.preventDefault(); closePresentationMode(); }
+      }
+    });
+    window.addEventListener('DOMContentLoaded', () => { initSlideSelect(); updateTimerDisplay(); });
+  </script>
+</body>
+</html>

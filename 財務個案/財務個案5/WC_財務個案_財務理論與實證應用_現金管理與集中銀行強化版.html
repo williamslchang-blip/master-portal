@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webb Corporation（WC）現金管理與集中銀行系統｜財務金融理論完整教學講義</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --primary: #1B365D; --primary-light: #2A4D7F; --accent: #C07D2B; --bg: #F8FAFC; --card-bg: #FFFFFF; --text: #1E293B; --text-muted: #64748B; --border: #E2E8F0; --success: #059669; --danger: #DC2626; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif; line-height: 1.75; color: var(--text); background-color: var(--bg); margin: 0; padding: 0; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+    .header-card { background: linear-gradient(135deg, #1B365D 0%, #0F172A 100%); color: white; padding: 40px 36px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25); margin-bottom: 32px; }
+    .badge { display: inline-block; padding: 4px 12px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 9999px; font-size: 0.85rem; margin-bottom: 16px; }
+    h1 { font-size: 2.05rem; font-weight: 800; line-height: 1.3; margin: 0 0 12px 0; }
+    .subtitle { font-size: 1.05rem; color: #CBD5E1; margin-bottom: 20px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px; font-size: 0.9rem; color: #94A3B8; }
+    .meta-item strong { color: #F8FAFC; }
+    .section-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    h2 { font-size: 1.48rem; color: var(--primary); border-bottom: 2px solid #E2E8F0; padding-bottom: 10px; margin-top: 0; margin-bottom: 20px; }
+    p { margin: 0 0 14px 0; }
+    ul { margin: 0 0 16px 0; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .callout { background: #F1F5F9; border-left: 4px solid var(--primary); padding: 18px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; font-size: 0.95rem; }
+    .callout-success { background: #ECFDF5; border-left-color: var(--success); color: #065F46; }
+    .callout-quote { background: #FFFBEB; border-left-color: var(--accent); }
+    .table-container { overflow-x: auto; margin: 20px 0; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+    th { background-color: var(--primary); color: white; font-weight: 600; padding: 12px 14px; }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    tr:nth-child(even) { background-color: #F8FAFC; }
+    .text-right { text-align: right; }
+    .highlight-val { font-weight: bold; color: var(--primary); }
+    .success-val { font-weight: bold; color: var(--success); }
+    .danger-val { font-weight: bold; color: var(--danger); }
+    .qa-item { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #FAFCFF; }
+    .qa-q { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .footer { text-align: center; padding: 30px 0; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 40px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#1B365D;color:#ffffff;border-radius:8px;margin-bottom:25px;font-size:14px;flex-wrap:wrap;gap:10px;">
+    <div style="font-weight:bold;"><strong>財務個案五</strong> ｜ 財務金融理論完整教學講義（第 1–14 章）</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="index.html" style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">回主頁 / 三柱簡報</a>
+      <a href="個案五解析.html" style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">個案解析講義</a>
+      <a href="財務個案5_Webb_Corporation_互動式財務模型.html" style="color:#ffffff;background:#d97706;text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:bold;">互動財務模型</a>
+      <a href="財務個案5_Webb_Corporation_完整解析財務模型.xlsx" download style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">下載 Excel</a>
+    </div>
+  </div>
+
+  <div class="header-card">
+    <div class="badge">HBS-FIN-11501-TH05 ｜ 財務金融理論深化專題</div>
+    <h1>Webb Corporation（WC）<br>現金管理、集中銀行與收款浮差抉擇</h1>
+    <div class="subtitle">收款浮差三維解構、區域鎖箱系統評價、Wire vs. ACH 無差異點模型與 Check 21 / FedNow 現代支付治理</div>
+    <div class="meta-grid">
+      <div class="meta-item">適用對象：<strong>EMBA / MBA / 公司財務課程</strong></div>
+      <div class="meta-item">授課領域：<strong>領導與管理 / 企業資金管理</strong></div>
+      <div class="meta-item">編製日期：<strong>2026 年 12 月</strong></div>
+      <div class="meta-item">版本：<strong>教學整合與理論深化強化版</strong></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>閱讀指引</h2>
+    <p>本講義以經典 <strong>Webb Corporation（WC）</strong> 現金管理個案為核心，完整建構現代企業司庫（Corporate Treasury）的 14 章理論與實務體系：從浮差（Float）量化評價、4 區鎖箱系統淨現值分析、集中銀行歸集通道（Wire vs. ACH）無差異轉帳金額 $T^*$ 與臨界利率 $r^*$ 推導，到最佳歸集頻率模型、零餘額帳戶（ZBA）、美國《Check 21 Act》法規衝擊與 FedNow 即時支付時代之 ESG 商業倫理。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>一、個案概況與核心決策總覽</h2>
+    <p>Webb Corporation 每日自 4 大區域平均收款 <strong>$193,000</strong>（全公司日收款 <strong>$772,000</strong>、年收款 $2.8178 億美元），短期國庫券年利率 $r = 5.00\%$（日息 $i = 0.0136986\%$）。導入 4 區鎖箱後，總浮差由 $6.0$ 天縮短至 $2.5$ 天，永久釋放 $2,702,000 美元可用現金！</p>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>政策決策維度</th><th class="text-right">現行單一總部</th><th class="text-right">鎖箱 + 電匯 (Wire)</th><th class="text-right">鎖箱 + 自動清算 (ACH)</th></tr></thead>
+        <tbody>
+          <tr><td>總收款浮差天數</td><td class="text-right danger-val">6.0 天</td><td class="text-right success-val">2.5 天</td><td class="text-right">3.5 天（含1天歸集）</td></tr>
+          <tr><td>在途凍結浮差金額</td><td class="text-right danger-val">$4,632,000</td><td class="text-right highlight-val">$1,930,000</td><td class="text-right">$2,702,000</td></tr>
+          <tr><td>永久釋放可用現金</td><td class="text-right">$0</td><td class="text-right success-val">+$2,702,000</td><td class="text-right">+$1,930,000</td></tr>
+          <tr><td>年化浮差利息增量收益</td><td class="text-right">$0</td><td class="text-right success-val">+$135,100</td><td class="text-right">+$96,500</td></tr>
+          <tr><td>年化資金歸集手續費 (1,460筆)</td><td class="text-right">$0</td><td class="text-right">-$20,440</td><td class="text-right">-$730</td></tr>
+          <tr><td><strong>扣除歸集費後年度淨收益</strong></td><td class="text-right">$0</td><td class="text-right success-val">+$114,660 / 年（最優）</td><td class="text-right">+$95,770 / 年</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>二、理論知識地圖（五層理論架構體系）</h2>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>理論層次</th><th>核心模型與數學表達</th><th>個案對應環節</th><th>管理實務啟示</th></tr></thead>
+        <tbody>
+          <tr><td><strong>第一層：浮差本質</strong></td><td>$\text{Float} = \text{Daily Receipts} \times \text{Float Days}$</td><td>6.0 天凍結 $4.632M、年損 $231.6k</td><td>每一天延遲皆等同無息外借現金</td></tr>
+          <tr><td><strong>第二層：鎖箱評價</strong></td><td>$\text{NPV} = \Delta\text{Float} \cdot R_{day} - \text{Fee}/r$</td><td>4 區鎖箱釋放 $2.702M、年創 $135.1k</td><td>外包郵寄與拆信給銀行高速掃描</td></tr>
+          <tr><td><strong>第三層：微觀權衡</strong></td><td>$T^* = \frac{\text{Wire Fee}-\text{ACH Fee}}{r/365}$</td><td>$T^* = \$98,550$、臨界利率 $r^* = 2.553\%$</td><td>破解 28 倍手續費幻覺，量化時間價值</td></tr>
+          <tr><td><strong>第四層：動態調度</strong></td><td>最佳間隔 $n^* = \sqrt{2F/(R_{center}\cdot i)}$、ZBA</td><td>證明 Webb 每日電匯 ($n=1$) 屬全局最優</td><td>建立跨國資金池與自動夜間生息機制</td></tr>
+          <tr><td><strong>第五層：支付倫理</strong></td><td>Check 21 Act、FedNow / Same-Day ACH</td><td>否決偏遠銀行延遲付款（Remote Disbursement）</td><td>以科技與誠信鑄造永續供應鏈競爭力</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>三、浮差（Float）的三維解構與時間價值</h2>
+    <p>收款浮差（Collection Float）由三大環節構成：郵寄浮差（Mail Float，3.0 天）、內部處理浮差（Processing Float，1.5 天）與票據清算浮差（Availability Float，1.5 天）。在穩態營運下，任意營業日漂浮在途的資金規模即等於「日收款額 × 浮差天數」：</p>
+    <div class="callout">
+      $$\text{Collection Float} = \$772,000 \times 6.0 = \$4,632,000, \qquad \text{Annual Opportunity Cost} = \$4,632,000 \times 5.0\% = \$231,600$$
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>四、區域鎖箱系統（Lockbox System）之運作機制與 NPV 評價</h2>
+    <p>銀行鎖箱透過地理分區就近收件（郵寄 3.0→1.0 天）、高速光學掃描 OCR 即時登帳（處理 1.5→0.5 天）與就地分行清算（清算 1.5→1.0 天），合計壓縮 3.5 天浮差。其淨現值公式為：</p>
+    <div class="callout callout-success">
+      $$\text{PV of Cash Released} = \$772,000 \times 3.5 = \mathbf{\$2,702,000}, \qquad \text{Max Acceptable Annual Bank Fee} = \$135,100 - \$20,440 = \mathbf{\$114,660/\text{年}}$$
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>五、集中銀行（Concentration Banking）與資金歸集軌道比較</h2>
+    <p>集中銀行將分散於舊金山、芝加哥、達拉斯與費城四區的資金每日歸集至聖路易總部主帳戶。Fedwire 電匯具備即時全額清算（RTGS）優勢但費率較高（$14.00/筆）；ACH 雖低廉（$0.50/筆）卻須承擔 1 天清算延遲，每日在途資金高達 $772,000，每年產生高達 <strong>$38,600</strong> 的隱性利息損失！</p>
+  </div>
+
+  <div class="section-card">
+    <h2>六、無差異點模型（$T^*$）與聯準會降息翻轉定理（$r^*$）</h2>
+    <div class="callout">
+      $$T^* = \frac{F_{\text{Wire}} - F_{\text{ACH}}}{i \cdot \Delta t} = \frac{\$14.00 - \$0.50}{0.05/365} = \mathbf{\$98,550}, \qquad r^* = \frac{\Delta F \times 365}{T \cdot \Delta t} = \frac{\$13.50 \times 365}{\$193,000} = \mathbf{2.553\%}$$
+    </div>
+    <p>這揭示了極具洞察力的宏觀連動：高息環境下（$r > 2.55\%$）電匯大幅勝出；一旦聯準會降息至 $2.0\%$，無差異門檻飆升至 $\$246,375 > \$193,000$，ACH 反而每年比電匯便宜 $\$4,270$！</p>
+  </div>
+
+  <div class="section-card">
+    <h2>七、延伸進階模型：最佳電匯歸集頻率（Batch Transfer $n^*$）</h2>
+    <p>若考慮每 $n$ 天才匯款一次以節省電匯手續費，每日總成本為 $C(n) = \frac{F_{\text{Wire}}}{n} + \frac{n-1}{2} R_{\text{center}} i$，對 $n$ 微分求極小值得：</p>
+    <div class="callout">
+      $$n^* = \sqrt{\frac{2 \cdot F_{\text{Wire}}}{R_{\text{center}} \cdot i}} = \sqrt{\frac{2 \times 14}{193,000 \times (0.05/365)}} = \sqrt{\frac{28}{26.4384}} \approx \mathbf{1.03 \text{ 天}} \implies \text{每日電匯 (}n=1\text{) 為全局最優！}$$
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>八、零餘額帳戶（ZBA）與跨國資金池（Cash Pooling）</h2>
+    <p>大型跨區企業在集中銀行體系下通常搭配零餘額帳戶（Zero-Balance Accounts, ZBA）：各分公司付款子帳戶日終餘額自動歸零，由總部主帳戶精準撥補當日實際兌現支票款項，徹底消除各分行囤積安全現金的浪費，並將超額資金投入隔夜附買回協議（Repo）賺取收益。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>九、延遲付款浮差（Remote Disbursement）之賽局反噬</h2>
+    <p>刻意在偏遠小鎮銀行簽發供應商支票以多賺 2 天付款浮差，在重複商業賽局中極易招致報復：假設年採購 $1.8 億美元，多賺 2 天 5% 利息僅得 <strong>$49,315</strong>，但只要供應商將報價微調 0.5%，公司採購成本立即暴增 <strong>$900,000</strong>（損失為利益的 18 倍）！</p>
+  </div>
+
+  <div class="section-card">
+    <h2>十、法規革命：《21 世紀支票清算法案（Check 21 Act）》</h2>
+    <p>美國國會於 2004 年實施《Check 21 Act》，正式承認紙本支票數位掃描影像（Substitute Check）之法律效力。從此跨州支票無須實體搭飛機運送至聯準會交換所，清算幾乎當日完成，偏遠地理浮差套利徹底走入歷史。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>十一、現代即時支付革命：Same-Day ACH、FedNow 與 RTP</h2>
+    <p>現代企業司庫已邁向「零浮差」時代：Same-Day ACH（如每筆 $1.50、0 天延遲）全年總成本僅 <strong>$2,190</strong>，較傳統電匯（$20,440）每年再省 <strong>$18,250</strong>；搭配聯準會 FedNow 與 RTP 即時支付、電子發票及線上直連收款，更能進一步消滅鎖箱剩餘的 2.5 天浮差！</p>
+  </div>
+
+  <div class="section-card">
+    <h2>十二、關鍵理論爭點與常見誤解（十問十答）</h2>
+    <div class="qa-item"><div class="qa-q">Q1：為何收款浮差縮短 3.5 天能「永久性」釋放 $2,702,000 現金？</div><div>只要公司持續維持每日 $772,000 收款，這 3.5 天的在途現金池就會永久縮小，釋放出來的 $2.702M 可永遠停泊於國庫券每年創造 $135,100 利息。</div></div>
+    <div class="qa-item"><div class="qa-q">Q2：電匯 $14 是 ACH $0.50 的 28 倍，為何電匯反而便宜 $18,890？</div><div>因每筆金額高達 $193,000，ACH 延遲 1 天造成的隱性利息損失達 $26.44/筆，遠超電匯多收的 $13.50 手續費。</div></div>
+    <div class="qa-item"><div class="qa-q">Q3：銀行鎖箱年費多少以內才值得導入？</div><div>鎖箱年利息收益 $135,100 減去電匯歸集費 $20,440 為 $114,660；只要 4 家銀行合計年鎖箱服務費低於 $114,660 即具正 NPV。</div></div>
+    <div class="qa-item"><div class="qa-q">Q4：為何無差異金額 $T^* = \$98,550$ 不用乘以 4 個中心？</div><div>每一筆區域轉帳均獨立承擔單筆手續費差額與單筆利息損失，故 $T^*$ 是針對「單筆轉帳額」的決策門檻（4 區合計門檻為 $394,200）。</div></div>
+    <div class="qa-item"><div class="qa-q">Q5：聯準會降息至 2.0% 時決策會不會翻轉？</div><div>會！臨界利率 $r^* = 2.553\%$；降至 2.0% 時 $T^*$ 跳升至 $246,375 > \$193,000$，ACH 每年反較電匯淨省 $4,270！</div></div>
+    <div class="qa-item"><div class="qa-q">Q6：改成每 2 天電匯一次能省錢嗎？</div><div>不行！隔日電匯省下 $10,220 手續費，卻多損失平均 0.5 天滞留利息 $19,300，總成本反增至 $29,520（多花 $9,080）。</div></div>
+    <div class="qa-item"><div class="qa-q">Q7：為什麼全年統一用 365 天而非 250 個銀行營業日？</div><div>國庫券按日曆天連續計息（Actual/365），零售電商訂單亦全年無休，採 365 天可使日利率 $r/365$ 與年筆數 365 精確對齊。</div></div>
+    <div class="qa-item"><div class="qa-q">Q8：Same-Day ACH 上線後對無差異模型有何影響？</div><div>一旦 ACH 延遲天數 $\Delta t \to 0$，分母趨近零，$T^* \to \infty$，低費率且即時到帳的 Same-Day ACH / FedNow 將全面取代傳統高價電匯。</div></div>
+    <div class="qa-item"><div class="qa-q">Q9：企業該如何合法優化應付帳款而不損商業倫理？</div><div>於合約到期日準時以電子支付結清貨款，絕不惡意拖欠，並對提供高年化折扣的供應商採動態提前付款以實現雙贏。</div></div>
+    <div class="qa-item"><div class="qa-q">Q10：未來全面無紙化收款後，鎖箱服務如何演進？</div><div>銀行已將實體鎖箱升級為整合電子匯款、虛擬帳號與 AI 自動對帳的「綜合應收帳款中心（Integrated Receivables Hub）」。</div></div>
+  </div>
+
+  <div class="section-card">
+    <h2>十三、課堂實戰壓力測試題與示範精解</h2>
+    <div class="callout callout-quote">
+      <strong>【降息週期 × 支票萎縮雙重情境】：</strong>若短期國庫券利率降至 <strong>2.00%</strong>，且因線上刷卡普及使紙本支票日收款由每區 $193,000 降至 <strong>$120,000</strong>，請問鎖箱收益、最佳歸集通道與無差異點 $T^*$ 如何劇變？
+    </div>
+    <p><strong>【示範精解】：</strong>4 區日總收款降至 $480,000，鎖箱縮短 3.5 天釋放 $1,680,000，在 2.0% 利率下年息收益驟降至 <strong>$33,600</strong>（須嚴審銀行鎖箱年費）；此時新無差異點 $T^* = \$13.50 / (0.02/365) = \mathbf{\$246,375} \gg \$120,000$，ACH 全年總成本僅 $730 + ($480,000 × 2%) = <strong>$10,330</strong>，較電匯（$20,440）每年淨省 <strong>$10,110</strong>，應立即全面切換至 ACH！</p>
+  </div>
+
+  <div class="section-card">
+    <h2>十四、課程結論與學習成果總結</h2>
+    <ul>
+      <li><strong>時間即資金成本：</strong>正視 6.0 天浮差所凍結的 $463.2 萬美元與每年 $23.16 萬利息黑洞。</li>
+      <li><strong>穿透表面費率幻覺：</strong>以總成本與無差異模型（$T^* = \$98,550$、$r^* = 2.553\%$）做出動態最適通道決策。</li>
+      <li><strong>科技賦能與誠信治理：</strong>拒絕飲鴆止渴的偏遠付款套利，善用 Check 21、Same-Day ACH 與 FedNow 打造世界級企業司庫。</li>
+    </ul>
+  </div>
+
+  <div class="footer">Webb Corporation (WC) 財務金融理論完整教學講義 ｜ 商管碩士在職專班 領導與管理課程 ｜ © 2026</div>
+</div>
+</body>
+</html>

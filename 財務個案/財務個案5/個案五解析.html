@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《Webb Corporation：現金管理、集中銀行與收款浮差抉擇》個案解析與財務推導詳解｜教學講義網頁版</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true, processEnvironments: true },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] },
+      chtml: { fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+  <style>
+    body { font-family: 'Times New Roman', '標楷體', 'DFKai-SB', 'BiauKai', serif; line-height: 1.85; color: #1a1a1a; background-color: #f4f6f9; margin: 0; padding: 0; font-size: 17px; }
+    .page-wrapper { max-width: 1080px; margin: 30px auto; background: #ffffff; padding: 55px 75px; box-shadow: 0 4px 25px rgba(0,0,0,0.08); border-radius: 8px; border: 1px solid #d9e2ec; }
+    .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #143652; color: #ffffff; border-radius: 6px; margin-bottom: 35px; font-size: 15px; flex-wrap: wrap; gap: 10px; font-family: -apple-system, 'Microsoft JhengHei', sans-serif; }
+    .top-nav .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .top-nav a.btn-link { color: #e2e8f0; background: rgba(255,255,255,0.12); text-decoration: none; padding: 5px 12px; border-radius: 4px; font-size: 14px; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.25); }
+    .top-nav a.btn-link:hover { background: #ffffff; color: #143652; }
+    .top-nav a.btn-link.highlight { background: #d97706; border-color: #d97706; color: #ffffff; font-weight: bold; }
+    .doc-header-banner { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #143652; padding-bottom: 8px; margin-bottom: 25px; }
+    .doc-series { font-family: 'Arial', sans-serif; font-size: 13px; font-weight: bold; color: #556677; letter-spacing: 1px; }
+    .doc-meta { font-size: 13px; color: #556677; text-align: right; }
+    h1.doc-title { font-size: 26px; font-weight: bold; color: #143652; margin: 0 0 8px 0; line-height: 1.4; }
+    .doc-subtitle { font-family: 'Arial', sans-serif; font-size: 15px; color: #486581; font-style: italic; margin-bottom: 25px; }
+    .memo-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 6px solid #143652; padding: 20px 25px; border-radius: 4px; margin-bottom: 35px; }
+    .memo-card table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    .memo-card td { padding: 5px 8px; vertical-align: top; border: none; }
+    .memo-card td.field-name { font-weight: bold; width: 130px; color: #143652; }
+    h2.question-title { font-size: 20px; font-weight: bold; color: #143652; border-bottom: 1.5px solid #d9e2ec; padding-bottom: 6px; margin-top: 40px; margin-bottom: 18px; }
+    p { margin: 0 0 14px 0; text-align: justify; }
+    .table-container { margin: 20px 0; overflow-x: auto; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 8px; }
+    table.data-table th { background-color: #143652; color: #ffffff; padding: 9px 10px; font-weight: bold; border: 1px solid #143652; text-align: center; }
+    table.data-table td { padding: 8px 10px; border: 1px solid #d9e2ec; vertical-align: middle; }
+    table.data-table tr:nth-child(even) { background-color: #f8fafc; }
+    table.data-table tr.highlight-row { background-color: #fef3c7; font-weight: bold; }
+    table.data-table tr.success-row { background-color: #ecfdf5; font-weight: bold; color: #065f46; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .formula-box { background: #fdfdfd; border: 1px solid #cbd5e1; border-left: 4px solid #d97706; padding: 16px 20px; border-radius: 4px; margin: 18px 0; }
+    .insight-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; padding: 18px 22px; border-radius: 4px; margin: 22px 0; }
+    .doc-footer { border-top: 1px solid #cbd5e1; padding-top: 20px; margin-top: 50px; text-align: center; font-size: 14px; color: #627d98; }
+    @media (max-width: 768px) { .page-wrapper { padding: 25px 20px; margin: 10px; } }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="top-nav">
+    <div><strong>財務個案五</strong> ｜ 個案解析與財務推導詳解</div>
+    <div class="nav-links">
+      <a href="index.html" class="btn-link">回主頁 / 三柱簡報</a>
+      <a href="財務個案5_Webb_Corporation_互動式財務模型.html" class="btn-link highlight">互動財務模型</a>
+      <a href="WC_財務個案_財務理論與實證應用_現金管理與集中銀行強化版.html" class="btn-link">理論強化講義</a>
+      <a href="財務個案5_Webb_Corporation_完整解析財務模型.xlsx" class="btn-link" download>下載 Excel</a>
+      <a href="5. 個案解析：Webb Corporation_現金管理、集中銀行與收款浮差抉擇.docx" class="btn-link" download>下載 Word 解析</a>
+    </div>
+  </div>
+
+  <div class="doc-header-banner">
+    <div class="doc-series">HARVARD BUSINESS SCHOOL STYLE SOLUTION MANUAL</div>
+    <div class="doc-meta">文件編號：HBS-FIN-11501-SM05<br>修訂日期：2026年12月 修訂版</div>
+  </div>
+
+  <h1 class="doc-title">《Webb Corporation：現金管理、集中銀行與收款浮差抉擇》個案解析與財務推導詳解</h1>
+  <div class="doc-subtitle">Analytical Solutions &amp; Quantitative Exhibits — Float Valuation, Lockbox System, Wire vs. ACH Indifference Analysis</div>
+
+  <div class="memo-card">
+    <table>
+      <tr><td class="field-name">受文者（TO）：</td><td>Webb Corporation 財務長（CFO）暨 執行管理團隊</td></tr>
+      <tr><td class="field-name">發文者（FROM）：</td><td>企業資金調度部（Corporate Treasury）專案分析師</td></tr>
+      <tr><td class="field-name">發文日期（DATE）：</td><td>2026 年 12 月</td></tr>
+      <tr><td class="field-name">主旨（SUBJECT）：</td><td><strong>【現金管理升級決策報告】4 區鎖箱系統效益精算、電匯 vs. ACH 歸集通道選擇與商業倫理準則</strong></td></tr>
+    </table>
+  </div>
+
+  <h2 class="question-title">問題一解析：現行單一總部系統之總收款浮差與利息損失</h2>
+  <p>在現行單一聖路易總部集中收款體系下，全美 4 個區域每日平均各收款 $\$193,000$，支票平均歷經郵寄 $3.0$ 天、處理 $1.5$ 天與清算 $1.5$ 天，合計總收款浮差達 $6.0$ 天：</p>
+  <div class="formula-box">
+    $$\begin{aligned}
+    \text{全公司每日平均總收款額} &= 4 \times \$193,000 = \mathbf{\$772,000 \text{ 美元/天}} \\
+    \text{現行每日凍結總收款浮差} &= \$772,000 \times 6.0\text{ 天} = \mathbf{\$4,632,000 \text{ 美元}} \\
+    \text{現行全年度潛在利息損失} &= \$4,632,000 \times 5.0\% = \mathbf{\$231,600 \text{ 美元/年}} \quad (\text{每日 } \$634.52)
+    \end{aligned}$$
+  </div>
+
+  <h2 class="question-title">問題二解析：區域鎖箱系統釋放現金規模與年化利息增量收益</h2>
+  <p>導入舊金山、芝加哥、達拉斯、費城 4 個區域銀行鎖箱中心後，總收款浮差由 $6.0$ 天大幅壓縮至 $2.5$ 天（郵寄 $1.0$ 天 + 處理 $0.5$ 天 + 清算 $1.0$ 天），淨縮短 $\Delta \text{Float} = 3.5$ 天：</p>
+  <div class="formula-box">
+    $$\begin{aligned}
+    \text{永久性釋放之每日可用現金} &= \$772,000 \times (6.0 - 2.5)\text{ 天} = \$772,000 \times 3.5 = \mathbf{\$2,702,000 \text{ 美元}} \\
+    \text{新系統剩餘在途浮差金額} &= \$772,000 \times 2.5\text{ 天} = \$1,930,000 \text{ 美元} \\
+    \text{每年新增年化無風險利息收益} &= \$2,702,000 \times 5.0\% = \mathbf{\$135,100 \text{ 美元/年}} \quad (\text{每日 } \$370.14)
+    \end{aligned}$$
+  </div>
+
+  <h2 class="question-title">問題三解析：集中銀行調撥通道評估（Wire Transfer vs. ACH）</h2>
+  <p>4 個區域中心全年 365 天每日各向總部歸集 1 筆（單筆 $\$193,000$，全年共 $4 \times 365 = 1,460$ 筆），日無風險利率 $i = 5.0\% / 365 \approx 0.0001369863$：</p>
+  <div class="formula-box">
+    $$\begin{aligned}
+    \text{方案 A（電匯 Wire）總成本} &= (4 \times \$14.00 \times 365) + \$0 = \mathbf{\$20,440 \text{ 美元/年}} \\
+    \text{方案 B（ACH）全年手續費} &= 4 \times \$0.50 \times 365 = \$730 \text{ 美元/年} \\
+    \text{方案 B（ACH）延遲 1 天利息損失} &= \$772,000 \times \frac{5.0\%}{365} \times 365 = \$772,000 \times 5.0\% = \$38,600 \text{ 美元/年} \\
+    \text{方案 B（ACH）全年總成本} &= \$730 + \$38,600 = \mathbf{\$39,330 \text{ 美元/年}}
+    \end{aligned}$$
+  </div>
+
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr><th class="text-left">成本分析項目</th><th>方案 A：電匯 (Wire)</th><th>方案 B：自動清算 (ACH)</th><th>差異對比 (Wire − ACH)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>每筆轉帳手續費</td><td class="text-right">$14.00</td><td class="text-right">$0.50</td><td class="text-right">+$13.50（貴 28 倍）</td></tr>
+        <tr><td>全年手續費總額（1,460 筆）</td><td class="text-right">$20,440</td><td class="text-right">$730</td><td class="text-right">+$19,710</td></tr>
+        <tr><td>資金在途延遲天數</td><td class="text-right">0 天（即時）</td><td class="text-right">1.0 天（次日）</td><td class="text-right">節省 1.0 天</td></tr>
+        <tr><td>全年延遲利息機會成本</td><td class="text-right">$0</td><td class="text-right">$38,600</td><td class="text-right">-$38,600</td></tr>
+        <tr class="success-row"><td>【全年度資金歸集總成本】</td><td class="text-right">$20,440</td><td class="text-right">$39,330</td><td class="text-right">Wire 每年淨省 $18,890！</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight-box">
+    <strong>關鍵決策結論：</strong>Webb Corporation 應果斷選擇<strong>方案 A（電匯 Wire Transfer）</strong>！雖然電匯單筆手續費貴了 $\$13.50$，但每區每日歸集金額高達 $\$193,000$，ACH 延遲 1 天造成的單筆利息損失高達 <strong>$\$26.44$</strong>（全公司每日 $\$105.75$）。採用電匯每年淨省 <strong>$\$18,890$</strong>；扣除電匯歸集費後，鎖箱系統每年仍為公司創造高達 <strong>$\$114,660$</strong> 的淨利息盈餘（永續現值達 $\$2,293,200$）！
+  </div>
+
+  <h2 class="question-title">問題四解析：單筆轉帳金額無差異點（$T^*$）與利率翻轉點分析</h2>
+  <div class="formula-box">
+    令電匯單筆成本等於 ACH 單筆綜合成本：
+    $$\text{Wire Fee} = \text{ACH Fee} + T^* \times i \times 1\text{ 天} \implies T^* = \frac{\text{Wire Fee} - \text{ACH Fee}}{i} = \frac{\$14.00 - \$0.50}{0.05 / 365} = \frac{\$4,927.50}{0.05} = \mathbf{\$98,550 \text{ 美元}}$$
+    • <strong>決策準則：</strong>單筆轉帳額 $T > \$98,550$ 採<strong>電匯（Wire）</strong>；$T < \$98,550$ 採<strong>自動清算（ACH）</strong>。<br>
+    • <strong>延伸臨界利率 $r^*$：</strong>在現行 $T = \$193,000$ 下，反解通道翻轉利率 $r^* = \frac{\$13.50 \times 365}{\$193,000} = \mathbf{2.553\%}$。若未來聯準會降息至 $2.0\%$（$T^*$ 飆升至 $\$246,375$），Webb 應立即切換為 ACH（年省 $\$4,270$）！
+  </div>
+
+  <h2 class="question-title">問題五解析：偏遠銀行延遲付款（Remote Disbursement）之倫理與法規剖析</h2>
+  <ol>
+    <li><strong>破壞供應鏈信任與隱性報價反噬：</strong>刻意將應付帳款支票設於阿拉斯加等偏遠小鎮銀行拖延清算，等同剝奪供應商資金。一旦供應商察覺並將報價微幅上調 $0.5\%$，對年採購 $1.8$ 億美元的企業而言將增加 $\$900,000$ 採購成本，遠大於拖延 2 天所賺之 $\$49,315$ 利息（得不償失達 18 倍）！</li>
+    <li><strong>法規與科技防堵（Check 21 Act, 2004）：</strong>美國《21 世紀支票清算法案》賦予電子影像「替代支票（Substitute Check）」同等法律效力，徹底終結紙本支票航空運送與偏遠地理浮差套利空間。</li>
+    <li><strong>現代 ESG 與即時支付轉型（FedNow / Same-Day ACH）：</strong>現代司庫應以「加速自身收款效率、嚴守合約到期日準時電子付款」為核心正道，進一步導入 Same-Day ACH 或 FedNow 實現零浮差與供應鏈雙贏。</li>
+  </ol>
+
+  <div class="doc-footer">
+    Webb Corporation (WC) 財務個案解析講義網頁版 ｜ 商管碩士在職專班 領導與管理課程 ｜ 2026年12月
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Howlett Industries (HI) 信用政策評估與應收帳款管理｜哈佛商學院互動式決策平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#F0F4F9', 100: '#E1E9F2', 200: '#B8CBE0', 500: '#1B365D', 600: '#142947', 700: '#0E1D33', 900: '#060D17' },
+            accent: { 500: '#C07D2B', 600: '#A4661F' }
+          },
+          fontFamily: { sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>body { font-family: 'Noto Sans TC', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-50 bg-brand-500 text-white shadow-lg border-b border-brand-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-accent-500 flex items-center justify-center font-bold text-white text-lg shadow">HI</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">Howlett Industries</h1>
+          <p class="text-xs text-brand-200 hidden sm:block">信用政策評估、邊際增量 NPV 與經濟衰退壞帳壓力測試｜互動模擬模型</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="index.html" class="px-3 py-1.5 text-xs font-semibold rounded bg-white/10 hover:bg-white/20 transition">回主頁</a>
+        <a href="個案六解析.html" class="px-3 py-1.5 text-xs font-semibold rounded bg-white/10 hover:bg-white/20 transition hidden md:inline-block">個案解析</a>
+        <button onclick="applyPreset('base')" class="px-3 py-1.5 text-xs font-semibold rounded bg-amber-500 hover:bg-amber-600 text-white transition">重置基準參數</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Scenario Preset Bar -->
+    <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm font-bold text-brand-500">⚡ 快速切換教學情境（即時聯動四大方案損益、永續 NPV 與雙重壞帳臨界線）：</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="applyPreset('base')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white transition">基準情境 (方案三 3.2%)</button>
+        <button onclick="applyPreset('mild')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition">問題四：輕度衰退 (壞帳 4.5%)</button>
+        <button onclick="applyPreset('severe')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition">問題四：重度衰退 (壞帳 5.0%)</button>
+        <button onclick="applyPreset('breakeven')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">虧損臨界點 (壞帳 6.44%)</button>
+        <button onclick="applyPreset('stagflation')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">停滯性通膨 (成本78%+R=10%)</button>
+      </div>
+    </div>
+
+    <!-- KPI Summary Row -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">當前最優信用政策冠軍</div>
+        <div id="kpi-winner" class="text-2xl font-black text-emerald-600 mt-2">備選方案三 (Opt 3)</div>
+        <div class="text-xs text-slate-500 mt-1">冠軍年度營業淨利：<span id="kpi-win-profit" class="font-mono font-bold text-slate-700">$38,204,274</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">方案三年度增量淨利 (ΔProfit)</div>
+        <div id="kpi-opt3-dp" class="text-2xl font-black text-brand-500 mt-2">+$4,793,315</div>
+        <div class="text-xs text-slate-500 mt-1">領先/(落後) 方案二：<span id="kpi-vs-opt2" class="font-mono font-bold text-emerald-600">+$1,465,781</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">方案三永續轉換淨現值 (NPV)</div>
+        <div id="kpi-opt3-npv" class="text-2xl font-black text-blue-600 mt-2">+$59,916,438</div>
+        <div class="text-xs text-slate-500 mt-1">方案二永續 NPV：<span id="kpi-opt2-npv" class="font-mono font-bold text-slate-700">+$41,594,178</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">方案三雙重壞帳警戒線</div>
+        <div id="kpi-be-bd" class="text-2xl font-black text-amber-600 mt-2">6.44%</div>
+        <div class="text-xs text-slate-500 mt-1">切換退守方案二臨界：<span id="kpi-sw-bd" class="font-mono font-bold text-rose-600">4.19%</span></div>
+      </div>
+    </div>
+
+    <!-- Sliders + Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Left: Parameter Sliders -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-brand-500">決策參數即時調整控制器</h2>
+          <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">可拉動滑桿</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-bd3" class="text-slate-700">方案三預期壞帳損失率 (d₃)</label>
+            <span id="lbl-bd3" class="font-mono font-bold text-rose-700">3.20%</span>
+          </div>
+          <input id="in-bd3" type="range" min="1.5" max="8.0" step="0.05" value="3.20" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>1.5%</span><span>3.2% / 4.19% / 6.44%</span><span>8.0%</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-v" class="text-slate-700">變動生產成本率 (v)</label>
+            <span id="lbl-v" class="font-mono font-bold text-brand-500">70.0% (毛利率 30.0%)</span>
+          </div>
+          <input id="in-v" type="range" min="55" max="85" step="0.5" value="70.0" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>55%</span><span>70% (基準)</span><span>85% (高通膨)</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-r" class="text-slate-700">應收帳款資金機會成本 (R)</label>
+            <span id="lbl-r" class="font-mono font-bold text-emerald-700">8.00%</span>
+          </div>
+          <input id="in-r" type="range" min="4.0" max="16.0" step="0.5" value="8.0" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>4.0%</span><span>8.0% (基準)</span><span>16.0%</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-s3" class="text-slate-700">方案三預期年銷售額 (S₃)</label>
+            <span id="lbl-s3" class="font-mono font-bold text-brand-500">$148,000,000</span>
+          </div>
+          <input id="in-s3" type="range" min="130000000" max="170000000" step="1000000" value="148000000" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-dso45" class="text-slate-700">Net 45 方案實際收款期 (DSO)</label>
+            <span id="lbl-dso45" class="font-mono font-bold text-brand-500">45 天</span>
+          </div>
+          <input id="in-dso45" type="range" min="35" max="75" step="1" value="45" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>35天 (現金折扣)</span><span>45天</span><span>75天 (拖欠惡化)</span></div>
+        </div>
+
+        <div class="bg-brand-50 border-l-4 border-brand-500 p-4 rounded text-xs text-slate-600 space-y-1.5">
+          <div class="font-bold text-brand-500">💡 課堂試驗觀察重點：</div>
+          <div>• 將方案三壞帳率拖過 <strong>4.19%</strong>（如 4.5%），觀察它雖然仍勝現行政策，但冠軍已立刻切換為<strong>方案二（Net 45 + 嚴格審查）</strong>！</div>
+          <div>• 點擊「停滯性通膨」，觀察毛利率壓縮至 22% 時，方案三安全邊際如何急劇崩塌！</div>
+        </div>
+      </div>
+
+      <!-- Right 2 Columns: Dual Charts -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-800">方案三壞帳率壓力測試曲線（vs. 方案二 &amp; 現行政策基準線）</h3>
+            <span class="text-xs text-slate-500 font-mono">Operating Profit vs. Bad Debt Rate</span>
+          </div>
+          <div class="h-64"><canvas id="stressChart"></canvas></div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-800">三大備選方案：年度增量淨利 (ΔProfit) ＆ 永續轉換 NPV 對比</h3>
+            <span class="text-xs text-slate-500 font-mono">Incremental Profit &amp; Perpetuity NPV ($M)</span>
+          </div>
+          <div class="h-56"><canvas id="npvChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Tables -->
+    <div class="grid grid-cols-1 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-base font-bold text-brand-500 mb-4">表一：四大信用政策核心財務指標全景試算表（即時連動）</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200">
+            <thead class="bg-brand-500 text-white font-bold">
+              <tr>
+                <th class="px-3 py-2.5 text-left">核心財務指標</th>
+                <th class="px-3 py-2.5 text-right">現行政策 (Current)</th>
+                <th class="px-3 py-2.5 text-right">方案一 (Opt 1)</th>
+                <th class="px-3 py-2.5 text-right">方案二 (Opt 2)</th>
+                <th class="px-3 py-2.5 text-right">方案三 (Opt 3)</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-metrics" class="divide-y divide-slate-100 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-base font-bold text-brand-500 mb-4">表二：邊際增量損益分析（Incremental Analysis）與永續 NPV 評估表</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200">
+            <thead class="bg-slate-800 text-white font-bold">
+              <tr>
+                <th class="px-3 py-2.5 text-left">邊際增量項目 (相較現行)</th>
+                <th class="px-3 py-2.5 text-right">方案一 (放寬審查)</th>
+                <th class="px-3 py-2.5 text-right">方案二 (延至45天)</th>
+                <th class="px-3 py-2.5 text-right">方案三 (雙管齊下)</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-inc" class="divide-y divide-slate-100 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-auto">
+    Howlett Industries (HI) 互動式信用政策與應收帳款決策模型 ｜ 商管碩士在職專班 領導與管理課程 ｜ © 2026
+  </footer>
+
+  <script>
+    const DAYS = 365;
+    let stressChart = null, npvChart = null;
+
+    function fmt(v, showSign = false) {
+      const s = '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+      if (v < -0.5) return '-' + s;
+      if (v > 0.5 && showSign) return '+' + s;
+      return s;
+    }
+
+    function applyPreset(mode) {
+      if (mode === 'base') setInputs(3.20, 70.0, 8.0, 148000000, 45);
+      else if (mode === 'mild') setInputs(4.50, 70.0, 8.0, 148000000, 45);
+      else if (mode === 'severe') setInputs(5.00, 70.0, 8.0, 148000000, 45);
+      else if (mode === 'breakeven') setInputs(6.44, 70.0, 8.0, 148000000, 45);
+      else if (mode === 'stagflation') setInputs(4.50, 78.0, 10.0, 148000000, 45);
+      recalc();
+    }
+
+    function setInputs(bd3, v, r, s3, dso45) {
+      document.getElementById('in-bd3').value = bd3;
+      document.getElementById('in-v').value = v;
+      document.getElementById('in-r').value = r;
+      document.getElementById('in-s3').value = s3;
+      document.getElementById('in-dso45').value = dso45;
+    }
+
+    function calcPlan(name, sales, dso, bdRate, v, R) {
+      const vc = sales * v;
+      const gm = sales * (1 - v);
+      const ar = sales * (dso / DAYS);
+      const carry = ar * R;
+      const bd = sales * bdRate;
+      const totalCreditCost = carry + bd;
+      const profit = gm - totalCreditCost;
+      return { name, sales, dso, bdRate, vc, gm, ar, carry, bd, totalCreditCost, profit };
+    }
+
+    function recalc() {
+      const bd3 = parseFloat(document.getElementById('in-bd3').value) / 100;
+      const v = parseFloat(document.getElementById('in-v').value) / 100;
+      const R = parseFloat(document.getElementById('in-r').value) / 100;
+      const s3 = parseFloat(document.getElementById('in-s3').value);
+      const dso45 = parseFloat(document.getElementById('in-dso45').value);
+
+      document.getElementById('lbl-bd3').innerText = (bd3 * 100).toFixed(2) + '%';
+      document.getElementById('lbl-v').innerText = `${(v*100).toFixed(1)}% (毛利率 ${((1-v)*100).toFixed(1)}%)`;
+      document.getElementById('lbl-r').innerText = (R * 100).toFixed(2) + '%';
+      document.getElementById('lbl-s3').innerText = fmt(s3);
+      document.getElementById('lbl-dso45').innerText = dso45 + ' 天';
+
+      const cur = calcPlan('現行政策 (Current)', 120000000, 30, 0.015, v, R);
+      const o1  = calcPlan('備選方案一 (Opt 1)', 132000000, 30, 0.025, v, R);
+      const o2  = calcPlan('備選方案二 (Opt 2)', 135000000, dso45, 0.018, v, R);
+      const o3  = calcPlan('備選方案三 (Opt 3)', s3, dso45, bd3, v, R);
+
+      const plans = [cur, o1, o2, o3];
+      const winner = plans.reduce((best, p) => p.profit > best.profit ? p : best, cur);
+
+      const dp1 = o1.profit - cur.profit, npv1 = dp1 / R;
+      const dp2 = o2.profit - cur.profit, npv2 = dp2 / R;
+      const dp3 = o3.profit - cur.profit, npv3 = dp3 / R;
+
+      // Critical bad debt rates for Opt 3
+      const beBd = (o3.gm - o3.carry - cur.profit) / o3.sales;
+      const swBd = (o3.gm - o3.carry - o2.profit) / o3.sales;
+
+      const winEl = document.getElementById('kpi-winner');
+      winEl.innerText = winner.name;
+      winEl.className = 'text-2xl font-black mt-2 ' + (winner === o3 ? 'text-emerald-600' : winner === o2 ? 'text-amber-600' : 'text-rose-600');
+      document.getElementById('kpi-win-profit').innerText = fmt(winner.profit);
+
+      const dpEl = document.getElementById('kpi-opt3-dp');
+      dpEl.innerText = fmt(dp3, true);
+      dpEl.className = 'text-2xl font-black mt-2 ' + (dp3 >= 0 ? 'text-brand-500' : 'text-rose-600');
+      const diff2 = o3.profit - o2.profit;
+      const vs2El = document.getElementById('kpi-vs-opt2');
+      vs2El.innerText = fmt(diff2, true);
+      vs2El.className = 'font-mono font-bold ' + (diff2 >= 0 ? 'text-emerald-600' : 'text-rose-600');
+
+      document.getElementById('kpi-opt3-npv').innerText = fmt(npv3, true);
+      document.getElementById('kpi-opt2-npv').innerText = fmt(npv2, true);
+      document.getElementById('kpi-be-bd').innerText = (beBd * 100).toFixed(2) + '%';
+      document.getElementById('kpi-sw-bd').innerText = (swBd * 100).toFixed(2) + '%';
+
+      document.getElementById('tbl-metrics').innerHTML = `
+        <tr><td class="px-3 py-2 font-sans">平均收款期 (DSO) / 壞帳率</td><td class="px-3 py-2 text-right">30天 / 1.50%</td><td class="px-3 py-2 text-right">30天 / 2.50%</td><td class="px-3 py-2 text-right">${dso45}天 / 1.80%</td><td class="px-3 py-2 text-right">${dso45}天 / ${(bd3*100).toFixed(2)}%</td></tr>
+        <tr class="bg-slate-50"><td class="px-3 py-2 font-sans">預期年銷售額 (Sales)</td><td class="px-3 py-2 text-right">${fmt(cur.sales)}</td><td class="px-3 py-2 text-right">${fmt(o1.sales)}</td><td class="px-3 py-2 text-right">${fmt(o2.sales)}</td><td class="px-3 py-2 text-right font-bold">${fmt(o3.sales)}</td></tr>
+        <tr><td class="px-3 py-2 font-sans">變動生產成本 (${(v*100).toFixed(1)}%)</td><td class="px-3 py-2 text-right">${fmt(cur.vc)}</td><td class="px-3 py-2 text-right">${fmt(o1.vc)}</td><td class="px-3 py-2 text-right">${fmt(o2.vc)}</td><td class="px-3 py-2 text-right">${fmt(o3.vc)}</td></tr>
+        <tr class="bg-slate-50 font-bold"><td class="px-3 py-2 font-sans">邊際貢獻毛利 (${((1-v)*100).toFixed(1)}%)</td><td class="px-3 py-2 text-right">${fmt(cur.gm)}</td><td class="px-3 py-2 text-right">${fmt(o1.gm)}</td><td class="px-3 py-2 text-right">${fmt(o2.gm)}</td><td class="px-3 py-2 text-right text-brand-600">${fmt(o3.gm)}</td></tr>
+        <tr><td class="px-3 py-2 font-sans">平均應收帳款餘額 (A/R)</td><td class="px-3 py-2 text-right">${fmt(cur.ar)}</td><td class="px-3 py-2 text-right">${fmt(o1.ar)}</td><td class="px-3 py-2 text-right">${fmt(o2.ar)}</td><td class="px-3 py-2 text-right">${fmt(o3.ar)}</td></tr>
+        <tr class="bg-slate-50"><td class="px-3 py-2 font-sans">應收帳款資金成本 (${(R*100).toFixed(1)}%)</td><td class="px-3 py-2 text-right">${fmt(cur.carry)}</td><td class="px-3 py-2 text-right">${fmt(o1.carry)}</td><td class="px-3 py-2 text-right">${fmt(o2.carry)}</td><td class="px-3 py-2 text-right">${fmt(o3.carry)}</td></tr>
+        <tr><td class="px-3 py-2 font-sans">預期壞帳損失總額</td><td class="px-3 py-2 text-right">${fmt(cur.bd)}</td><td class="px-3 py-2 text-right">${fmt(o1.bd)}</td><td class="px-3 py-2 text-right">${fmt(o2.bd)}</td><td class="px-3 py-2 text-right text-rose-700">${fmt(o3.bd)}</td></tr>
+        <tr class="bg-emerald-50/90 font-bold"><td class="px-3 py-2.5 font-sans text-emerald-900">【年度營業淨利潤】</td><td class="px-3 py-2.5 text-right">${fmt(cur.profit)}</td><td class="px-3 py-2.5 text-right">${fmt(o1.profit)}</td><td class="px-3 py-2.5 text-right ${winner===o2?'text-emerald-700 text-base':''}">${fmt(o2.profit)}</td><td class="px-3 py-2.5 text-right ${winner===o3?'text-emerald-700 text-base':''}">${fmt(o3.profit)}</td></tr>
+      `;
+
+      document.getElementById('tbl-inc').innerHTML = `
+        <tr><td class="px-3 py-2 font-sans">增量邊際貢獻毛利 (ΔGM)</td><td class="px-3 py-2 text-right text-emerald-700">${fmt(o1.gm-cur.gm, true)}</td><td class="px-3 py-2 text-right text-emerald-700">${fmt(o2.gm-cur.gm, true)}</td><td class="px-3 py-2 text-right text-emerald-700 font-bold">${fmt(o3.gm-cur.gm, true)}</td></tr>
+        <tr class="bg-slate-50"><td class="px-3 py-2 font-sans">增量壞帳損失支出 (ΔBad Debt)</td><td class="px-3 py-2 text-right text-rose-600">${fmt(o1.bd-cur.bd, true)}</td><td class="px-3 py-2 text-right text-rose-600">${fmt(o2.bd-cur.bd, true)}</td><td class="px-3 py-2 text-right text-rose-600 font-bold">${fmt(o3.bd-cur.bd, true)}</td></tr>
+        <tr><td class="px-3 py-2 font-sans">增量應收帳款資金成本 (ΔCarrying)</td><td class="px-3 py-2 text-right">${fmt(o1.carry-cur.carry, true)}</td><td class="px-3 py-2 text-right">${fmt(o2.carry-cur.carry, true)}</td><td class="px-3 py-2 text-right">${fmt(o3.carry-cur.carry, true)}</td></tr>
+        <tr class="bg-amber-50/80 font-bold"><td class="px-3 py-2.5 font-sans text-amber-900">【年度增量淨營業利潤 (ΔProfit)】</td><td class="px-3 py-2.5 text-right">${fmt(dp1, true)}</td><td class="px-3 py-2.5 text-right">${fmt(dp2, true)}</td><td class="px-3 py-2.5 text-right ${dp3>=0?'text-emerald-700':'text-rose-700'}">${fmt(dp3, true)}</td></tr>
+        <tr class="bg-blue-50/80 font-bold"><td class="px-3 py-2.5 font-sans text-brand-700">【永續轉換淨現值 (NPV = ΔProfit / R)】</td><td class="px-3 py-2.5 text-right">${fmt(npv1, true)}</td><td class="px-3 py-2.5 text-right">${fmt(npv2, true)}</td><td class="px-3 py-2.5 text-right ${npv3>=0?'text-blue-700 text-base':'text-rose-700'}">${fmt(npv3, true)}</td></tr>
+      `;
+
+      updateCharts(cur, o1, o2, o3, dp1, dp2, dp3, npv1, npv2, npv3);
+    }
+
+    function updateCharts(cur, o1, o2, o3, dp1, dp2, dp3, npv1, npv2, npv3) {
+      const rates = [1.5, 2.5, 3.2, 4.19, 4.5, 5.0, 6.0, 6.44, 7.5];
+      const labels = rates.map(x => x.toFixed(2) + '%');
+      const opt3Curve = rates.map(x => +((o3.gm - o3.carry - o3.sales * (x / 100)) / 1e6).toFixed(2));
+      const opt2Line = rates.map(() => +(o2.profit / 1e6).toFixed(2));
+      const curLine  = rates.map(() => +(cur.profit / 1e6).toFixed(2));
+
+      if (stressChart) stressChart.destroy();
+      stressChart = new Chart(document.getElementById('stressChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: '方案三營業淨利 ($M)', data: opt3Curve, borderColor: '#1B365D', backgroundColor: 'rgba(27,54,93,0.1)', borderWidth: 3, fill: true, tension: 0.1 },
+            { label: '方案二基準線 ($M)', data: opt2Line, borderColor: '#059669', borderWidth: 2, borderDash: [6, 4], pointRadius: 0 },
+            { label: '現行政策損益兩平線 ($M)', data: curLine, borderColor: '#DC2626', borderWidth: 2, borderDash: [3, 3], pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            y: { title: { display: true, text: '年度營業淨利潤 ($M USD)' } },
+            x: { title: { display: true, text: '方案三實際壞帳損失率 (%)' } }
+          }
+        }
+      });
+
+      if (npvChart) npvChart.destroy();
+      npvChart = new Chart(document.getElementById('npvChart'), {
+        type: 'bar',
+        data: {
+          labels: ['方案一 (放寬審查)', '方案二 (延長45天)', '方案三 (雙管齊下)'],
+          datasets: [
+            { label: '年度增量淨利 ΔProfit ($M)', data: [+(dp1/1e6).toFixed(2), +(dp2/1e6).toFixed(2), +(dp3/1e6).toFixed(2)], backgroundColor: '#D97706', borderRadius: 6 },
+            { label: '永續轉換 NPV ($M)', data: [+(npv1/1e6).toFixed(2), +(npv2/1e6).toFixed(2), +(npv3/1e6).toFixed(2)], backgroundColor: '#1B365D', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: { y: { title: { display: true, text: '百萬美元 ($M USD)' } } }
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', recalc);
+  </script>
+</body>
+</html>

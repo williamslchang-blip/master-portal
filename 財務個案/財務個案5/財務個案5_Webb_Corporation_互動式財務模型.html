@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webb Corporation (WC) 現金管理與集中銀行｜哈佛商學院互動式決策平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F0F4F9', 100: '#E1E9F2', 200: '#B8CBE0',
+              500: '#1B365D', 600: '#142947', 700: '#0E1D33', 900: '#060D17',
+            },
+            accent: { 500: '#C07D2B', 600: '#A4661F' }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>body { font-family: 'Noto Sans TC', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-50 bg-brand-500 text-white shadow-lg border-b border-brand-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-accent-500 flex items-center justify-center font-bold text-white text-lg shadow">WC</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">Webb Corporation</h1>
+          <p class="text-xs text-brand-200 hidden sm:block">收款浮差管理、區域鎖箱系統與 Wire vs. ACH 無差異點｜互動模擬模型</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="index.html" class="px-3 py-1.5 text-xs font-semibold rounded bg-white/10 hover:bg-white/20 transition">回主頁</a>
+        <a href="個案五解析.html" class="px-3 py-1.5 text-xs font-semibold rounded bg-white/10 hover:bg-white/20 transition hidden md:inline-block">個案解析</a>
+        <button onclick="applyPreset('base')" class="px-3 py-1.5 text-xs font-semibold rounded bg-amber-500 hover:bg-amber-600 text-white transition">重置基準參數</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Scenario Preset Bar -->
+    <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm font-bold text-brand-500">⚡ 快速切換教學情境（即時聯動浮差釋放、無差異曲線與最佳通道判定）：</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="applyPreset('base')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white transition">基準情境 (r=5.0%, $193k)</button>
+        <button onclick="applyPreset('ratecut')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">聯準會降息翻轉 (r=2.0% → ACH勝)</button>
+        <button onclick="applyPreset('ratehike')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">高息緊縮環境 (r=7.0%)</button>
+        <button onclick="applyPreset('small')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition">中小區域分行 ($70k/區)</button>
+        <button onclick="applyPreset('sameday')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">Same-Day ACH 升級 (0天延遲)</button>
+      </div>
+    </div>
+
+    <!-- KPI Summary Row -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">鎖箱永久釋放可用現金</div>
+        <div id="kpi-released" class="text-2xl font-black text-brand-500 mt-2">$2,702,000</div>
+        <div class="text-xs text-slate-500 mt-1">現行凍結 <span id="kpi-old-float" class="font-mono font-bold text-rose-600">$4,632,000</span> → <span id="kpi-new-float" class="font-mono font-bold text-emerald-600">$1,930,000</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">鎖箱年化利息增量收益</div>
+        <div id="kpi-int-gain" class="text-2xl font-black text-emerald-600 mt-2">+$135,100</div>
+        <div class="text-xs text-slate-500 mt-1">扣除最佳歸集費淨益：<span id="kpi-net-sys" class="font-mono font-bold text-slate-700">+$114,660 / 年</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">最佳資金歸集通道決策</div>
+        <div id="kpi-winner" class="text-2xl font-black text-blue-600 mt-2">電匯 (Wire)</div>
+        <div class="text-xs text-slate-500 mt-1">較次佳通道每年淨省：<span id="kpi-saving" class="font-mono font-bold text-emerald-600">$18,890 / 年</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">無差異轉帳金額 (T*)</div>
+        <div id="kpi-tstar" class="text-2xl font-black text-amber-600 mt-2">$98,550</div>
+        <div class="text-xs text-slate-500 mt-1">通道翻轉臨界利率 r*：<span id="kpi-rstar" class="font-mono font-bold text-brand-500">2.55%</span></div>
+      </div>
+    </div>
+
+    <!-- Sliders + Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Left: Parameter Sliders -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-brand-500">決策參數即時調整控制器</h2>
+          <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">可拉動滑桿</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-rec" class="text-slate-700">每區每日平均收款額 (T)</label>
+            <span id="lbl-rec" class="font-mono font-bold text-brand-500">$193,000</span>
+          </div>
+          <input id="in-rec" type="range" min="30000" max="350000" step="1000" value="193000" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>$30k</span><span>$98.5k (T*) / $193k</span><span>$350k</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-rate" class="text-slate-700">短期國庫券年化利率 (r)</label>
+            <span id="lbl-rate" class="font-mono font-bold text-emerald-700">5.00% (日息 0.0137%)</span>
+          </div>
+          <input id="in-rate" type="range" min="0.5" max="10.0" step="0.1" value="5.0" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>0.5%</span><span>2.55% (翻轉) / 5.0%</span><span>10.0%</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-newfloat" class="text-slate-700">鎖箱系統目標浮差天數</label>
+            <span id="lbl-newfloat" class="font-mono font-bold text-brand-500">2.5 天 (縮短 3.5 天)</span>
+          </div>
+          <input id="in-newfloat" type="range" min="0.5" max="5.5" step="0.5" value="2.5" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>0.5天 (極速)</span><span>2.5天 (基準)</span><span>5.5天</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-wire" class="text-slate-700">電匯單筆手續費 (Wire Fee)</label>
+            <span id="lbl-wire" class="font-mono font-bold text-brand-500">$14.00</span>
+          </div>
+          <input id="in-wire" type="range" min="4" max="30" step="0.5" value="14.0" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-ach" class="text-slate-700">ACH 單筆手續費 (ACH Fee)</label>
+            <span id="lbl-ach" class="font-mono font-bold text-brand-500">$0.50</span>
+          </div>
+          <input id="in-ach" type="range" min="0.1" max="5.0" step="0.1" value="0.5" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="in-achdelay" class="text-slate-700">ACH 清算延遲天數 (Δt)</label>
+            <span id="lbl-achdelay" class="font-mono font-bold text-rose-700">1.0 天</span>
+          </div>
+          <input id="in-achdelay" type="range" min="0" max="3" step="0.5" value="1.0" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer accent-brand-500" oninput="recalc()">
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5"><span>0天 (Same-Day)</span><span>1.0天 (傳統ACH)</span><span>3.0天</span></div>
+        </div>
+
+        <div class="bg-brand-50 border-l-4 border-brand-500 p-4 rounded text-xs text-slate-600 space-y-1.5">
+          <div class="font-bold text-brand-500">💡 課堂試驗觀察重點：</div>
+          <div>• 點擊「聯準會降息翻轉」，觀察當利率跌破 <strong>2.55%</strong> 至 2.0% 時，無差異點 T* 飆升至 <strong>$246,375</strong>，最佳通道瞬間翻轉為 <strong>ACH</strong>！</div>
+          <div>• 點擊「Same-Day ACH 升級」，觀察延遲歸零後如何同時擊敗傳統電匯與隔日 ACH！</div>
+        </div>
+      </div>
+
+      <!-- Right 2 Columns: Dual Charts -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-800">Wire vs. ACH 單筆綜合總成本交叉曲線（無差異點 T* 視覺化）</h3>
+            <span class="text-xs text-slate-500 font-mono">Indifference Curve ($/Transfer)</span>
+          </div>
+          <div class="h-64"><canvas id="indiffChart"></canvas></div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-800">現行單一總部 vs. 區域鎖箱：凍結浮差規模與年化效益對比</h3>
+            <span class="text-xs text-slate-500 font-mono">Collection Float &amp; Annual Cost (USD)</span>
+          </div>
+          <div class="h-56"><canvas id="floatChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Tables -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-base font-bold text-brand-500 mb-4">表一：收款浮差診斷與區域鎖箱釋放效益表（4 區域合計）</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200">
+            <thead class="bg-brand-500 text-white font-bold">
+              <tr>
+                <th class="px-3 py-2.5 text-left">評估指標</th>
+                <th class="px-3 py-2.5 text-right">現行系統 (6天)</th>
+                <th class="px-3 py-2.5 text-right">鎖箱系統</th>
+                <th class="px-3 py-2.5 text-right">改革效益</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-float" class="divide-y divide-slate-100 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-base font-bold text-brand-500 mb-4">表二：集中銀行資金歸集成本對照表（Wire vs. ACH，1,460 筆/年）</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs sm:text-sm divide-y divide-slate-200 border border-slate-200">
+            <thead class="bg-slate-800 text-white font-bold">
+              <tr>
+                <th class="px-3 py-2.5 text-left">歸集成本項目</th>
+                <th class="px-3 py-2.5 text-right">方案 A：電匯</th>
+                <th class="px-3 py-2.5 text-right">方案 B：ACH</th>
+                <th class="px-3 py-2.5 text-right">差異 (Wire−ACH)</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-channel" class="divide-y divide-slate-100 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-auto">
+    Webb Corporation (WC) 互動式現金管理與集中銀行決策模型 ｜ 商管碩士在職專班 領導與管理課程 ｜ © 2026
+  </footer>
+
+  <script>
+    const CENTERS = 4;
+    const DAYS = 365;
+    const OLD_FLOAT = 6.0;
+    let indiffChart = null;
+    let floatChart = null;
+
+    function fmt(v, dec = 0, showSign = false) {
+      const absStr = '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      if (v < -0.0001) return '-' + absStr;
+      if (v > 0.0001 && showSign) return '+' + absStr;
+      return absStr;
+    }
+
+    function applyPreset(mode) {
+      if (mode === 'base') setInputs(193000, 5.0, 2.5, 14.0, 0.5, 1.0);
+      else if (mode === 'ratecut') setInputs(193000, 2.0, 2.5, 14.0, 0.5, 1.0);
+      else if (mode === 'ratehike') setInputs(193000, 7.0, 2.5, 14.0, 0.5, 1.0);
+      else if (mode === 'small') setInputs(70000, 5.0, 2.5, 14.0, 0.5, 1.0);
+      else if (mode === 'sameday') setInputs(193000, 5.0, 2.5, 14.0, 1.5, 0.0);
+      recalc();
+    }
+
+    function setInputs(rec, rate, newF, wire, ach, delay) {
+      document.getElementById('in-rec').value = rec;
+      document.getElementById('in-rate').value = rate;
+      document.getElementById('in-newfloat').value = newF;
+      document.getElementById('in-wire').value = wire;
+      document.getElementById('in-ach').value = ach;
+      document.getElementById('in-achdelay').value = delay;
+    }
+
+    function recalc() {
+      const rec = parseFloat(document.getElementById('in-rec').value);
+      const r = parseFloat(document.getElementById('in-rate').value) / 100;
+      const newFloat = parseFloat(document.getElementById('in-newfloat').value);
+      const feeWire = parseFloat(document.getElementById('in-wire').value);
+      const feeAch = parseFloat(document.getElementById('in-ach').value);
+      const delayAch = parseFloat(document.getElementById('in-achdelay').value);
+
+      const iDaily = r / DAYS;
+      const totalDaily = rec * CENTERS;
+      const deltaDays = OLD_FLOAT - newFloat;
+      const oldFloatAmt = totalDaily * OLD_FLOAT;
+      const newFloatAmt = totalDaily * newFloat;
+      const releasedCash = totalDaily * deltaDays;
+      const oldIntLoss = oldFloatAmt * r;
+      const newIntLoss = newFloatAmt * r;
+      const intGain = releasedCash * r;
+
+      const totalTx = CENTERS * DAYS;
+      const wireFeeAnn = feeWire * totalTx;
+      const wireIntAnn = 0;
+      const wireTotalAnn = wireFeeAnn + wireIntAnn;
+
+      const achFeeAnn = feeAch * totalTx;
+      const achIntPerTx = rec * iDaily * delayAch;
+      const achIntAnn = achIntPerTx * totalTx;
+      const achTotalAnn = achFeeAnn + achIntAnn;
+
+      const wireWins = wireTotalAnn < achTotalAnn;
+      const bestCost = Math.min(wireTotalAnn, achTotalAnn);
+      const saving = Math.abs(achTotalAnn - wireTotalAnn);
+      const netSysGain = intGain - bestCost;
+
+      const dFee = feeWire - feeAch;
+      const tStar = (delayAch > 0 && iDaily > 0 && dFee > 0) ? (dFee / (iDaily * delayAch)) : Infinity;
+      const rStar = (delayAch > 0 && rec > 0 && dFee > 0) ? ((dFee * DAYS) / (rec * delayAch)) : Infinity;
+
+      // Update labels
+      document.getElementById('lbl-rec').innerText = fmt(rec);
+      document.getElementById('lbl-rate').innerText = `${(r*100).toFixed(2)}% (日息 ${(iDaily*100).toFixed(4)}%)`;
+      document.getElementById('lbl-newfloat').innerText = `${newFloat.toFixed(1)} 天 (縮短 ${deltaDays.toFixed(1)} 天)`;
+      document.getElementById('lbl-wire').innerText = fmt(feeWire, 2);
+      document.getElementById('lbl-ach').innerText = fmt(feeAch, 2);
+      document.getElementById('lbl-achdelay').innerText = `${delayAch.toFixed(1)} 天`;
+
+      // Update KPIs
+      document.getElementById('kpi-released').innerText = fmt(releasedCash);
+      document.getElementById('kpi-old-float').innerText = fmt(oldFloatAmt);
+      document.getElementById('kpi-new-float').innerText = fmt(newFloatAmt);
+      document.getElementById('kpi-int-gain').innerText = fmt(intGain, 0, true);
+      document.getElementById('kpi-net-sys').innerText = fmt(netSysGain, 0, true) + ' / 年';
+
+      const winEl = document.getElementById('kpi-winner');
+      winEl.innerText = wireWins ? '方案 A：電匯 (Wire)' : '方案 B：自動清算 (ACH)';
+      winEl.className = 'text-2xl font-black mt-2 ' + (wireWins ? 'text-blue-600' : 'text-emerald-600');
+      document.getElementById('kpi-saving').innerText = fmt(saving) + ' / 年';
+
+      document.getElementById('kpi-tstar').innerText = isFinite(tStar) ? fmt(tStar) : '永遠選 ACH';
+      document.getElementById('kpi-rstar').innerText = isFinite(rStar) ? (rStar * 100).toFixed(2) + '%' : 'N/A (0延遲)';
+
+      // Table 1
+      document.getElementById('tbl-float').innerHTML = `
+        <tr><td class="px-3 py-2 font-sans">全公司每日總收款 (4區)</td><td class="px-3 py-2 text-right">${fmt(totalDaily)}</td><td class="px-3 py-2 text-right">${fmt(totalDaily)}</td><td class="px-3 py-2 text-right text-slate-400">$0</td></tr>
+        <tr class="bg-slate-50"><td class="px-3 py-2 font-sans">總收款浮差天數</td><td class="px-3 py-2 text-right">${OLD_FLOAT.toFixed(1)} 天</td><td class="px-3 py-2 text-right">${newFloat.toFixed(1)} 天</td><td class="px-3 py-2 text-right text-emerald-700 font-bold">-${deltaDays.toFixed(1)} 天</td></tr>
+        <tr class="bg-amber-50/70 font-bold"><td class="px-3 py-2 font-sans text-amber-900">在途凍結浮差金額</td><td class="px-3 py-2 text-right">${fmt(oldFloatAmt)}</td><td class="px-3 py-2 text-right">${fmt(newFloatAmt)}</td><td class="px-3 py-2 text-right text-emerald-700">釋放 ${fmt(releasedCash)}</td></tr>
+        <tr class="bg-emerald-50/80 font-bold"><td class="px-3 py-2 font-sans text-emerald-900">年度利息損失 / 新增收益</td><td class="px-3 py-2 text-right text-rose-700">${fmt(oldIntLoss)}</td><td class="px-3 py-2 text-right">${fmt(newIntLoss)}</td><td class="px-3 py-2 text-right text-emerald-700">${fmt(intGain, 0, true)}</td></tr>
+        <tr><td class="px-3 py-2 font-sans">扣除最佳歸集費後淨收益</td><td class="px-3 py-2 text-right">—</td><td class="px-3 py-2 text-right font-bold text-brand-600">${fmt(netSysGain, 0, true)}</td><td class="px-3 py-2 text-right font-bold text-brand-600">PV ${fmt(r>0?netSysGain/r:0)}</td></tr>
+      `;
+
+      // Table 2
+      document.getElementById('tbl-channel').innerHTML = `
+        <tr><td class="px-3 py-2 font-sans">單筆轉帳手續費</td><td class="px-3 py-2 text-right">${fmt(feeWire, 2)}</td><td class="px-3 py-2 text-right">${fmt(feeAch, 2)}</td><td class="px-3 py-2 text-right">${fmt(feeWire - feeAch, 2, true)}</td></tr>
+        <tr class="bg-slate-50"><td class="px-3 py-2 font-sans">單筆延遲利息機會成本</td><td class="px-3 py-2 text-right">$0.00</td><td class="px-3 py-2 text-right text-rose-600">${fmt(achIntPerTx, 2)}</td><td class="px-3 py-2 text-right text-emerald-700">${fmt(-achIntPerTx, 2, true)}</td></tr>
+        <tr><td class="px-3 py-2 font-sans">全年度轉帳手續費 (1,460筆)</td><td class="px-3 py-2 text-right">${fmt(wireFeeAnn)}</td><td class="px-3 py-2 text-right">${fmt(achFeeAnn)}</td><td class="px-3 py-2 text-right">${fmt(wireFeeAnn - achFeeAnn, 0, true)}</td></tr>
+        <tr class="bg-slate-50"><td class="px-3 py-2 font-sans">全年度延遲利息損失</td><td class="px-3 py-2 text-right">$0</td><td class="px-3 py-2 text-right text-rose-700 font-bold">${fmt(achIntAnn)}</td><td class="px-3 py-2 text-right text-emerald-700 font-bold">${fmt(-achIntAnn, 0, true)}</td></tr>
+        <tr class="${wireWins ? 'bg-blue-50/90' : 'bg-emerald-50/90'} font-bold"><td class="px-3 py-2 font-sans">【全年度歸集總成本】</td><td class="px-3 py-2 text-right ${wireWins ? 'text-blue-700' : ''}">${fmt(wireTotalAnn)}</td><td class="px-3 py-2 text-right ${!wireWins ? 'text-emerald-700' : ''}">${fmt(achTotalAnn)}</td><td class="px-3 py-2 text-right ${wireWins ? 'text-blue-700' : 'text-emerald-700'}">${wireWins ? 'Wire省 ' : 'ACH省 '}${fmt(saving)}</td></tr>
+      `;
+
+      updateCharts(rec, iDaily, feeWire, feeAch, delayAch, oldFloatAmt, newFloatAmt, releasedCash);
+    }
+
+    function updateCharts(rec, iDaily, feeWire, feeAch, delayAch, oldFloatAmt, newFloatAmt, releasedCash) {
+      const xs = [0, 50000, 100000, 150000, 193000, 250000, 300000, 350000];
+      const labels = xs.map(x => '$' + (x / 1000) + 'k');
+      const wireSeries = xs.map(() => feeWire);
+      const achSeries = xs.map(x => +(feeAch + x * iDaily * delayAch).toFixed(2));
+
+      if (indiffChart) indiffChart.destroy();
+      indiffChart = new Chart(document.getElementById('indiffChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: '電匯 Wire 單筆成本 ($)', data: wireSeries, borderColor: '#1B365D', backgroundColor: 'rgba(27,54,93,0.1)', borderWidth: 3, tension: 0, pointRadius: 3 },
+            { label: 'ACH 單筆綜合成本 (手續費+延遲息)', data: achSeries, borderColor: '#D97706', backgroundColor: 'rgba(217,119,6,0.12)', borderWidth: 3, tension: 0.1, fill: true, pointRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: '單筆總成本 (USD)' } },
+            x: { title: { display: true, text: '單筆區域轉帳金額 T (USD)' } }
+          }
+        }
+      });
+
+      if (floatChart) floatChart.destroy();
+      floatChart = new Chart(document.getElementById('floatChart'), {
+        type: 'bar',
+        data: {
+          labels: ['現行單一總部凍結浮差', '區域鎖箱剩餘浮差', '鎖箱永久釋放可用現金'],
+          datasets: [{
+            label: '資金規模 (USD)',
+            data: [oldFloatAmt, newFloatAmt, releasedCash],
+            backgroundColor: ['#DC2626', '#64748B', '#059669'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { callback: v => '$' + (v / 1e6).toFixed(1) + 'M' } } }
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', recalc);
+  </script>
+</body>
+</html>

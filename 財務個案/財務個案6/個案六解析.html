@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《Howlett Industries：信用政策評估與應收帳款管理抉擇》個案解析與財務推導詳解｜教學講義網頁版</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true, processEnvironments: true },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] },
+      chtml: { fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+  <style>
+    body { font-family: 'Times New Roman', '標楷體', 'DFKai-SB', 'BiauKai', serif; line-height: 1.85; color: #1a1a1a; background-color: #f4f6f9; margin: 0; padding: 0; font-size: 17px; }
+    .page-wrapper { max-width: 1080px; margin: 30px auto; background: #ffffff; padding: 55px 75px; box-shadow: 0 4px 25px rgba(0,0,0,0.08); border-radius: 8px; border: 1px solid #d9e2ec; }
+    .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #143652; color: #ffffff; border-radius: 6px; margin-bottom: 35px; font-size: 15px; flex-wrap: wrap; gap: 10px; font-family: -apple-system, 'Microsoft JhengHei', sans-serif; }
+    .top-nav .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .top-nav a.btn-link { color: #e2e8f0; background: rgba(255,255,255,0.12); text-decoration: none; padding: 5px 12px; border-radius: 4px; font-size: 14px; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.25); }
+    .top-nav a.btn-link:hover { background: #ffffff; color: #143652; }
+    .top-nav a.btn-link.highlight { background: #d97706; border-color: #d97706; color: #ffffff; font-weight: bold; }
+    .doc-header-banner { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #143652; padding-bottom: 8px; margin-bottom: 25px; }
+    .doc-series { font-family: 'Arial', sans-serif; font-size: 13px; font-weight: bold; color: #556677; letter-spacing: 1px; }
+    .doc-meta { font-size: 13px; color: #556677; text-align: right; }
+    h1.doc-title { font-size: 26px; font-weight: bold; color: #143652; margin: 0 0 8px 0; line-height: 1.4; }
+    .doc-subtitle { font-family: 'Arial', sans-serif; font-size: 15px; color: #486581; font-style: italic; margin-bottom: 25px; }
+    .memo-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 6px solid #143652; padding: 20px 25px; border-radius: 4px; margin-bottom: 35px; }
+    .memo-card table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    .memo-card td { padding: 5px 8px; vertical-align: top; border: none; }
+    .memo-card td.field-name { font-weight: bold; width: 130px; color: #143652; }
+    h2.question-title { font-size: 20px; font-weight: bold; color: #143652; border-bottom: 1.5px solid #d9e2ec; padding-bottom: 6px; margin-top: 40px; margin-bottom: 18px; }
+    p { margin: 0 0 14px 0; text-align: justify; }
+    .table-container { margin: 20px 0; overflow-x: auto; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 8px; }
+    table.data-table th { background-color: #143652; color: #ffffff; padding: 9px 10px; font-weight: bold; border: 1px solid #143652; text-align: center; }
+    table.data-table td { padding: 8px 10px; border: 1px solid #d9e2ec; vertical-align: middle; }
+    table.data-table tr:nth-child(even) { background-color: #f8fafc; }
+    table.data-table tr.highlight-row { background-color: #fef3c7; font-weight: bold; }
+    table.data-table tr.success-row { background-color: #ecfdf5; font-weight: bold; color: #065f46; }
+    .text-right { text-align: right; }
+    .formula-box { background: #fdfdfd; border: 1px solid #cbd5e1; border-left: 4px solid #d97706; padding: 16px 20px; border-radius: 4px; margin: 18px 0; }
+    .insight-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; padding: 18px 22px; border-radius: 4px; margin: 22px 0; }
+    .doc-footer { border-top: 1px solid #cbd5e1; padding-top: 20px; margin-top: 50px; text-align: center; font-size: 14px; color: #627d98; }
+    @media (max-width: 768px) { .page-wrapper { padding: 25px 20px; margin: 10px; } }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="top-nav">
+    <div><strong>財務個案六</strong> ｜ 個案解析與財務推導詳解</div>
+    <div class="nav-links">
+      <a href="index.html" class="btn-link">回主頁 / 三柱簡報</a>
+      <a href="財務個案6_Howlett_Industries_互動式財務模型.html" class="btn-link highlight">互動財務模型</a>
+      <a href="HI_財務個案_財務理論與實證應用_信用政策與應收帳款管理強化版.html" class="btn-link">理論強化講義</a>
+      <a href="財務個案6_Howlett_Industries_完整解析財務模型.xlsx" class="btn-link" download>下載 Excel</a>
+      <a href="6. 個案解析：Howlett Industries_信用政策評估與應收帳款管理抉擇.docx" class="btn-link" download>下載 Word 解析</a>
+    </div>
+  </div>
+
+  <div class="doc-header-banner">
+    <div class="doc-series">HARVARD BUSINESS SCHOOL STYLE SOLUTION MANUAL</div>
+    <div class="doc-meta">文件編號：HBS-FIN-11501-SM06<br>修訂日期：2026年12月 修訂版</div>
+  </div>
+
+  <h1 class="doc-title">《Howlett Industries：信用政策評估與應收帳款管理抉擇》個案解析與財務推導詳解</h1>
+  <div class="doc-subtitle">Analytical Solutions &amp; Quantitative Exhibits — Incremental Profit Analysis, Perpetuity NPV &amp; Credit Risk Stress Testing</div>
+
+  <div class="memo-card">
+    <table>
+      <tr><td class="field-name">受文者（TO）：</td><td>Howlett Industries 執行長（CEO）、業務副總裁 暨 董事會</td></tr>
+      <tr><td class="field-name">發文者（FROM）：</td><td>財務部暨企業司庫團隊（Corporate Treasury &amp; Credit Risk）</td></tr>
+      <tr><td class="field-name">發文日期（DATE）：</td><td>2026 年 12 月</td></tr>
+      <tr><td class="field-name">主旨（SUBJECT）：</td><td><strong>【信用政策轉型決策報告】四大方案邊際增量精算、永續 NPV 評價與 5C 風控配套建議</strong></td></tr>
+    </table>
+  </div>
+
+  <h2 class="question-title">問題一解析：四大信用政策核心財務指標綜合精算表</h2>
+  <p>依變動成本率 $v = 70\%$、邊際毛利率 $1 - v = 30\%$、資金成本 $R = 8.0\%$ 與全年 $365$ 天計算（$\text{A/R} = \text{Sales} \times \frac{\text{DSO}}{365}$）：</p>
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr><th class="text-left">核心財務指標</th><th>現行政策 (Current)</th><th>方案一 (Opt 1)</th><th>方案二 (Opt 2)</th><th>方案三 (Opt 3)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>信用期限 / DSO / 壞帳率</td><td class="text-right">Net 30 / 30d / 1.5%</td><td class="text-right">Net 30 / 30d / 2.5%</td><td class="text-right">Net 45 / 45d / 1.8%</td><td class="text-right">Net 45 / 45d / 3.2%</td></tr>
+        <tr><td>預期年銷售額 (Sales)</td><td class="text-right">$120,000,000</td><td class="text-right">$132,000,000</td><td class="text-right">$135,000,000</td><td class="text-right">$148,000,000</td></tr>
+        <tr><td>變動生產成本 (70%)</td><td class="text-right">$84,000,000</td><td class="text-right">$92,400,000</td><td class="text-right">$94,500,000</td><td class="text-right">$103,600,000</td></tr>
+        <tr class="highlight-row"><td>邊際貢獻毛利 (30%)</td><td class="text-right">$36,000,000</td><td class="text-right">$39,600,000</td><td class="text-right">$40,500,000</td><td class="text-right">$44,400,000</td></tr>
+        <tr><td>平均應收帳款餘額 (A/R)</td><td class="text-right">$9,863,014</td><td class="text-right">$10,849,315</td><td class="text-right">$16,643,836</td><td class="text-right">$18,246,575</td></tr>
+        <tr><td>應收帳款資金持有成本 (8%)</td><td class="text-right">$789,041</td><td class="text-right">$867,945</td><td class="text-right">$1,331,507</td><td class="text-right">$1,459,726</td></tr>
+        <tr><td>預期壞帳損失總額</td><td class="text-right">$1,800,000</td><td class="text-right">$3,300,000</td><td class="text-right">$2,430,000</td><td class="text-right">$4,736,000</td></tr>
+        <tr><td>信用持有總成本合計</td><td class="text-right">$2,589,041</td><td class="text-right">$4,167,945</td><td class="text-right">$3,761,507</td><td class="text-right">$6,195,726</td></tr>
+        <tr class="success-row"><td>【年度營業淨利潤】</td><td class="text-right">$33,410,959</td><td class="text-right">$35,432,055</td><td class="text-right">$36,738,493</td><td class="text-right">$38,204,274</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="question-title">問題二解析：邊際增量分析（Incremental Analysis）</h2>
+  <div class="formula-box">
+    $$\Delta \text{Profit} = \Delta \text{Sales} \times (1 - v) - \Delta \text{Bad Debt} - \Delta \text{A/R} \times R$$
+    • <strong>方案一：</strong> $+\$3,600,000 - \$1,500,000 - \$78,904 = \mathbf{+\$2,021,096 / \text{年}}$<br>
+    • <strong>方案二：</strong> $+\$4,500,000 - \$630,000 - \$542,466 = \mathbf{+\$3,327,534 / \text{年}}$（註：新增 A/R $\$6.78\text{M}$ 中高達 $72.7\%$ 來自老客延帳骨牌效應！）<br>
+    • <strong>方案三：</strong> $+\$8,400,000 - \$2,936,000 - \$670,685 = \mathbf{+\$4,793,315 / \text{年}}$
+  </div>
+
+  <h2 class="question-title">問題三解析：永續年金淨現值（NPV）與最佳決策建議</h2>
+  <div class="formula-box">
+    $$\text{NPV} = \frac{\Delta \text{Profit}}{R} \quad (R = 8.0\%)$$
+    $$\text{NPV}_1 = \mathbf{+\$25,263,699}, \qquad \text{NPV}_2 = \mathbf{+\$41,594,178}, \qquad \text{NPV}_3 = \mathbf{+\$59,916,438\text{ (約 5,992 萬美元！)}}$$
+  </div>
+  <div class="insight-box">
+    <strong>核心決策建議：果斷採納方案三（同時放寬審查標準並延長至 Net 45）！</strong>現行過度保守政策雖壓低帳面壞帳，卻以每年白白損失近 <strong>$480 萬美元</strong>營業淨利與近 <strong>$6,000 萬美元</strong>股東財富為代價！
+  </div>
+
+  <h2 class="question-title">問題四解析：經濟衰退雙重壞帳臨界線 ＆ 5C 信用風控架構</h2>
+  <div class="formula-box">
+    <strong>1. 損益兩平壞帳率（方案三 vs. 現行政策）：</strong>
+    $$d^*_{\text{vs Current}} = \frac{\$1,800,000 + (\$8,400,000 - \$670,685)}{\$148,000,000} = \frac{\$9,529,315}{\$148,000,000} = \mathbf{6.44\%}$$
+    <strong>2. 進階最優切換壞帳率（方案三 vs. 方案二）：</strong>
+    $$d^{**}_{\text{vs Opt 2}} = \frac{\$44,400,000 - \$1,459,726 - \$36,738,493}{\$148,000,000} = \frac{\$6,201,781}{\$148,000,000} = \mathbf{4.19\%}$$
+    • 衰退至 $4.5\%$ 時：方案三仍比現行多賺 <strong>+$2,869,315</strong>，但比方案二少賺 $458,219！<br>
+    • 衰退至 $5.0\%$ 時：方案三仍比現行多賺 <strong>+$2,129,315</strong>，但比方案二少賺 $1,198,219，應立即收緊審查退守方案二！
+  </div>
+  <ol>
+    <li><strong>傳統 5C 信用評估矩陣：</strong>系統審核品德（Character）、能力（Capacity）、資本（Capital）、抵押品／設備所有權保留（Collateral）與經濟景氣（Conditions）。</li>
+    <li><strong>動態信用評分卡與分級限額（Credit Limits）：</strong>對高評分客戶給足 Net 45 額度，二三線新客戶設較低授信天花板，防堵單一違約系統性衝擊。</li>
+    <li><strong>應收帳款帳齡分析表（Aging Schedule）與自動鎖單：</strong>劃分 0–30、31–45、46–60、60+ 天四級距，逾期逾 15 天即由 ERP 自動凍結新單並啟動催收。</li>
+  </ol>
+
+  <div class="doc-footer">
+    Howlett Industries (HI) 財務個案解析講義網頁版 ｜ 商管碩士在職專班 領導與管理課程 ｜ 2026年12月
+  </div>
+</div>
+</body>
+</html>

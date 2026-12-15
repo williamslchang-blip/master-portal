@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Howlett Industries（HI）信用政策評估與應收帳款管理｜財務金融理論完整教學講義</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --primary: #1B365D; --primary-light: #2A4D7F; --accent: #C07D2B; --bg: #F8FAFC; --card-bg: #FFFFFF; --text: #1E293B; --text-muted: #64748B; --border: #E2E8F0; --success: #059669; --danger: #DC2626; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif; line-height: 1.75; color: var(--text); background-color: var(--bg); margin: 0; padding: 0; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+    .header-card { background: linear-gradient(135deg, #1B365D 0%, #0F172A 100%); color: white; padding: 40px 36px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25); margin-bottom: 32px; }
+    .badge { display: inline-block; padding: 4px 12px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 9999px; font-size: 0.85rem; margin-bottom: 16px; }
+    h1 { font-size: 2.05rem; font-weight: 800; line-height: 1.3; margin: 0 0 12px 0; }
+    .subtitle { font-size: 1.05rem; color: #CBD5E1; margin-bottom: 20px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px; font-size: 0.9rem; color: #94A3B8; }
+    .meta-item strong { color: #F8FAFC; }
+    .section-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    h2 { font-size: 1.48rem; color: var(--primary); border-bottom: 2px solid #E2E8F0; padding-bottom: 10px; margin-top: 0; margin-bottom: 20px; }
+    p { margin: 0 0 14px 0; }
+    ul { margin: 0 0 16px 0; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .callout { background: #F1F5F9; border-left: 4px solid var(--primary); padding: 18px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; font-size: 0.95rem; }
+    .callout-success { background: #ECFDF5; border-left-color: var(--success); color: #065F46; }
+    .callout-quote { background: #FFFBEB; border-left-color: var(--accent); }
+    .table-container { overflow-x: auto; margin: 20px 0; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+    th { background-color: var(--primary); color: white; font-weight: 600; padding: 12px 14px; }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    tr:nth-child(even) { background-color: #F8FAFC; }
+    .text-right { text-align: right; }
+    .highlight-val { font-weight: bold; color: var(--primary); }
+    .success-val { font-weight: bold; color: var(--success); }
+    .danger-val { font-weight: bold; color: var(--danger); }
+    .qa-item { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #FAFCFF; }
+    .qa-q { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .footer { text-align: center; padding: 30px 0; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 40px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#1B365D;color:#ffffff;border-radius:8px;margin-bottom:25px;font-size:14px;flex-wrap:wrap;gap:10px;">
+    <div style="font-weight:bold;"><strong>財務個案六</strong> ｜ 財務金融理論完整教學講義（第 1–14 章）</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="index.html" style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">回主頁 / 三柱簡報</a>
+      <a href="個案六解析.html" style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">個案解析講義</a>
+      <a href="財務個案6_Howlett_Industries_互動式財務模型.html" style="color:#ffffff;background:#d97706;text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;font-weight:bold;">互動財務模型</a>
+      <a href="財務個案6_Howlett_Industries_完整解析財務模型.xlsx" download style="color:#e2e8f0;background:rgba(255,255,255,0.15);text-decoration:none;padding:5px 12px;border-radius:4px;font-size:13px;border:1px solid rgba(255,255,255,0.25);">下載 Excel</a>
+    </div>
+  </div>
+
+  <div class="header-card">
+    <div class="badge">HBS-FIN-11501-TH06 ｜ 財務金融理論深化專題</div>
+    <h1>Howlett Industries（HI）<br>信用政策評估與應收帳款管理抉擇</h1>
+    <div class="subtitle">商業信用邊際增量分析、全客群延帳骨牌效應、永續年金 NPV、雙重壞帳臨界線與 5C 風險治理</div>
+    <div class="meta-grid">
+      <div class="meta-item">適用對象：<strong>EMBA / MBA / 公司財務課程</strong></div>
+      <div class="meta-item">授課領域：<strong>領導與管理 / 應收帳款與信用風險</strong></div>
+      <div class="meta-item">編製日期：<strong>2026 年 12 月</strong></div>
+      <div class="meta-item">版本：<strong>教學整合與理論深化強化版</strong></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>閱讀指引</h2>
+    <p>本講義以經典 <strong>Howlett Industries（HI）</strong> 商業信用政策個案為核心，串聯 14 章完整財務理論與實務框架：探討為何設備製造商須提供 B2B 商業信用、如何以邊際增量損益與永續 NPV 模型化解業務部與財務部的長年僵局、如何量化老客戶延帳 72.7% 的骨牌外溢效應，並進一步建立 4.19% 與 6.44% 雙重衰退警戒線及 5C / Altman Z-Score / 帳齡分析表風控體系。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>一、個案概況與四大政策決策總覽</h2>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>政策評估維度</th><th class="text-right">現行政策 (Net 30)</th><th class="text-right">方案一 (放寬審查)</th><th class="text-right">方案二 (Net 45)</th><th class="text-right">方案三 (雙管齊下)</th></tr></thead>
+        <tbody>
+          <tr><td>年銷售額 / 預期壞帳率</td><td class="text-right">$120M / 1.50%</td><td class="text-right">$132M / 2.50%</td><td class="text-right">$135M / 1.80%</td><td class="text-right highlight-val">$148M / 3.20%</td></tr>
+          <tr><td>平均應收帳款餘額 (A/R)</td><td class="text-right">$9,863,014</td><td class="text-right">$10,849,315</td><td class="text-right">$16,643,836</td><td class="text-right">$18,246,575</td></tr>
+          <tr><td>年度營業淨利潤</td><td class="text-right">$33,410,959</td><td class="text-right">$35,432,055</td><td class="text-right">$36,738,493</td><td class="text-right success-val">$38,204,274</td></tr>
+          <tr><td>年度增量淨營業利潤 (ΔProfit)</td><td class="text-right">$0</td><td class="text-right">+$2,021,096</td><td class="text-right">+$3,327,534</td><td class="text-right success-val">+$4,793,315</td></tr>
+          <tr><td><strong>永續轉換淨現值 (NPV, R=8%)</strong></td><td class="text-right">$0</td><td class="text-right">+$25,263,699</td><td class="text-right">+$41,594,178</td><td class="text-right success-val">+$59,916,438（最優）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>二、理論知識地圖（五層理論架構體系）</h2>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>理論層次</th><th>核心模型與數學表達</th><th>個案對應模組</th><th>管理與實務意涵</th></tr></thead>
+        <tbody>
+          <tr><td><strong>第一層：存在理論</strong></td><td>資訊優勢、品質保證與抵押品再售優勢</td><td>剖析 B2B 設備商為何須提供 45 天帳期</td><td>信用條款即為高毛利製造業之競爭利器</td></tr>
+          <tr><td><strong>第二層：邊際權衡</strong></td><td>$\Delta\text{Profit} = \Delta S(1-v) - \Delta\text{BD} - \Delta\text{AR}\cdot R$</td><td>破除「零壞帳最優」與「唯營收論」迷思</td><td>30% 高邊際毛利足以覆蓋適度壞帳風險</td></tr>
+          <tr><td><strong>第三層：骨牌與NPV</strong></td><td>$\text{A/R} = S \cdot \frac{\text{DSO}}{365}$、$\text{NPV} = \frac{\Delta\text{Profit}}{R}$</td><td>揭露方案二 72.7% 新增 A/R 來自老客戶</td><td>將年度損益轉譯為近 $6,000 萬股東財富</td></tr>
+          <tr><td><strong>第四層：雙重臨界</strong></td><td>$d^*_{\text{vs Curr}} = 6.44\%$ vs. $d^{**}_{\text{vs Opt2}} = 4.19\%$</td><td>衰退壓力測試 4.5% / 5.0% 與停滯通膨衝擊</td><td>建立景氣反轉時收緊審查之精確觸發點</td></tr>
+          <tr><td><strong>第五層：風控治理</strong></td><td>5C、Altman Z-Score、帳齡鎖單、信用保險</td><td>設計分級授信天花板與 1/10 net 45 配套</td><td>以制度鎖死風險，化業務與財務衝突為共贏</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>三、商業信用存在之五大財務理論（Petersen &amp; Rajan, 1997）</h2>
+    <p>企業提供商業信用（Trade Credit）並非多此一舉，而是基於五大結構性優勢：(1) 訂單往來的即時資訊監控優勢；(2) 商用碎紙機與裝訂機之實體收回再售抵押優勢；(3) 讓買方先驗貨試用之品質保證；(4) 不破壞牌價下的隱性價格歧視；(5) 月結帳單降低交易結算成本。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>四、商業信用政策的三大決策支柱</h2>
+    <p>信用政策由「銷售條件（Terms of Sale）」、「信用審查標準（Credit Analysis）」與「催收政策（Collection Policy）」三者構成。Howlett 的備選方案一（單調審查）、方案二（單調期限）與方案三（雙管齊下），完美演示三支柱之間的交互乘數效應。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>五、邊際增量損益分析與「零壞帳最優」迷思破解</h2>
+    <div class="callout">
+      $$\Delta \text{Profit} = (S_{\text{new}} - S_{\text{old}})(1 - v) - (S_{\text{new}} d_{\text{new}} - S_{\text{old}} d_{\text{old}}) - (\text{A/R}_{\text{new}} - \text{A/R}_{\text{old}}) \cdot R$$
+    </div>
+    <p>最優信用政策發生在邊際毛利等於邊際信用成本之點。如果一家高毛利（30%）製造商追求 0% 壞帳率，等同拒絕了大量邊際收益遠高於違約成本的潛在訂單，實質上是在隱性摧毀股東價值。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>六、全客群延帳「骨牌效應」（Spillover Effect）正交拆解</h2>
+    <p>當方案二將帳期由 Net 30 延至 Net 45，新增應收帳款 $\$6,780,822$ 中可精準拆解為：</p>
+    <div class="callout callout-quote">
+      • <strong>老客戶延帳骨牌效應：</strong>$\$120,000,000 \times \frac{45 - 30}{365} = \mathbf{\$4,931,507}$（高達總增量的 <strong>72.7%</strong>！）<br>
+      • <strong>新客戶新增 A/R 效應：</strong>$\$15,000,000 \times \frac{45}{365} = \mathbf{\$1,849,315}$（僅佔 27.3%）
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>七、永續年金 NPV 與「全額口徑 vs. 變動成本口徑」進階辨析</h2>
+    <div class="callout callout-success">
+      $$\text{NPV}_3 = \frac{+\$4,793,315}{0.08} = \mathbf{+\$59,916,438}$$
+    </div>
+    <p>若採嚴格增量現金投資口徑（僅對變動成本墊資 $v \times \text{A/R} \times R$ 計息），方案三資金成本可再省 30%，永續 NPV 更將進一步躍升至 <strong>+$62,431,507</strong>，結論高度穩健！</p>
+  </div>
+
+  <div class="section-card">
+    <h2>八、景氣衰退雙重臨界線理論：4.19% 切換線 vs. 6.44% 虧損線</h2>
+    <div class="callout">
+      $$d^*_{\text{vs Current}} = \frac{\$9,529,315}{\$148,000,000} = \mathbf{6.44\%}, \qquad d^{**}_{\text{vs Opt 2}} = \frac{\$6,201,781}{\$148,000,000} = \mathbf{4.19\%}$$
+    </div>
+    <p>當經濟衰退使方案三實際壞帳升至 4.5% 或 5.0% 時，方案三雖然仍遠勝現行政策（+$2.87M / +$2.13M），卻已落後於方案二（-$458k / -$1.198M）！因此 <strong>4.19%</strong> 應設定為公司收緊新客審查、退守方案二的自動化風控紅線！</p>
+  </div>
+
+  <div class="section-card">
+    <h2>九、傳統 5C 信用評估矩陣與 Altman Z-Score 量化評分卡</h2>
+    <p>結合品德（Character）、能力（Capacity）、資本（Capital）、設備所有權保留抵押（Collateral / UCC-1）與景氣狀況（Conditions），並對大額客戶導入 Altman Z-Score（$Z < 1.81$ 視為高危預警），將放寬審查後的實際壞帳率牢牢鎖死在 3.2% 以內。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>十、應收帳款帳齡分析表（Aging Schedule）與分級鎖單</h2>
+    <p>每週追蹤 0–30、31–45、46–60 與 60+ 天四級帳齡結構，建立「到期前 5 天提醒 → 逾期 15 天 ERP 自動凍結出貨 → 逾期 45 天啟動法務與設備取回」三段式防線。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>十一、進階風險移轉工具：信用保險、保理（Factoring）與現金折扣</h2>
+    <p>透過購買 0.2%–0.4% 保費之商業信用保險移轉單一大客戶倒閉風險，同時搭配 <code>1/10, net 45</code>（隱含 $\text{EAR} = 11.05\%$）誘導現金充裕客戶提前回款，有效對沖 Net 45 的老客戶延帳資金佔用。</p>
+  </div>
+
+  <div class="section-card">
+    <h2>十二、關鍵理論爭點與常見誤解（十問十答）</h2>
+    <div class="qa-item"><div class="qa-q">Q1：為何邊際毛利率（30%）越高，公司越敢放寬信用政策？</div><div>高毛利意味著每新增 $1 銷貨有 $0.30 安全墊可吸收壞帳與利息成本，這正是 30% 毛利率能支撐高達 6.44% 損益兩平壞帳率的數學本質。</div></div>
+    <div class="qa-item"><div class="qa-q">Q2：為何計算增量利潤不扣除固定製造費用？</div><div>在產能仍有餘裕支應 $120M→$148M 成長下，廠房折舊等固定費用不隨信用政策變動，屬無關成本；若滿載須擴廠則應納入增量 CapEx。</div></div>
+    <div class="qa-item"><div class="qa-q">Q3：方案二延長 15 天為何引發 72.7% 的老客戶骨牌效應？</div><div>因老客戶 $120M 營收基數龐大，全員延遲 15 天即多佔 $4.93M 應收帳款，遠超新客戶 $15M 所佔用之 $1.85M。</div></div>
+    <div class="qa-item"><div class="qa-q">Q4：為何 4.19% 比 6.44% 更具實戰預警價值？</div><div>因為決策者永遠應與「次佳替代方案（方案二）」比較！一旦壞帳逾 4.19%，退守方案二即可立刻挽回數十萬至上百萬美元淨利。</div></div>
+    <div class="qa-item"><div class="qa-q">Q5：計入企業所得稅（如 21%）會改變方案排序嗎？</div><div>不會！稅後增量利潤與稅後折現率同步調整後，方案三依然以絕對優勢排名第一。</div></div>
+    <div class="qa-item"><div class="qa-q">Q6：為何方案二（+$3.33M）大幅勝過方案一（+$2.02M）？</div><div>方案一吸納高違約客群使壞帳暴增 $1.50M；方案二守住嚴格審查僅增 $630k 壞帳，淨效率遠高於方案一。</div></div>
+    <div class="qa-item"><div class="qa-q">Q7：如何從制度上根治業務部與財務部的長年對立？</div><div>廢除單純按營收發獎金的舊制，改以「扣除壞帳與資金成本後之信用調整 EVA」作為業務與財務共同 KPI！</div></div>
+    <div class="qa-item"><div class="qa-q">Q8：若央行大幅升息至 R = 14%，方案三還勝出嗎？</div><div>仍勝出！資金成本升至 $1.174M 仍遠小於 +$8.40M 增量毛利，唯永續 NPV 因折現率上升降至 $30.6M。</div></div>
+    <div class="qa-item"><div class="qa-q">Q9：能否只給新客戶 Net 45、老客戶維持 Net 30？</div><div>實務上消息外洩將引發老客強烈反彈與轉單，應改採「採購規模分級」或「1/10 net 45 現金折扣」達成合規分流。</div></div>
+    <div class="qa-item"><div class="qa-q">Q10：切換方案三第一個月會有短期資金缺口嗎？</div><div>會！應收帳款須一次性多墊支 $8.38M 營運資金，財務部須先備妥短期銀行循環額度平滑過渡期現金流。</div></div>
+  </div>
+
+  <div class="section-card">
+    <h2>十三、課堂實戰壓力測試題與示範精解（停滯性通膨雙殺）</h2>
+    <div class="callout callout-quote">
+      <strong>【停滯性通膨雙殺情境】：</strong>假設零件漲價使變動成本率由 70% 飆至 <strong>78%</strong>（毛利率壓縮至 22%）、資金成本升至 <strong>10.0%</strong>，同時景氣衰退使方案三壞帳率升至 <strong>4.5%</strong>，請問最佳決策如何翻轉？
+    </div>
+    <p><strong>【示範精解】：</strong>在此極端環境下，方案三增量毛利驟降至 $6.16M，扣除增量壞帳 $4.86M 與增量資金成本 $838k 後，年度增量淨利僅剩 <strong>+$461,644</strong>（較基準暴跌 90%）；反觀方案二年度增量淨利仍高達 <strong>+$1,991,918</strong>，大幅領先方案三 $1.53M！證明停滯性通膨期間應果斷退守「方案二」！</p>
+  </div>
+
+  <div class="section-card">
+    <h2>十四、課程結論與學習成果總結</h2>
+    <ul>
+      <li><strong>以邊際分析化解部門衝突：</strong>用 +$4.79M 增量利潤與 +$59.92M 永續 NPV 說服財務與業務共創股東價值。</li>
+      <li><strong>牢記骨牌效應與雙重警戒線：</strong>看穿老客戶 72.7% 延帳外溢，緊盯 4.19% 切換線與 6.44% 虧損線。</li>
+      <li><strong>制度化 5C 與帳齡風控：</strong>放寬信用不等於放任壞帳，唯有用評分卡與自動鎖單才能穩健收割成長紅利！</li>
+    </ul>
+  </div>
+
+  <div class="footer">Howlett Industries (HI) 財務金融理論完整教學講義 ｜ 商管碩士在職專班 領導與管理課程 ｜ © 2026</div>
+</div>
+</body>
+</html>
