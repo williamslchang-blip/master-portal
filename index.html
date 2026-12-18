@@ -42,8 +42,8 @@
 
   <style>
     body {
-      background-color: #0b1120;
-      color: #f1f5f9;
+      background-color: #ffffff;
+      color: #0f172a;
       font-family: 'Noto Sans TC', Inter, sans-serif;
     }
     /* Custom Scrollbar */
@@ -52,52 +52,52 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0b1120;
+      background: #f1f5f9;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1e293b;
+      background: #cbd5e1;
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
+      background: #94a3b8;
     }
 
     /* Tree Menu Styles */
     .tree-node-active {
-      background: rgba(2, 132, 199, 0.18) !important;
-      color: #38bdf8 !important;
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
       border-color: #0284c7 !important;
       font-weight: 700 !important;
     }
     .tree-node-cases-active {
-      background: rgba(225, 29, 72, 0.18) !important;
-      color: #fb7185 !important;
+      background: #ffe4e6 !important;
+      color: #be123c !important;
       border-color: #e11d48 !important;
       font-weight: 700 !important;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+<body class="min-h-screen flex flex-col antialiased bg-white text-slate-900 selection:bg-sky-600 selection:text-white">
 
   <!-- ======================================================== -->
   <!-- 1. Master Portal Top Bar (總門戶簡潔導航列)               -->
   <!-- ======================================================== -->
-  <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-18">
         
         <!-- Left: Master Logo & Branding -->
         <div class="flex items-center space-x-3 sm:space-x-4">
-          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/25 text-white font-black text-lg sm:text-xl">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-sky-500/20 text-white font-black text-lg sm:text-xl">
             <i class="fa-solid fa-layer-group"></i>
           </div>
           <div>
             <div class="flex items-center space-x-2">
-              <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-800/60">Master Portal</span>
+              <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">Master Portal</span>
               <span id="envBadge"></span>
-              <span class="text-xs text-slate-400 hidden lg:inline">銘傳大學 ‧ 張書濂 教授</span>
+              <span class="text-xs text-slate-600 font-medium hidden lg:inline">銘傳大學 ‧ 張書濂 教授</span>
             </div>
-            <h1 class="text-sm sm:text-lg font-extrabold text-white tracking-tight flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
               115學年度 商管教學與實務個案總門戶
             </h1>
           </div>
@@ -110,10 +110,10 @@
           <a 
             href="https://github.com/williamslchang-blip" 
             target="_blank" 
-            class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold transition flex items-center gap-1.5"
+            class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5"
             title="前往 我的 GitHub (williamslchang-blip)"
           >
-            <i class="fa-brands fa-github text-sm text-sky-400"></i>
+            <i class="fa-brands fa-github text-sm text-sky-600"></i>
             <span class="hidden sm:inline">GitHub</span>
           </a>
 
@@ -121,7 +121,7 @@
           <button 
             onclick="toggleSidebar()" 
             id="sidebarToggleBtn"
-            class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold transition flex items-center gap-1.5"
+            class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5"
             title="開啟 / 摺疊左側階層樹狀選單"
           >
             <i class="fa-solid fa-bars-staggered"></i>
@@ -133,7 +133,7 @@
             id="externalPortalLink" 
             href="11501 領導與管理/index.html" 
             target="_blank" 
-            class="px-3 py-1.5 rounded-xl bg-sky-950/80 hover:bg-sky-900 text-sky-400 hover:text-sky-300 border border-sky-800/60 text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap"
+            class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 hover:text-sky-800 border border-sky-200 text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap"
             title="以獨立分頁開啟當前單元之子網站"
           >
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -149,7 +149,7 @@
   <!-- ======================================================== -->
   <!-- 2. Master Command Bar: 3-Tier Cascading Selectors         -->
   <!-- ======================================================== -->
-  <section class="bg-slate-900/90 border-b border-slate-800/80 px-4 sm:px-6 lg:px-8 py-3">
+  <section class="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-xs">
       
       <!-- Left: 3-Tier Cascading Dropdowns -->
@@ -157,12 +157,12 @@
         
         <!-- Tier 1: 第一階層 (學期 / 個案庫 / 碩論 主模組選單) -->
         <div class="flex items-center space-x-1.5">
-          <label for="selectTier1" class="text-slate-400 font-bold whitespace-nowrap">學期／類別:</label>
+          <label for="selectTier1" class="text-slate-600 font-bold whitespace-nowrap">學期／類別:</label>
           <div class="relative">
             <select 
               id="selectTier1" 
               onchange="onTier1Change(this.value)" 
-              class="bg-slate-950 border border-slate-700 hover:border-sky-500 rounded-xl px-3 py-1.5 text-xs font-extrabold text-white focus:outline-none focus:ring-1 focus:ring-sky-500 transition cursor-pointer pr-7 appearance-none"
+              class="bg-white border border-slate-300 hover:border-sky-500 rounded-xl px-3 py-1.5 text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition cursor-pointer pr-7 appearance-none shadow-sm"
             >
               <option value="sem11501">🎓 11501 學期課程主控台 (3 堂課 ‧ 47 週次 ‧ 6 大個案)</option>
               <option value="cases">💼 實務財務個案教學庫 (個案 1–6 ‧ 運算模型)</option>
@@ -170,41 +170,41 @@
               <option value="sem11502">🌱 11502 學期課程 (三民高中 / 信託)</option>
               <option value="theses">📚 碩士論文與實證研究 (金金併 / 0050 ETF)</option>
             </select>
-            <i class="fa-solid fa-chevron-down absolute right-2.5 top-2.5 text-[9px] text-slate-400 pointer-events-none"></i>
+            <i class="fa-solid fa-chevron-down absolute right-2.5 top-2.5 text-[9px] text-slate-500 pointer-events-none"></i>
           </div>
         </div>
 
-        <span class="text-slate-600 hidden sm:inline">❯</span>
+        <span class="text-slate-400 hidden sm:inline">❯</span>
 
         <!-- Tier 2: 第二階層 (課程 / 個案選單) -->
         <div class="flex items-center space-x-1.5">
-          <label for="selectTier2" class="text-slate-400 font-bold whitespace-nowrap">子項目:</label>
+          <label for="selectTier2" class="text-slate-600 font-bold whitespace-nowrap">子項目:</label>
           <div class="relative">
             <select 
               id="selectTier2" 
               onchange="onTier2Change(this.value)" 
-              class="bg-slate-950 border border-slate-700 hover:border-sky-500 rounded-xl px-3 py-1.5 text-xs font-bold text-sky-300 focus:outline-none focus:ring-1 focus:ring-sky-500 transition cursor-pointer pr-7 appearance-none"
+              class="bg-white border border-slate-300 hover:border-sky-500 rounded-xl px-3 py-1.5 text-xs font-bold text-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition cursor-pointer pr-7 appearance-none shadow-sm"
             >
               <!-- Populated by JavaScript -->
             </select>
-            <i class="fa-solid fa-chevron-down absolute right-2.5 top-2.5 text-[9px] text-slate-400 pointer-events-none"></i>
+            <i class="fa-solid fa-chevron-down absolute right-2.5 top-2.5 text-[9px] text-slate-500 pointer-events-none"></i>
           </div>
         </div>
 
-        <span class="text-slate-600 hidden sm:inline">❯</span>
+        <span class="text-slate-400 hidden sm:inline">❯</span>
 
         <!-- Tier 3: 第三階層 (週次單元選單) -->
         <div class="flex items-center space-x-1.5 flex-grow sm:flex-grow-0 min-w-[220px]">
-          <label for="selectTier3" class="text-slate-400 font-bold whitespace-nowrap">單元:</label>
+          <label for="selectTier3" class="text-slate-600 font-bold whitespace-nowrap">單元:</label>
           <div class="relative w-full">
             <select 
               id="selectTier3" 
               onchange="onTier3Change(this.value)" 
-              class="w-full bg-slate-950 border border-slate-700 hover:border-sky-500 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500 transition cursor-pointer pr-7 appearance-none truncate"
+              class="w-full bg-white border border-slate-300 hover:border-sky-500 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition cursor-pointer pr-7 appearance-none truncate shadow-sm"
             >
               <!-- Populated by JavaScript -->
             </select>
-            <i class="fa-solid fa-chevron-down absolute right-2.5 top-2.5 text-[9px] text-slate-400 pointer-events-none"></i>
+            <i class="fa-solid fa-chevron-down absolute right-2.5 top-2.5 text-[9px] text-slate-500 pointer-events-none"></i>
           </div>
         </div>
 
@@ -215,7 +215,7 @@
         <button 
           onclick="stepItem(-1)" 
           id="btnPrevStep"
-          class="px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold transition flex items-center gap-1 active:scale-95"
+          class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-300 text-xs font-bold transition flex items-center gap-1 active:scale-95 shadow-sm"
           title="切換至上一個單元"
         >
           <i class="fa-solid fa-chevron-left text-[10px]"></i> 上單元
@@ -223,7 +223,7 @@
         <button 
           onclick="stepItem(1)" 
           id="btnNextStep"
-          class="px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold transition flex items-center gap-1 active:scale-95"
+          class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-300 text-xs font-bold transition flex items-center gap-1 active:scale-95 shadow-sm"
           title="切換至下一個單元"
         >
           下單元 <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -239,33 +239,33 @@
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6 items-start">
     
     <!-- Left: Collapsible Hierarchical Tree Menu (階層式摺疊選單欄) -->
-    <aside id="treeSidebar" class="w-72 shrink-0 bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col space-y-4 shadow-2xl transition-all duration-300">
+    <aside id="treeSidebar" class="w-72 shrink-0 bg-white border border-slate-200 rounded-2xl p-4 flex flex-col space-y-4 shadow-sm transition-all duration-300">
       
       <!-- Sidebar Header & Search -->
-      <div class="space-y-3 pb-3 border-b border-slate-800">
+      <div class="space-y-3 pb-3 border-b border-slate-200">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
-            <i class="fa-solid fa-sitemap text-sky-400"></i> Master 導航目錄
+          <span class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-sitemap text-sky-600"></i> Master 導航目錄
           </span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800/40" id="treeStatusBadge">
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200" id="treeStatusBadge">
             全學年架構
           </span>
         </div>
 
         <!-- Filter Input -->
         <div class="relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-500"></i>
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
           <input 
             type="text" 
             id="treeSearchInput" 
             oninput="handleTreeSearch()" 
             placeholder="過濾單元關鍵字..." 
-            class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition"
+            class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-8 pr-7 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition"
           >
           <button 
             id="treeClearSearch" 
             onclick="clearTreeSearch()" 
-            class="hidden absolute right-2.5 top-2 text-slate-500 hover:text-white text-xs"
+            class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 text-xs"
           >
             <i class="fa-solid fa-xmark"></i>
           </button>
@@ -283,32 +283,32 @@
     <section class="flex-grow min-w-0 space-y-4">
       
       <!-- Breadcrumb Bar (麵包屑導航路徑) -->
-      <div class="flex items-center space-x-2 text-xs text-slate-400 py-1" id="breadcrumbBar">
-        <span class="text-slate-500 hover:text-slate-300 cursor-pointer" onclick="selectCategory('sem11501', 'leadership', 0)">
+      <div class="flex items-center space-x-2 text-xs text-slate-500 py-1" id="breadcrumbBar">
+        <span class="text-slate-500 hover:text-slate-800 cursor-pointer" onclick="selectCategory('sem11501', 'leadership', 0)">
           <i class="fa-solid fa-house text-[10px]"></i> Master Portal
         </span>
-        <span class="text-slate-600">/</span>
-        <span class="text-slate-400 font-semibold" id="breadTier1">11501 學期課程主控台</span>
-        <span class="text-slate-600">/</span>
-        <span class="text-sky-400 font-bold" id="breadTier2">領導與管理</span>
-        <span class="text-slate-600">/</span>
-        <span class="text-white font-extrabold truncate" id="breadTier3">W02 從管理者到領導者</span>
+        <span class="text-slate-300">/</span>
+        <span class="text-slate-600 font-semibold" id="breadTier1">11501 學期課程主控台</span>
+        <span class="text-slate-300">/</span>
+        <span class="text-sky-700 font-bold" id="breadTier2">領導與管理</span>
+        <span class="text-slate-300">/</span>
+        <span class="text-slate-900 font-extrabold truncate" id="breadTier3">W02 從管理者到領導者</span>
       </div>
 
       <!-- Focus Info Card (核心主題看板) -->
-      <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm relative overflow-hidden">
         
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
           <div class="space-y-1">
             <div class="flex items-center space-x-2">
-              <span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-sky-500 text-white shadow-sm" id="canvasBadge">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-sky-600 text-white shadow-sm" id="canvasBadge">
                 W02
               </span>
-              <span class="text-xs font-bold text-slate-400" id="canvasCategoryLabel">
+              <span class="text-xs font-bold text-slate-500" id="canvasCategoryLabel">
                 11501 領導與管理 (EMBA 碩專)
               </span>
             </div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug" id="canvasTitle">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-snug" id="canvasTitle">
               從管理者到領導者：Management vs. Leadership
             </h2>
           </div>
@@ -318,54 +318,54 @@
             id="canvasDirectWebLink" 
             href="#" 
             target="_blank" 
-            class="self-start md:self-center px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap"
+            class="self-start md:self-center px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-300 text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap"
           >
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> 新分頁開啟
           </a>
         </div>
 
         <!-- Description -->
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4" id="canvasDesc">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4" id="canvasDesc">
           釐清管理者（管事）與領導者（帶人）本質差異，掌握領導四大面向與轉換心態。
         </p>
 
         <!-- Dynamic Action Buttons (針對課程、個案或未來學期自適應顯示) -->
-        <div class="pt-3 border-t border-slate-800/80" id="canvasActionsContainer">
+        <div class="pt-3 border-t border-slate-200" id="canvasActionsContainer">
           <!-- Injected by JavaScript -->
         </div>
 
       </div>
 
       <!-- Live Embedded Viewer Box (內嵌即時預覽視窗) -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col" id="viewerWrapper">
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-md flex flex-col" id="viewerWrapper">
         
         <!-- Viewer Header -->
-        <div class="px-4 py-2 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
-          <div class="flex items-center space-x-2 text-slate-400 truncate max-w-sm">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span class="font-bold text-slate-300" id="viewerTypeLabel">內嵌即時預覽</span>
-            <span class="text-slate-600">|</span>
-            <span class="text-[11px] truncate text-slate-400" id="viewerUrlLabel">載入中...</span>
+        <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+          <div class="flex items-center space-x-2 text-slate-500 truncate max-w-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="font-bold text-slate-800" id="viewerTypeLabel">內嵌即時預覽</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-[11px] truncate text-slate-500" id="viewerUrlLabel">載入中...</span>
           </div>
 
           <!-- Tabs for Financial Cases (簡報 vs 運算模型) -->
           <div class="flex items-center space-x-2">
-            <div id="viewerTabsSwitch" class="hidden sm:flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-[11px]">
+            <div id="viewerTabsSwitch" class="hidden sm:flex items-center bg-slate-200/70 p-0.5 rounded-lg border border-slate-200 text-[11px]">
               <button onclick="setViewerTab('html')" id="tabBtnHtml" class="px-2 py-0.5 rounded font-bold bg-sky-600 text-white">教學簡報</button>
-              <button onclick="setViewerTab('tool')" id="tabBtnTool" class="px-2 py-0.5 rounded font-bold text-slate-400 hover:text-white">運算工具</button>
+              <button onclick="setViewerTab('tool')" id="tabBtnTool" class="px-2 py-0.5 rounded font-bold text-slate-600 hover:text-slate-900">運算工具</button>
             </div>
 
-            <button onclick="reloadViewerFrame()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold transition" title="重新整理預覽畫面">
+            <button onclick="reloadViewerFrame()" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-300 text-[11px] font-semibold transition" title="重新整理預覽畫面">
               <i class="fa-solid fa-rotate-right mr-1"></i> 重載
             </button>
-            <a id="viewerFullscreenLink" href="#" target="_blank" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 hover:text-sky-300 text-[11px] font-semibold transition" title="在獨立分頁開啟全螢幕">
+            <a id="viewerFullscreenLink" href="#" target="_blank" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 hover:text-sky-800 border border-sky-200 text-[11px] font-semibold transition" title="在獨立分頁開啟全螢幕">
               <i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> 全螢幕
             </a>
           </div>
         </div>
 
         <!-- The Iframe Canvas -->
-        <div class="w-full h-[650px] bg-slate-950 relative">
+        <div class="w-full h-[650px] bg-white relative">
           <iframe id="mainViewerFrame" src="" class="w-full h-full border-0" allow="fullscreen" loading="lazy"></iframe>
         </div>
 
@@ -376,8 +376,8 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 px-4 sm:px-6 lg:px-8 mt-10 text-center text-xs text-slate-500 space-y-1">
-    <p class="font-bold text-slate-300">
+  <footer class="border-t border-slate-200 bg-slate-50 py-6 px-4 sm:px-6 lg:px-8 mt-10 text-center text-xs text-slate-500 space-y-1">
+    <p class="font-bold text-slate-700">
       Master Portal ‧ 115學年度 商管教學、實務個案與財務運算總門戶
     </p>
     <p class="text-[11px] text-slate-500">
@@ -396,7 +396,7 @@
       sem11501: {
         id: 'sem11501',
         name: '11501 學期課程主控台',
-        icon: 'fa-chalkboard-user text-sky-400',
+        icon: 'fa-chalkboard-user text-sky-600',
         homeUrl: '11501 領導與管理/index.html',
         subCategories: {
           leadership: {
@@ -404,7 +404,7 @@
             name: '11501 領導與管理',
             shortName: '領導與管理',
             badge: 'EMBA 碩專',
-            icon: 'fa-crown text-amber-400',
+            icon: 'fa-crown text-amber-600',
             sub: 'EMBA 碩士在職專班 ‧ 11 主題 ＋ 6 大實務財務個案',
             homeUrl: '11501 領導與管理/index.html',
             items: [
@@ -517,7 +517,7 @@
             name: '11501 企業倫理與永續經營',
             shortName: '企業倫理與永續',
             badge: '商管核心 / ESG',
-            icon: 'fa-seedling text-emerald-400',
+            icon: 'fa-seedling text-emerald-600',
             sub: '商管核心 ‧ 18 週完整系列',
             homeUrl: '11501 企業倫理與永續經營/index.html',
             items: [
@@ -546,7 +546,7 @@
             name: '11501 管理探索二NEW',
             shortName: '管理探索二NEW',
             badge: '大一通識核心',
-            icon: 'fa-compass text-sky-400',
+            icon: 'fa-compass text-sky-600',
             sub: '大一通識核心 ‧ 18 週 54 小時',
             homeUrl: '11501 管理探索二NEW/index.html',
             items: [
@@ -597,7 +597,7 @@
       cases: {
         id: 'cases',
         name: '實務財務個案教學庫',
-        icon: 'fa-briefcase text-rose-400',
+        icon: 'fa-briefcase text-rose-600',
         homeUrl: '11501 領導與管理/財務個案/財務個案1/index.html',
         subCategories: {
           case1: {
@@ -605,7 +605,7 @@
             name: '財務個案 1：翔鷹航太科技',
             shortName: '個案 1：翔鷹航太科技',
             badge: '本土航太 ‧ 資本預算',
-            icon: 'fa-plane-departure text-rose-400',
+            icon: 'fa-plane-departure text-rose-600',
             sub: '勞退自提、員工福利信託與台幣 ETF 資產配置抉擇',
             homeUrl: '11501 領導與管理/財務個案/財務個案1/index.html',
             items: [
@@ -628,7 +628,7 @@
             name: '財務個案 2：Hubbard Computer',
             shortName: '個案 2：Hubbard Computer',
             badge: 'WACC 估算 ‧ 純業務法',
-            icon: 'fa-laptop-code text-amber-400',
+            icon: 'fa-laptop-code text-amber-600',
             sub: '非上市公司 WACC 估算、純業務法與資本預算抉擇',
             homeUrl: '11501 領導與管理/財務個案/財務個案2/index.html',
             items: [
@@ -659,7 +659,7 @@
             name: '財務個案 3：Stephenson Real Estate',
             shortName: '個案 3：Stephenson Real Estate',
             badge: 'MM 定理 ‧ 利息稅盾',
-            icon: 'fa-building text-emerald-400',
+            icon: 'fa-building text-emerald-600',
             sub: '資本結構重組、利息稅盾價值與融資決策抉擇',
             homeUrl: '11501 領導與管理/財務個案/財務個案3/index.html',
             items: [
@@ -699,7 +699,7 @@
             name: '財務個案 4：Piepkorn Manufacturing',
             shortName: '個案 4：Piepkorn Manufacturing',
             badge: '營運資金 ‧ 現金預算',
-            icon: 'fa-boxes-stacked text-sky-400',
+            icon: 'fa-boxes-stacked text-sky-600',
             sub: '營運資金管理、現金預算表、短期融資調度與現金轉換週期',
             homeUrl: '11501 領導與管理/財務個案/財務個案4/index.html',
             items: [
@@ -740,7 +740,7 @@
             name: '財務個案 5：Webb Corporation',
             shortName: '個案 5：Webb Corporation',
             badge: '現金管理 ‧ 集中銀行',
-            icon: 'fa-building-columns text-cyan-400',
+            icon: 'fa-building-columns text-cyan-600',
             sub: '收款浮差管理、區域鎖箱系統、Wire vs. ACH 無差異點與商業道德',
             homeUrl: '11501 領導與管理/財務個案/財務個案5/index.html',
             items: [
@@ -781,7 +781,7 @@
             name: '財務個案 6：Howlett Industries',
             shortName: '個案 6：Howlett Industries',
             badge: '信用政策 ‧ 應收帳款',
-            icon: 'fa-file-invoice-dollar text-indigo-400',
+            icon: 'fa-file-invoice-dollar text-indigo-600',
             sub: '商業信用邊際增量分析、永續 NPV、骨牌延帳效應與 5C 風控架構',
             homeUrl: '11501 領導與管理/財務個案/財務個案6/index.html',
             items: [
@@ -826,7 +826,7 @@
       fincalc: {
         id: 'fincalc',
         name: '財務計算分析',
-        icon: 'fa-calculator text-amber-400',
+        icon: 'fa-calculator text-amber-600',
         homeUrl: '財務計算/氣候轉型/index.html',
         subCategories: {
           climate: {
@@ -834,7 +834,7 @@
             name: '企業氣候轉型財務決策模擬',
             shortName: '氣候轉型財務模擬',
             badge: '8大情境 ‧ 財務三表',
-            icon: 'fa-leaf text-emerald-400',
+            icon: 'fa-leaf text-emerald-600',
             sub: 'ABC企業碳稅衝擊、資本支出與財務三表動態聯動',
             homeUrl: '財務計算/氣候轉型/index.html',
             items: [
@@ -853,7 +853,7 @@
             name: 'Hubbard Computer WACC 與純業務法運算模型',
             shortName: 'WACC 純業務法模型',
             badge: '哈佛商院 ‧ 資本成本',
-            icon: 'fa-laptop-code text-amber-400',
+            icon: 'fa-laptop-code text-amber-600',
             sub: '非上市公司加權平均資本成本（WACC）與純業務法',
             homeUrl: '財務個案/財務個案2/財務個案2_Hubbard_Computer_互動式財務模型.html',
             items: [
@@ -882,7 +882,7 @@
             name: '翔鷹航太 勞退自提與 ETF 資產配置精算模型',
             shortName: '勞退與 ETF 配置',
             badge: '資產配置 ‧ 複利現值',
-            icon: 'fa-chart-pie text-rose-400',
+            icon: 'fa-chart-pie text-rose-600',
             sub: '勞退自提 6% 節稅現值、員工持股信託 100% 獎勵與台幣 ETF 長線配置',
             homeUrl: '財務個案/財務個案1/財務個案1_翔鷹航太_互動式財務模型.html',
             items: [
@@ -903,7 +903,7 @@
             name: '不動產：買房、房貸、租屋與投資財務決策',
             shortName: '不動產財務決策模型',
             badge: '房貸寬限 ‧ 360期推演',
-            icon: 'fa-house-chimney-crack text-blue-400',
+            icon: 'fa-house-chimney-crack text-blue-600',
             sub: '房價1,000萬、LTV 80%之延伸案例：本息/本金攤還、寬限期陷阱、租買機會成本與少子化模擬',
             homeUrl: '財務計算/不動產/index.html',
             items: [
@@ -922,7 +922,7 @@
             name: '單筆投資 vs. 定期定額 (Lump-Sum vs. DCA)',
             shortName: '單筆 vs 定期定額模型',
             badge: '複利時效 ‧ 行為財務學',
-            icon: 'fa-coins text-emerald-400',
+            icon: 'fa-coins text-emerald-600',
             sub: '已有一筆資金時，應立即全額投入，還是分批進場？Vanguard 歷史實證與微笑曲線模擬',
             homeUrl: '財務計算/單筆投資vs定期定額/index.html',
             items: [
@@ -941,7 +941,7 @@
             name: 'Stephenson Real Estate 資本結構與 MM 稅盾模型',
             shortName: '資本結構與 MM 稅盾模型',
             badge: '哈佛商院 ‧ 利息稅盾',
-            icon: 'fa-scale-balanced text-emerald-400',
+            icon: 'fa-scale-balanced text-emerald-600',
             sub: 'MM 定理有稅模型、動態資產負債表與 WACC 敏感度曲線',
             homeUrl: '11501 領導與管理/財務個案/財務個案3/財務個案3_Stephenson_Real_Estate_互動式財務模型.html',
             items: [
@@ -971,7 +971,7 @@
             name: 'Piepkorn Manufacturing 營運資金與現金預算模型',
             shortName: '營運資金與現金預算模型',
             badge: '哈佛商院 ‧ 現金預算',
-            icon: 'fa-boxes-stacked text-sky-400',
+            icon: 'fa-boxes-stacked text-sky-600',
             sub: '滾動現金預算、短期自動調度與原紙通膨壓力測試互動模擬',
             homeUrl: '11501 領導與管理/財務個案/財務個案4/財務個案4_Piepkorn_Manufacturing_互動式財務模型.html',
             items: [
@@ -1002,7 +1002,7 @@
             name: 'Webb Corporation 現金管理與集中銀行模型',
             shortName: '現金浮差與鎖箱模型',
             badge: '哈佛商院 ‧ 集中銀行',
-            icon: 'fa-building-columns text-cyan-400',
+            icon: 'fa-building-columns text-cyan-600',
             sub: '收款浮差釋放、Wire vs. ACH 無差異交叉曲線與降息翻轉即時模擬',
             homeUrl: '11501 領導與管理/財務個案/財務個案5/財務個案5_Webb_Corporation_互動式財務模型.html',
             items: [
@@ -1033,7 +1033,7 @@
             name: 'Howlett Industries 信用政策與應收帳款模型',
             shortName: '信用政策與壞帳壓力模型',
             badge: '哈佛商院 ‧ 商業信用',
-            icon: 'fa-file-invoice-dollar text-indigo-400',
+            icon: 'fa-file-invoice-dollar text-indigo-600',
             sub: '四大方案增量 NPV、4.19%/6.44% 壞帳雙臨界曲線與停滯性通膨壓力測試',
             homeUrl: '11501 領導與管理/財務個案/財務個案6/財務個案6_Howlett_Industries_互動式財務模型.html',
             items: [
@@ -1064,7 +1064,7 @@
             name: '個人理財五大核心決策與計算分析',
             shortName: '個人理財五大決策模型',
             badge: '通識核心 ‧ 5大模組',
-            icon: 'fa-piggy-bank text-emerald-400',
+            icon: 'fa-piggy-bank text-emerald-600',
             sub: '緊急預備金、債務雪球vs雪崩、四年存30萬、提早儲蓄時間價值與FIRE退休規劃',
             homeUrl: '財務計算/個人財務決策與計算分析/index.html',
             items: [
@@ -1092,7 +1092,7 @@
             name: '管理探索二：大學生退休金儲蓄規劃活動',
             shortName: '大學生退休金儲蓄規劃',
             badge: '大一通識 ‧ 六步驟試算',
-            icon: 'fa-hand-holding-dollar text-teal-400',
+            icon: 'fa-hand-holding-dollar text-teal-600',
             sub: '從大學畢業到65歲：計算退休金總額、4%安全提領法則、複利反推每月儲蓄與起薪可行性健檢',
             homeUrl: '財務計算/退休金規劃/index.html',
             items: [
@@ -1117,7 +1117,7 @@
             name: '管理探索二：綠色金融與 ESG 永續投資 8 大課堂活動平台',
             shortName: '綠色金融與ESG互動試算',
             badge: '通識核心 ‧ 8大模組',
-            icon: 'fa-leaf text-emerald-400',
+            icon: 'fa-leaf text-emerald-600',
             sub: '支付意願WTP、ESG三維雷達評分、碳費侵蝕利潤比、減碳設備NPV折現、CBAM衝擊、0050 vs 00878 ETF模擬、漂綠偵探與大學四年綠色理財',
             homeUrl: '財務計算/綠色金融與ESG永續投資/index.html',
             items: [
@@ -1139,7 +1139,7 @@
       sem11502: {
         id: 'sem11502',
         name: '11502 學期課程主控台',
-        icon: 'fa-calendar-days text-emerald-400',
+        icon: 'fa-calendar-days text-emerald-600',
         homeUrl: '11502 三民高中/115-2 三民高中財金微課程規畫.docx',
         subCategories: {
           sanmin: {
@@ -1147,7 +1147,7 @@
             name: '11502 三民高中財金微課程',
             shortName: '三民高中微課程',
             badge: '高中銜接微學分',
-            icon: 'fa-school text-emerald-400',
+            icon: 'fa-school text-emerald-600',
             sub: '高中生財金素養與商業探索微課程',
             homeUrl: '11502 三民高中/115-2 三民高中財金微課程規畫.docx',
             items: [
@@ -1165,7 +1165,7 @@
             name: '11502 信託法規與實務',
             shortName: '信託法規與實務',
             badge: '商管核心專業 ‧ 證照互動教材',
-            icon: 'fa-scale-balanced text-teal-400',
+            icon: 'fa-scale-balanced text-teal-600',
             sub: '信託法規、四象限管理運用模擬器、三大確定性與歷屆高頻測驗',
             homeUrl: '11502 信託/index.html',
             items: [
@@ -1187,7 +1187,7 @@
       theses: {
         id: 'theses',
         name: '碩士論文與實證研究庫',
-        icon: 'fa-book-bookmark text-purple-400',
+        icon: 'fa-book-bookmark text-purple-600',
         homeUrl: '碩士在職專班/合併與併購 碩論/',
         subCategories: {
           ma: {
@@ -1195,7 +1195,7 @@
             name: '台灣金金併與金融整併碩論',
             shortName: '金金併碩論',
             badge: 'TEJ 實證研究',
-            icon: 'fa-chart-line text-purple-400',
+            icon: 'fa-chart-line text-purple-600',
             sub: '公司治理、ESG 差距與價值創造實證研究',
             homeUrl: '碩士在職專班/合併與併購 碩論/',
             items: [
@@ -1212,7 +1212,7 @@
             name: '元大台灣50 ETF成分股調整碩論',
             shortName: '0050 ETF碩論',
             badge: '事件研究法 (Event Study)',
-            icon: 'fa-chart-pie text-indigo-400',
+            icon: 'fa-chart-pie text-indigo-600',
             sub: '成分股調整對股價與流動性影響實證研究',
             homeUrl: '碩士在職專班/成分股更換 碩論/',
             items: [
@@ -1319,11 +1319,11 @@
       const badge = document.getElementById('envBadge');
       if (!badge) return;
       if (isOnline) {
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/50 bg-emerald-950/80 text-emerald-300 flex items-center gap-1';
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 雲端連線版';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 flex items-center gap-1';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> 雲端連線版';
       } else {
-        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-sky-500/50 bg-sky-950/80 text-sky-300 flex items-center gap-1';
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> 本機離線版';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-sky-200 bg-sky-50 text-sky-700 flex items-center gap-1';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> 本機離線版';
       }
     }
 
@@ -1454,14 +1454,14 @@
         const isPillarActive = pillar.id === currentTier1;
 
         html += `
-          <div class="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/40">
+          <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
             <!-- Pillar Header -->
-            <div class="p-2.5 bg-slate-950 flex items-center justify-between font-extrabold text-slate-200 border-b border-slate-850">
+            <div class="p-2.5 bg-slate-50 flex items-center justify-between font-extrabold text-slate-800 border-b border-slate-200">
               <span class="flex items-center gap-2 truncate">
                 <i class="fa-solid ${pillar.icon}"></i>
                 <span class="truncate">${pillar.name}</span>
               </span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-600">
                 ${Object.keys(pillar.subCategories).length} 類
               </span>
             </div>
@@ -1477,7 +1477,7 @@
             <div class="space-y-0.5">
               <button 
                 onclick="selectCategory('${pillar.id}', '${sub.id}', 0)" 
-                class="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between font-bold transition ${isSubActive ? 'text-sky-400 bg-sky-950/40' : 'text-slate-300 hover:text-white hover:bg-slate-900'}"
+                class="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between font-bold transition ${isSubActive ? 'text-sky-700 bg-sky-50' : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'}"
               >
                 <span class="flex items-center gap-1.5 truncate">
                   <i class="fa-solid ${sub.icon} text-[11px]"></i>
@@ -1488,13 +1488,13 @@
 
               <!-- Level 3 Leaf Items -->
               ${(isSubActive || q) ? `
-                <div class="pl-5 pr-1 py-1 space-y-0.5 border-l border-slate-800 ml-3">
+                <div class="pl-5 pr-1 py-1 space-y-0.5 border-l border-slate-200 ml-3">
                   ${sub.items.map((item, idx) => {
                     const match = !q || item.title.toLowerCase().includes(q) || item.code.toLowerCase().includes(q);
                     if (!match) return '';
 
                     const isItemActive = isSubActive && idx === currentTier3Index;
-                    const activeClass = isItemActive ? 'tree-node-active' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60';
+                    const activeClass = isItemActive ? 'tree-node-active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100';
 
                     return `
                       <button 
@@ -1564,11 +1564,11 @@
         actionsBox.innerHTML = `
           <div class="flex items-center space-x-3">
             ${item.docx ? `
-              <a href="${resolveUrl(item.docx, currentTier2)}" download class="py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 font-bold text-xs transition flex items-center gap-1.5">
+              <a href="${resolveUrl(item.docx, currentTier2)}" download class="py-2 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs transition flex items-center gap-1.5">
                 <i class="fa-regular fa-file-word"></i> 下載規劃文件 (.docx)
               </a>
             ` : ''}
-            <span class="text-xs text-slate-500 font-medium">📌 本單元教材陸續上線中，即將隨新學期同步更新。</span>
+            <span class="text-xs text-slate-600 font-medium">📌 本單元教材陸續上線中，即將隨新學期同步更新。</span>
           </div>
         `;
         viewerWrapper.classList.add('hidden');
@@ -1589,20 +1589,20 @@
         actionsBox.innerHTML = `
           <div class="space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-              <a href="${casePresUrl}" target="_blank" class="py-2 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+              <a href="${casePresUrl}" target="_blank" class="py-2 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                 <i class="fa-solid fa-chalkboard-user"></i>
                 <span>開啟教學簡報網站</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
               </a>
 
               ${caseToolUrl ? `
-                <a href="${caseToolUrl}" target="_blank" class="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${caseToolUrl}" target="_blank" class="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-solid fa-calculator"></i>
                   <span>互動運算小工具 (網頁)</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                 </a>
               ` : `
-                <a href="${caseExcelUrl}" download class="py-2 px-3 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/80 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${caseExcelUrl}" download class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-regular fa-file-excel"></i>
                   <span>Excel 完整財務模型</span>
                   <i class="fa-solid fa-download text-[9px]"></i>
@@ -1610,7 +1610,7 @@
               `}
 
               ${caseExcelUrl && caseToolUrl ? `
-                <a href="${caseExcelUrl}" download class="py-2 px-3 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/80 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${caseExcelUrl}" download class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-regular fa-file-excel"></i>
                   <span>Excel 完整財務模型</span>
                   <i class="fa-solid fa-download text-[9px]"></i>
@@ -1618,7 +1618,7 @@
               ` : ''}
 
               ${item.htmlAnalysis ? `
-                <a href="${resolveUrl(item.htmlAnalysis, currentTier2)}" target="_blank" class="py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${resolveUrl(item.htmlAnalysis, currentTier2)}" target="_blank" class="py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-solid fa-file-waveform"></i>
                   <span>個案解析 (Word網頁版)</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
@@ -1626,7 +1626,7 @@
               ` : ''}
 
               ${item.htmlTheory ? `
-                <a href="${resolveUrl(item.htmlTheory, currentTier2)}" target="_blank" class="py-2 px-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${resolveUrl(item.htmlTheory, currentTier2)}" target="_blank" class="py-2 px-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-solid fa-graduation-cap"></i>
                   <span>個案理論講義 (Word網頁版)</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
@@ -1635,19 +1635,19 @@
             </div>
 
             <!-- Documents Row -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 ${item.docxTheory ? 'md:grid-cols-4' : ''} gap-2 pt-1 border-t border-slate-800/60 text-xs">
-              <a href="${caseDoc1}" download class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-1">
-                <i class="fa-regular fa-file-lines text-sky-400"></i> 個案內容.docx
+            <div class="grid grid-cols-1 sm:grid-cols-3 ${item.docxTheory ? 'md:grid-cols-4' : ''} gap-2 pt-2 border-t border-slate-200 text-xs">
+              <a href="${caseDoc1}" download class="py-1.5 px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 font-semibold text-center transition flex items-center justify-center gap-1">
+                <i class="fa-regular fa-file-lines text-sky-600"></i> 個案內容.docx
               </a>
-              <a href="${caseDoc2}" download class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-1">
-                <i class="fa-solid fa-magnifying-glass-chart text-amber-400"></i> 個案解析.docx
+              <a href="${caseDoc2}" download class="py-1.5 px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 font-semibold text-center transition flex items-center justify-center gap-1">
+                <i class="fa-solid fa-magnifying-glass-chart text-amber-600"></i> 個案解析.docx
               </a>
-              <a href="${caseDoc3}" download class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-1">
-                <i class="fa-regular fa-file-word text-emerald-400"></i> 教學指引.docx
+              <a href="${caseDoc3}" download class="py-1.5 px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 font-semibold text-center transition flex items-center justify-center gap-1">
+                <i class="fa-regular fa-file-word text-emerald-600"></i> 教學指引.docx
               </a>
               ${item.docxTheory ? `
-                <a href="${resolveUrl(item.docxTheory, currentTier2)}" download class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-1">
-                  <i class="fa-solid fa-graduation-cap text-teal-400"></i> 理論講義.docx
+                <a href="${resolveUrl(item.docxTheory, currentTier2)}" download class="py-1.5 px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 font-semibold text-center transition flex items-center justify-center gap-1">
+                  <i class="fa-solid fa-graduation-cap text-teal-600"></i> 理論講義.docx
                 </a>
               ` : ''}
             </div>
@@ -1671,7 +1671,7 @@
           <div class="space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
               ${finToolUrl ? `
-                <a href="${finToolUrl}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${finToolUrl}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-solid fa-calculator"></i>
                   <span>開啟互動運算模型 (獨立分頁)</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
@@ -1679,7 +1679,7 @@
               ` : ''}
 
               ${finExcelUrl ? `
-                <a href="${finExcelUrl}" download class="py-2.5 px-3 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/80 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${finExcelUrl}" download class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-regular fa-file-excel"></i>
                   <span>Excel 完整財務模型</span>
                   <i class="fa-solid fa-download text-[9px]"></i>
@@ -1687,7 +1687,7 @@
               ` : ''}
 
               ${finPresUrl ? `
-                <a href="${finPresUrl}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${finPresUrl}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-solid fa-chalkboard-user"></i>
                   <span>開啟對應教學簡報網站</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
@@ -1695,7 +1695,7 @@
               ` : ''}
 
               ${item.htmlAnalysis ? `
-                <a href="${resolveUrl(item.htmlAnalysis, currentTier2)}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${resolveUrl(item.htmlAnalysis, currentTier2)}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-solid fa-file-waveform"></i>
                   <span>個案解析 (Word網頁版)</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
@@ -1703,7 +1703,7 @@
               ` : ''}
 
               ${item.htmlTheory ? `
-                <a href="${resolveUrl(item.htmlTheory, currentTier2)}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${resolveUrl(item.htmlTheory, currentTier2)}" target="_blank" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-solid fa-graduation-cap"></i>
                   <span>個案理論講義 (Word網頁版)</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
@@ -1711,7 +1711,7 @@
               ` : ''}
 
               ${finDocxUrl && !finExcelUrl ? `
-                <a href="${finDocxUrl}" download class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+                <a href="${finDocxUrl}" download class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                   <i class="fa-regular fa-file-word"></i>
                   <span>下載說明與教學指引 (.docx)</span>
                   <i class="fa-solid fa-download text-[9px]"></i>
@@ -1720,16 +1720,16 @@
             </div>
 
             ${(finDocxUrl && finExcelUrl) || item.docxTheory ? `
-              <div class="pt-1 border-t border-slate-800/60 flex flex-wrap items-center gap-2">
+              <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2">
                 ${finDocxUrl && finExcelUrl ? `
-                  <a href="${finDocxUrl}" download class="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition flex items-center gap-1.5">
-                    <i class="fa-regular fa-file-word text-emerald-400"></i>
+                  <a href="${finDocxUrl}" download class="py-1.5 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 font-semibold text-xs transition flex items-center gap-1.5">
+                    <i class="fa-regular fa-file-word text-emerald-600"></i>
                     <span>下載說明與教學指引 (.docx)</span>
                   </a>
                 ` : ''}
                 ${item.docxTheory ? `
-                  <a href="${resolveUrl(item.docxTheory, currentTier2)}" download class="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-graduation-cap text-teal-400"></i>
+                  <a href="${resolveUrl(item.docxTheory, currentTier2)}" download class="py-1.5 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 font-semibold text-xs transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-graduation-cap text-teal-600"></i>
                     <span>下載理論講義 (.docx)</span>
                   </a>
                 ` : ''}
@@ -1751,7 +1751,7 @@
               <a 
                 href="${courseHtmlUrl}" 
                 target="_blank" 
-                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-extrabold text-xs sm:text-sm text-center transition flex items-center justify-center gap-2 shadow-lg shadow-sky-600/30 active:scale-95"
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-extrabold text-xs sm:text-sm text-center transition flex items-center justify-center gap-2 shadow-md shadow-sky-600/20 active:scale-95"
                 title="在新分頁開啟全螢幕 16:9 互動簡報網站"
               >
                 <i class="fa-solid fa-chalkboard-user"></i>
@@ -1763,10 +1763,10 @@
               <a 
                 href="${courseDocxUrl}" 
                 download 
-                class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 hover:text-emerald-300 border border-slate-700 font-extrabold text-xs sm:text-sm text-center transition flex items-center justify-center gap-2 shadow-sm active:scale-95"
+                class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 hover:text-emerald-800 border border-emerald-200 font-extrabold text-xs sm:text-sm text-center transition flex items-center justify-center gap-2 shadow-sm active:scale-95"
                 title="直接下載或以 Word 開啟教師授課指引手冊 (.docx)"
               >
-                <i class="fa-regular fa-file-word text-emerald-400"></i>
+                <i class="fa-regular fa-file-word text-emerald-600"></i>
                 <span>下載教師教學指引 (.docx)</span>
                 <i class="fa-solid fa-download text-[10px] ml-1"></i>
               </a>
@@ -1776,7 +1776,7 @@
                 <a 
                   href="${resolveUrl(item.interactiveTool, currentTier2)}" 
                   target="_blank" 
-                  class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs sm:text-sm text-center transition flex items-center justify-center gap-2 shadow-lg shadow-amber-600/30 active:scale-95"
+                  class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs sm:text-sm text-center transition flex items-center justify-center gap-2 shadow-md shadow-amber-600/20 active:scale-95"
                   title="在新分頁開啟互動運算模型或模擬器"
                 >
                   <i class="fa-solid fa-calculator"></i>
@@ -1787,17 +1787,17 @@
             </div>
 
             ${hasExtraTools ? `
-              <div class="pt-2 border-t border-slate-800/60 flex flex-wrap items-center gap-2.5 text-xs">
+              <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2.5 text-xs">
                 ${item.htmlTheory ? `
-                  <a href="${resolveUrl(item.htmlTheory, currentTier2)}" target="_blank" class="py-1.5 px-3 rounded-lg bg-teal-900/60 hover:bg-teal-800 text-teal-300 border border-teal-700 font-bold transition flex items-center gap-1.5 shadow">
+                  <a href="${resolveUrl(item.htmlTheory, currentTier2)}" target="_blank" class="py-1.5 px-3 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 hover:text-teal-800 border border-teal-200 font-bold transition flex items-center gap-1.5 shadow-sm">
                     <i class="fa-solid fa-graduation-cap"></i>
                     <span>第3-7項財務計算講義 (Word網頁版)</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                   </a>
                 ` : ''}
                 ${item.docxTheory ? `
-                  <a href="${resolveUrl(item.docxTheory, currentTier2)}" download class="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition flex items-center gap-1.5 shadow">
-                    <i class="fa-regular fa-file-word text-emerald-400"></i>
+                  <a href="${resolveUrl(item.docxTheory, currentTier2)}" download class="py-1.5 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-950 border border-slate-200 font-bold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-regular fa-file-word text-emerald-600"></i>
                     <span>下載第3-7項財務計算 Word 原生公式檔 (.docx)</span>
                     <i class="fa-solid fa-download text-[9px]"></i>
                   </a>
@@ -1850,9 +1850,9 @@
 
       if (tab === 'html') {
         btnH.className = 'px-2 py-0.5 rounded font-bold bg-sky-600 text-white';
-        btnT.className = 'px-2 py-0.5 rounded font-bold text-slate-400 hover:text-white';
+        btnT.className = 'px-2 py-0.5 rounded font-bold text-slate-600 hover:text-slate-900';
       } else {
-        btnH.className = 'px-2 py-0.5 rounded font-bold text-slate-400 hover:text-white';
+        btnH.className = 'px-2 py-0.5 rounded font-bold text-slate-600 hover:text-slate-900';
         btnT.className = 'px-2 py-0.5 rounded font-bold bg-amber-600 text-white';
       }
 
