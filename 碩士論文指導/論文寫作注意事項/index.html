@@ -104,6 +104,40 @@ code{background:var(--surface2);padding:1px 6px;border-radius:6px;font-size:.92e
 .rubric-bar div{display:grid;place-items:center;padding:2px;text-align:center;line-height:1.2}
 footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);margin-top:52px;padding-top:18px}
 .flash{outline:3px solid var(--gold);outline-offset:3px}
+/* stage gate */
+.gate{margin:26px 0 8px;scroll-margin-top:70px;background:var(--surface);border:2px solid var(--teal);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.gate-head h2{margin:0 0 6px;font-size:clamp(1.4rem,4vw,1.9rem)}
+.gate-head p{margin:6px 0;color:var(--muted)}
+.gate-principle{background:var(--gold-soft);border-radius:12px;padding:13px 16px;margin:14px 0}
+.gate-status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.gate-status strong{font-size:1.08rem;color:var(--navy2)}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.step-btn{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:12px;padding:10px 8px;cursor:pointer;text-align:center;font-weight:700;font-size:.86rem;line-height:1.45;min-height:64px}
+.step-btn .num{display:block;font-size:1.05rem;font-weight:900}
+.step-btn.passed{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.step-btn.current{background:var(--teal);color:#fff;border-color:var(--teal)}
+.step-btn.viewing{outline:3px solid var(--gold);outline-offset:2px}
+.gate-detail{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+.gate-detail h3{margin:0 0 8px;font-size:1.25rem}
+.gate-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.gate-meta .mini p{margin:4px 0}
+.gate-checks{margin:12px 0}
+.gate-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{background:var(--red);color:#fff}
+@media(prefers-color-scheme:dark){.btn.danger{background:#8c2b26}}
+.gate-hint{color:var(--muted);font-size:.94rem;margin:8px 0 0}
+.gate-remedy{display:none;background:var(--red-soft);border-radius:12px;padding:14px 16px;margin-top:14px}
+.gate-remedy.show{display:block}
+.gate-flow{max-width:620px;margin:16px auto 4px}
+.gate-flow svg{width:100%;height:auto;display:block}
+.flow-step{cursor:pointer}
+.flow-step:focus{outline:none}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;color:var(--muted);font-size:.92rem;margin:10px 0 2px}
+.flow-legend .sw{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:6px}
+.flow-legend .sw.pass{border-top:3px solid var(--green)}
+.flow-legend .sw.back{border-top:3px dashed #d95d26}
+.flow-legend .sw.dia{width:12px;height:12px;border:2px solid var(--gold);transform:rotate(45deg);margin-right:10px}
 @media(max-width:820px){
   .paths,.grid2,.grid3{grid-template-columns:1fr}
   .topnav .brand{display:none}
@@ -115,13 +149,17 @@ footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);marg
   td::before{content:attr(data-l);display:block;font-weight:900;color:var(--teal);font-size:.82rem}
   .rubric-bar{flex-wrap:wrap;height:auto}.rubric-bar div{flex:1 1 30%;min-height:38px}
   .card{padding:16px}
+  .stepper{grid-template-columns:repeat(2,1fr)}
+  .gate{padding:16px}
+  .gate-meta{grid-template-columns:1fr}
+  .gate-actions .btn{flex:1 1 100%}
 }
 </style>
 </head>
 <body>
 <nav class="topnav"><div class="topnav-in">
   <span class="brand">論文寫作指南</span>
-  <a href="#zone-a">A 研究準備</a><a href="#zone-b">B 五章寫作</a><a href="#zone-c">C 研究方法</a><a href="#zone-d">D 規範與範例</a><a href="#zone-e">E 實作與口試</a>
+  <a href="#stage-gate">研究進度流程</a><a href="#zone-a">A 研究準備</a><a href="#zone-b">B 五章寫作</a><a href="#zone-c">C 研究方法</a><a href="#zone-d">D 規範與範例</a><a href="#zone-e">E 實作與口試</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -142,8 +180,32 @@ footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);marg
     <a class="path" href="#qual"><h3>質化路徑</h3><p>個案、訪談與主題分析。重點是證據鏈，不是把訪談逐字稿貼滿。</p></a>
     <a class="path" href="#mixed"><h3>混合路徑</h3><p>量化＋質化整合。兩邊要互相回答問題，不是兩篇小論文拼在一起。</p></a>
   </div>
+  <section class="gate" id="stage-gate" data-search="研究進度流程 階段檢核門 Stage Gate 退回 補救 進度">
+    <div class="gate-head">
+      <h2>研究進度流程架構（階段檢核門 Stage Gate）</h2>
+      <p>先在這裡確認你在哪一步：每一步檢核全部通過，才能進入下一步；未通過，就退回指定步驟補救，不要帶著問題往下寫。</p>
+    </div>
+    <div class="gate-principle"><strong>原則：</strong>每一關都是檢核門（Stage Gate），通過才往下走；退回不是失敗，是避免帶著問題寫到最後才整篇重做。每一關的通過都要與指導教授確認，學生自評不能取代教授確認。</div>
+    <div class="flow-legend" aria-label="流程圖圖例">
+      <span><span class="sw pass"></span>綠色＝通過往下</span>
+      <span><span class="sw back"></span>橘紅虛線＝未通過退回</span>
+      <span><span class="sw dia"></span>菱形＝檢核判斷</span>
+      <span>點流程圖方框可跳到該步檢核</span>
+    </div>
+    <div class="gate-flow" id="gateFlow"></div>
+    <div class="gate-status">
+      <strong id="gateStatus">目前在第 1 步／共 10 步</strong>
+      <span>完成進度：<strong id="gatePct">0%</strong></span>
+      <button class="btn ghost" id="gateReset" type="button">重置進度</button>
+    </div>
+    <div class="scorebar"><div id="gateBar" style="width:0%"></div></div>
+    <div class="stepper" id="gateStepper" aria-label="研究進度十步驟"></div>
+    <div class="gate-detail" id="gateDetail"></div>
+    <div class="gate-remedy" id="gateRemedy" role="alert"></div>
+  </section>
+
   <nav class="zonenav" aria-label="五大分區">
-    <a href="#zone-a">A 研究準備</a><a href="#zone-b">B 論文五章寫作</a><a href="#zone-c">C 研究方法學習中心</a><a href="#zone-d">D 學術規範與範例論文</a><a href="#zone-e">E 實作與口試中心</a>
+    <a href="#stage-gate">研究進度流程</a><a href="#zone-a">A 研究準備</a><a href="#zone-b">B 論文五章寫作</a><a href="#zone-c">C 研究方法學習中心</a><a href="#zone-d">D 學術規範與範例論文</a><a href="#zone-e">E 實作與口試中心</a>
   </nav>
   <div class="callout gold"><strong>適用範圍提醒</strong>本站是通用教學指引，不是校規。銘傳大學各系所的論文格式、口試程序、畢業與修課規定，一律以系所最新公告及指導教授指示為準；本站提到的篇幅比例、受訪人數、評分權重等均為教學建議，非學校硬性規定。</div>
 
@@ -772,13 +834,175 @@ document.getElementById('checkReset').addEventListener('click',function(){
 });
 updateCheck();
 
+// ---------- 研究進度流程（Stage Gate） ----------
+var gateSteps=[
+ {name:"題目與可行性確認",purpose:"確認題目具體、資料拿得到、範圍做得完，再開始投入。",output:"題目健檢表、初步文獻清單、資料可行性實測結果",checks:["題目已具體到對象、核心變數與範圍","資料已實際下載／申請實測，欄位與期間符合預期","範圍與樣本在畢業期限內做得完","已與指導教授確認題目方向"],retreat:1,remedy:"留在第 1 步重新縮小題目：縮對象、縮期間或換可取得的資料來源，重新做題目健檢與資料實測，通過前不進下一步。"},
+ {name:"文獻探討與研究缺口",purpose:"用證據指出過去研究缺了什麼，證明本研究有存在的理由。",output:"文獻整理矩陣、缺口陳述",checks:["核心文獻已整理成矩陣並彼此比較","缺口有文獻證據支持，不只是「國內研究較少」","缺口類型已講清楚（理論／實證／情境／機制等）","已與指導教授確認缺口成立"],retreat:1,remedy:"退回第 1 步：重新確認題目價值，或補讀文獻找到真正的缺口；若缺口不存在，就調整題目，不要硬湊。"},
+ {name:"研究問題、假說／命題與研究架構",purpose:"把缺口轉成可回答的問題與可檢驗的假說／命題。",output:"目的—問題—假說對照表、架構圖",checks:["每個研究目的都具體到可以被回答","假說／命題有理論與機制推導","目的、問題、假說逐條對應","架構圖能一頁講通變數／概念關係"],retreat:2,remedy:"退回第 2 步補理論：回到文獻補足理論基礎與機制推導，再回來重寫問題、假說與架構。"},
+ {name:"研究設計與方法選擇",purpose:"讓方法與研究問題匹配，產出問題需要的證據。",output:"方法章草稿、變數定義表或訪談大綱",checks:["方法由研究問題決定，與問題匹配","樣本／受訪者選擇有明確依據","變數定義或訪談大綱完整可執行","分析方式與診斷／品質控管已事先規劃"],retreat:3,remedy:"退回第 3 步修正問題或架構：若方法回答不了問題，就改問題或架構，不要硬套不合適的方法。"},
+ {name:"倫理審查、資料授權與蒐集準備",purpose:"在蒐集任何資料之前，先把授權、同意與工具準備好。",output:"倫理／知情同意文件、公司資料授權、問卷前測或訪談試訪紀錄",checks:["倫理審查（若需）已核准","公司資料授權與知情同意文件齊備","問卷前測或訪談試訪已完成，工具可用","個資去識別化與資料保存方式已規劃"],retreat:4,remedy:"退回第 4 步調整設計：授權拿不到就改設計或資料來源。嚴禁先蒐集再補授權。"},
+ {name:"資料蒐集與清理",purpose:"取得完整、可追溯的資料，並留下清理紀錄。",output:"原始資料備份、清理紀錄、樣本排除清單",checks:["原始資料已備份且唯讀保存","清理步驟有紀錄、可重現","樣本排除逐筆有理由","資料完整性已檢查（遺漏、異常值）"],retreat:5,remedy:"退回第 5 步補蒐集或修正工具：資料不足或工具出問題時，回到準備階段修正後再補蒐集。"},
+ {name:"資料分析",purpose:"用事先規劃的方法產出可重現、可信的結果。",output:"分析程式與原始輸出、診斷檢定結果",checks:["分析程式與原始輸出完整保留","模型診斷／質化品質檢核通過","結果換人重跑可以重現","所有主要設定結果都完整報告"],retreat:6,remedy:"退回第 6 步查資料（清理或樣本問題），或第 4 步查方法（設計問題）。禁止換模型、換樣本換到顯著為止。"},
+ {name:"結果呈現與討論",purpose:"忠實呈現結果，並與文獻對話解釋意涵。",output:"第四章草稿、圖表",checks:["結果忠實呈現，包含不顯著的結果","討論有與既有文獻對話","圖表編號、單位、來源齊全","正文數字與表格完全一致"],retreat:7,remedy:"退回第 7 步重跑或補分析：結果站不住或討論缺證據時，先補分析再回來寫討論。"},
+ {name:"結論、貢獻與全文整合",purpose:"回答最初的研究目的，講清貢獻，且推論不超出證據。",output:"第五章、摘要、全文檢核表",checks:["目的—方法—結果—結論對照一致","貢獻具體（理論／實證／方法／實務）","推論不超出證據範圍","摘要含背景、目的、方法、結果、結論"],retreat:8,remedy:"退回第 8 步修正討論，或第 3 步核對目的：結論對不上目的時，回到討論或最初目的逐條核對。"},
+ {name:"口試準備、修正與繳交",purpose:"證明論文是你做的、你懂的，並依委員意見完成修正。",output:"口試簡報、修正對照表、定稿",checks:["能回答方法、結果與限制問題","簡報每頁一個訊息、圖表清晰","已依委員意見逐項修正並做對照表","定稿格式與繳交文件符合系所規定"],retreat:9,remedy:"退回對應章節的步驟修正（例如方法問題退回第 4 步、結果問題退回第 7–8 步），修正完成後再送；預設先退回第 9 步核對全文整合。"}
+];
+var GATE_KEY='thesis-stage-gate-v1';
+var gateState={current:1,view:1,passed:[],checks:{}};
+try{var saved=JSON.parse(localStorage.getItem(GATE_KEY)||'null');if(saved&&saved.current)gateState=saved;}catch(e){}
+if(!gateState.view)gateState.view=gateState.current;
+function gateSave(){try{localStorage.setItem(GATE_KEY,JSON.stringify(gateState));}catch(e){}}
+var gateShort=[
+ ["題目與可行性","健檢表・文獻清單・資料實測"],
+ ["文獻與研究缺口","文獻矩陣・缺口陳述"],
+ ["問題、假說與架構","對照表・架構圖"],
+ ["研究設計與方法","方法草稿・變數表／訪談大綱"],
+ ["倫理、授權與準備","同意文件・授權・前測紀錄"],
+ ["資料蒐集與清理","原始備份・清理紀錄・排除清單"],
+ ["資料分析","程式與輸出・診斷結果"],
+ ["結果呈現與討論","第四章草稿・圖表"],
+ ["結論、貢獻與整合","第五章・摘要・檢核表"],
+ ["口試、修正與繳交","簡報・修正對照表・定稿"]
+];
+function gateRenderFlow(){
+  var W=400,boxX=36,boxW=264,cx=168,stepH=156,top=82;
+  var lastBoxY=top+9*stepH,lastDiaCy=lastBoxY+112,endCy=lastDiaCy+72,H=endCy+44;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="研究進度十步檢核門流程圖">';
+  s+='<defs>'
+    +'<marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1e7a34"/></marker>'
+    +'<marker id="arrO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d95d26"/></marker>'
+    +'<marker id="arrN" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0e7c7b"/></marker>'
+    +'</defs>';
+  // start
+  s+='<ellipse cx="'+cx+'" cy="34" rx="118" ry="27" fill="#123a5c"/>';
+  s+='<text x="'+cx+'" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">開始：有研究想法</text>';
+  s+='<line x1="'+cx+'" y1="61" x2="'+cx+'" y2="'+(top-4)+'" stroke="#0e7c7b" stroke-width="2.5" marker-end="url(#arrN)"/>';
+  gateSteps.forEach(function(st,i){
+    var n=i+1,boxY=top+i*stepH,boxCy=boxY+33,diaCy=boxY+112;
+    var passed=gateState.passed.indexOf(n)>-1;
+    var current=(n===gateState.current&&!passed);
+    var viewing=(n===gateState.view);
+    var fill=passed?'#e6f4ea':current?'#0e7c7b':'#eef3f6';
+    var stroke=viewing?'#b8860b':passed?'#1e7a34':current?'#0b5f5e':'#b9c7d1';
+    var titleFill=current?'#ffffff':passed?'#1e7a34':'#52636f';
+    var subFill=current?'#d9f2f1':'#7a8b97';
+    // retreat arrow (draw first, behind boxes)
+    var target=st.retreat,targetCy=top+(target-1)*stepH+33;
+    var railX=356+(i%3)*10;
+    s+='<path d="M'+(cx+82)+' '+diaCy+' H'+railX+' V'+targetCy+' H'+(boxX+boxW+5)+'" fill="none" stroke="#d95d26" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrO)"/>';
+    var midY=(diaCy+targetCy)/2;
+    s+='<text x="'+(railX+13)+'" y="'+midY+'" font-size="10.5" fill="#c24e1d" text-anchor="middle" transform="rotate(-90 '+(railX+13)+' '+midY+')">否 → 退回第 '+target+' 步補救'+(n===1?'（重縮題目）':'')+'</text>';
+    // step box
+    s+='<g class="flow-step" data-flow-step="'+n+'" tabindex="0" role="button" aria-label="跳到第 '+n+' 步檢核：'+st.name+'">';
+    s+='<rect x="'+boxX+'" y="'+boxY+'" width="'+boxW+'" height="66" rx="14" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(viewing||current?3.5:2)+'"/>';
+    s+='<text x="'+cx+'" y="'+(boxY+29)+'" text-anchor="middle" font-size="15.5" font-weight="900" fill="'+titleFill+'">'+(passed?'✓ ':'')+'第 '+n+' 步　'+gateShort[i][0]+'</text>';
+    s+='<text x="'+cx+'" y="'+(boxY+51)+'" text-anchor="middle" font-size="11.5" fill="'+subFill+'">產出：'+gateShort[i][1]+'</text>';
+    s+='</g>';
+    // arrow box -> diamond
+    s+='<line x1="'+cx+'" y1="'+(boxY+66)+'" x2="'+cx+'" y2="'+(diaCy-33)+'" stroke="#0e7c7b" stroke-width="2.5" marker-end="url(#arrN)"/>';
+    // diamond
+    var diaFill=passed?'#fbf3dd':current?'#fff7e0':'#f4f6f8';
+    s+='<polygon points="'+cx+','+(diaCy-30)+' '+(cx+82)+','+diaCy+' '+cx+','+(diaCy+30)+' '+(cx-82)+','+diaCy+'" fill="'+diaFill+'" stroke="#b8860b" stroke-width="2"/>';
+    s+='<text x="'+cx+'" y="'+(diaCy-2)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5c08">通過標準</text>';
+    s+='<text x="'+cx+'" y="'+(diaCy+15)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5c08">全數達成？</text>';
+    // yes arrow down
+    var nextY=(n<10)?(top+n*stepH):(endCy-30);
+    s+='<line x1="'+cx+'" y1="'+(diaCy+30)+'" x2="'+cx+'" y2="'+(nextY-4)+'" stroke="#1e7a34" stroke-width="2.5" marker-end="url(#arrG)"/>';
+    s+='<text x="'+(cx+10)+'" y="'+((diaCy+30+nextY)/2+4)+'" font-size="11.5" font-weight="700" fill="#1e7a34">是・通過 ✓</text>';
+  });
+  // end
+  s+='<ellipse cx="'+cx+'" cy="'+endCy+'" rx="132" ry="29" fill="#1e7a34"/>';
+  s+='<text x="'+cx+'" y="'+(endCy+6)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">完成：口試通過、定稿繳交</text>';
+  s+='</svg>';
+  document.getElementById('gateFlow').innerHTML=s;
+  document.querySelectorAll('[data-flow-step]').forEach(function(g){
+    function go(){
+      gateState.view=parseInt(g.getAttribute('data-flow-step'),10);gateSave();gateRender();
+      document.getElementById('gateDetail').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    g.addEventListener('click',go);
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+}
+function gateRender(){
+  gateRenderFlow();
+  var stepper=document.getElementById('gateStepper');stepper.innerHTML='';
+  gateSteps.forEach(function(s,i){
+    var n=i+1,b=document.createElement('button');b.type='button';b.className='step-btn';
+    if(gateState.passed.indexOf(n)>-1)b.classList.add('passed');
+    if(n===gateState.current&&gateState.passed.indexOf(n)===-1)b.classList.add('current');
+    if(n===gateState.view)b.classList.add('viewing');
+    b.innerHTML='<span class="num">'+(gateState.passed.indexOf(n)>-1?'✓':'')+' 第 '+n+' 步</span>'+s.name;
+    b.setAttribute('aria-label','查看第 '+n+' 步：'+s.name);
+    b.addEventListener('click',function(){gateState.view=n;gateSave();gateRender();});
+    stepper.appendChild(b);
+  });
+  var done=gateState.passed.length,pct=Math.round(done/10*100);
+  document.getElementById('gatePct').textContent=pct+'%';
+  document.getElementById('gateBar').style.width=pct+'%';
+  document.getElementById('gateStatus').textContent=done>=10?'十步全部通過，恭喜完成！':'目前在第 '+gateState.current+' 步／共 10 步';
+  var n=gateState.view,s=gateSteps[n-1];
+  var checked=gateState.checks[n]||[];
+  var isCurrent=(n===gateState.current&&gateState.passed.indexOf(n)===-1);
+  var isPassed=gateState.passed.indexOf(n)>-1;
+  var html='<h3>第 '+n+' 步：'+s.name+(isPassed?'（已通過 ✓）':isCurrent?'（目前步驟）':'（尚未到達）')+'</h3>';
+  html+='<p><strong>目的：</strong>'+s.purpose+'</p>';
+  html+='<div class="gate-meta"><div class="mini"><h4>本步產出（交付物）</h4><p>'+s.output+'</p></div>';
+  html+='<div class="mini"><h4>不通過退回</h4><p>'+(n===1?'留在第 1 步重縮題目':'退回第 '+s.retreat+' 步')+'。'+s.remedy+'</p></div></div>';
+  html+='<h4>通過標準（全部勾選才能進入下一步）</h4><div class="gate-checks">';
+  s.checks.forEach(function(c,i){
+    html+='<label class="check-item'+(checked.indexOf(i)>-1?' done':'')+'"><input type="checkbox" data-gate-check="'+i+'" '+(checked.indexOf(i)>-1?'checked':'')+(isCurrent?'':' disabled')+'><span>'+c+'</span></label>';
+  });
+  html+='</div>';
+  var remain=s.checks.length-checked.length;
+  html+='<div class="gate-actions">';
+  html+='<button class="btn" id="gatePass" type="button" '+((isCurrent&&remain===0)?'':'disabled')+'>確認通過，進入下一步</button>';
+  html+='<button class="btn danger" id="gateFail" type="button" '+(isCurrent?'':'disabled')+'>未通過，退回前一步</button>';
+  html+='</div>';
+  if(isCurrent&&remain>0)html+='<p class="gate-hint">還差 '+remain+' 項通過標準未勾選，全部勾選後才能進入下一步。</p>';
+  if(isPassed)html+='<p class="gate-hint">這一步已通過。點上方目前步驟繼續檢核。</p>';
+  if(!isCurrent&&!isPassed)html+='<p class="gate-hint">這一步尚未到達，先完成目前第 '+gateState.current+' 步的檢核。</p>';
+  document.getElementById('gateDetail').innerHTML=html;
+  document.querySelectorAll('[data-gate-check]').forEach(function(box){
+    box.addEventListener('change',function(){
+      var idx=parseInt(box.getAttribute('data-gate-check'),10);
+      var arr=gateState.checks[n]||[];
+      if(box.checked&&arr.indexOf(idx)===-1)arr.push(idx);
+      if(!box.checked)arr=arr.filter(function(x){return x!==idx;});
+      gateState.checks[n]=arr;gateSave();gateRender();
+    });
+  });
+  var passBtn=document.getElementById('gatePass'),failBtn=document.getElementById('gateFail');
+  if(passBtn)passBtn.addEventListener('click',function(){
+    if(gateState.passed.indexOf(n)===-1)gateState.passed.push(n);
+    document.getElementById('gateRemedy').className='gate-remedy';
+    if(n<10){gateState.current=n+1;gateState.view=n+1;}
+    gateSave();gateRender();
+    document.getElementById('stage-gate').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  if(failBtn)failBtn.addEventListener('click',function(){
+    var target=s.retreat;
+    gateState.passed=gateState.passed.filter(function(x){return x<target;});
+    gateState.current=target;gateState.view=target;gateSave();gateRender();
+    var r=document.getElementById('gateRemedy');
+    r.innerHTML='<strong>未通過補救動作（已退回第 '+target+' 步）</strong><br>'+s.remedy;
+    r.className='gate-remedy show';
+  });
+}
+document.getElementById('gateReset').addEventListener('click',function(){
+  gateState={current:1,view:1,passed:[],checks:{}};gateSave();
+  document.getElementById('gateRemedy').className='gate-remedy';gateRender();
+});
+gateRender();
+
 // ---------- 搜尋快速跳轉 ----------
 var searchInput=document.getElementById('siteSearch'),resultsEl=document.getElementById('searchResults');
 var index=[];
 document.querySelectorAll('[data-search]').forEach(function(el){
-  var title=el.querySelector('h3')?el.querySelector('h3').textContent:'';
+  var titleEl=el.querySelector('h3')||el.querySelector('h2');
+  var title=titleEl?titleEl.textContent:'';
   var zone=el.closest('section.zone');
-  var zoneName=zone?zone.querySelector('h2').textContent:'';
+  var zoneName=zone?zone.querySelector('h2').textContent:'研究進度流程';
   index.push({el:el,title:title,zone:zoneName,text:(title+' '+el.getAttribute('data-search')).toLowerCase()});
 });
 searchInput.addEventListener('input',function(){
