@@ -58,7 +58,7 @@
 
 ### 5. 📚 碩士論文與實證研究
 - **碩士論文指導：碩士在職專班論文寫作注意事項**
-  [線上子網站](https://williamslchang-blip.github.io/master-portal/%E7%A2%A9%E5%A3%AB%E8%AB%96%E6%96%87%E6%8C%87%E5%B0%8E/%E8%AB%96%E6%96%87%E5%AF%AB%E4%BD%9C%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85/index.html) ‧ 研究準備、論文五章寫作、研究方法學習中心、學術規範與教學範例論文、實作與口試中心（含題目健檢與 32 項檢核表）。
+  [線上子網站](https://williamslchang-blip.github.io/master-portal/%E7%A2%A9%E5%A3%AB%E8%AB%96%E6%96%87%E6%8C%87%E5%B0%8E/%E8%AB%96%E6%96%87%E5%AF%AB%E4%BD%9C%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85/index.html) ‧ 研究準備、論文五章寫作、研究方法學習中心、學術規範與教學範例論文、實作與口試中心（含題目健檢與 32 項檢核表）。另有 [PPT 版投影片網頁](https://williamslchang-blip.github.io/master-portal/%E7%A2%A9%E5%A3%AB%E8%AB%96%E6%96%87%E6%8C%87%E5%B0%8E/%E8%AB%96%E6%96%87%E5%AF%AB%E4%BD%9C%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85-PPT%E7%89%88/index.html)（34 張，鍵盤翻頁、目錄、講者備忘、全螢幕、列印友善）。
 - 台灣金金併與金融整併（TEJ 實證研究）
 - 元大台灣50 ETF成分股調整（事件研究法 Event Study）
 

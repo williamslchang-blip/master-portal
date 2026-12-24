@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>碩士在職專班論文寫作注意事項（PPT 版）</title>
+<style>
+:root{--navy:#123a5c;--navy2:#0d2c46;--gold:#b8860b;--gold2:#e0b54f;--ink:#16232e;--muted:#52636f;--line:#d7e0e8;--soft:#eef3f6;--red:#b3261e;--green:#1e7a34;--orange:#c24e1d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a1f33;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);container-type:size;background:#fff;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:4.2cqw 5cqw 5cqw;display:none;flex-direction:column;background:#fff;overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:"";position:absolute;top:0;left:0;right:0;height:.55cqw;background:linear-gradient(90deg,var(--navy) 70%,var(--gold2) 70%)}
+.kicker{color:var(--gold);font-weight:700;font-size:1.35cqw;letter-spacing:.35em;margin-bottom:.8cqw}
+h2{color:var(--navy);font-size:3.1cqw;line-height:1.25;margin-bottom:1.6cqw}
+h3{color:var(--navy);font-size:1.9cqw;margin:1cqw 0 .6cqw}
+p,li{font-size:1.62cqw;line-height:1.55}
+ul{list-style:none}
+li{padding-left:1.6cqw;position:relative;margin-bottom:.75cqw}
+li::before{content:"▸";position:absolute;left:0;color:var(--gold);font-weight:700}
+li b,p b{color:var(--navy)}
+.lead{font-size:1.85cqw;color:var(--muted);margin-bottom:1.4cqw}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;flex:1;min-height:0}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.8cqw}
+.card{background:var(--soft);border-top:.45cqw solid var(--navy);border-radius:.8cqw;padding:1.6cqw}
+.card.gold{border-top-color:var(--gold2)}
+.card h3{margin-top:0}
+.card p{font-size:1.5cqw}
+.callout{background:#fbf3dd;border-left:.5cqw solid var(--gold2);border-radius:.6cqw;padding:1.2cqw 1.6cqw;margin-top:1.4cqw;font-size:1.55cqw;line-height:1.55}
+.callout.red{background:#fdecea;border-left-color:var(--red)}
+.callout.green{background:#e6f4ea;border-left-color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:1.42cqw;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:.85cqw 1cqw;font-size:1.45cqw}
+td{padding:.8cqw 1cqw;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f6f9fb}
+td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.small{font-size:1.3cqw;color:var(--muted)}
+/* cover */
+.cover{background:linear-gradient(135deg,var(--navy2),var(--navy) 60%,#1b4f7a);color:#fff;justify-content:center}
+.cover::before{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.cover .kicker{color:var(--gold2)}
+.cover h1{font-size:5.2cqw;line-height:1.3;margin-bottom:1.6cqw}
+.cover .sub{font-size:2.1cqw;color:#cfe2f2;line-height:1.6}
+.cover .meta{margin-top:3cqw;font-size:1.5cqw;color:#9fc0da}
+/* divider */
+.divider{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;justify-content:center}
+.divider::before{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.divider .big{font-size:8cqw;font-weight:900;color:var(--gold2);line-height:1}
+.divider h2{color:#fff;font-size:4.2cqw;margin:.8cqw 0}
+.divider p{color:#cfe2f2;font-size:1.9cqw;max-width:80%}
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1cqw}
+.gate{background:var(--soft);border:2px solid var(--navy);border-radius:.8cqw;padding:1.1cqw;position:relative}
+.gate .n{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:50%;width:2.2cqw;height:2.2cqw;line-height:2.2cqw;text-align:center;font-size:1.3cqw;margin-bottom:.5cqw}
+.gate h4{color:var(--navy);font-size:1.55cqw;line-height:1.35;margin-bottom:.4cqw}
+.gate p{font-size:1.22cqw;color:var(--muted);line-height:1.45}
+.gate .dia{color:var(--gold);font-size:1.2cqw;font-weight:700}
+/* toc slide */
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.toc-item{display:flex;gap:1.4cqw;align-items:flex-start;background:var(--soft);border-radius:.8cqw;padding:1.5cqw;cursor:pointer}
+.toc-item:hover{background:#e2ecf4}
+.toc-item .letter{font-size:3cqw;font-weight:900;color:var(--gold);line-height:1}
+.toc-item h3{margin:0 0 .3cqw}
+.toc-item p{font-size:1.4cqw;color:var(--muted)}
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--gold2);z-index:50;transition:width .25s}
+#hud{position:fixed;right:14px;bottom:12px;z-index:50;display:flex;gap:8px;align-items:center}
+#hud button{background:rgba(18,58,92,.85);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#hud button:hover{background:var(--navy)}
+#counter{color:#fff;font-size:14px;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:8px}
+.zone{position:fixed;top:0;bottom:0;width:12%;z-index:40;cursor:pointer}
+#zoneL{left:0}#zoneR{right:0}
+#tocOverlay{position:fixed;inset:0;background:rgba(10,31,51,.96);z-index:60;display:none;overflow:auto;padding:40px}
+#tocOverlay.open{display:block}
+#tocOverlay h2{color:#fff;font-size:28px;margin-bottom:20px}
+#tocOverlay .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+#tocOverlay button{text-align:left;background:rgba(255,255,255,.08);color:#e8f1f8;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 16px;font-size:16px;cursor:pointer;font-family:inherit}
+#tocOverlay button:hover{background:rgba(224,181,79,.25)}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:32vh;overflow:auto;background:rgba(13,44,70,.97);color:#e8f1f8;z-index:55;padding:18px 28px;font-size:16px;line-height:1.7;display:none}
+#notes.open{display:block}
+#notes b{color:var(--gold2)}
+.notes-src{display:none}
+a{color:#0b5fa5}
+@media print{
+ body{overflow:visible;background:#fff}
+ #stage{position:static;display:block}
+ #deck{width:100%;height:auto;box-shadow:none;container-type:normal}
+ .slide{position:relative;display:flex!important;width:100%;height:100vh;page-break-after:always;padding:40px 48px}
+ .slide::before{height:6px}
+ h2{font-size:30px}p,li{font-size:16px}table{font-size:14px}th{font-size:14px}
+ .kicker{font-size:13px}.lead{font-size:18px}.small{font-size:12px}
+ .cover h1{font-size:46px}.cover .sub{font-size:20px}
+ .divider .big{font-size:70px}.divider h2{font-size:38px}.divider p{font-size:18px}
+ #bar,#hud,.zone,#tocOverlay,#notes{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- 1 封面 -->
+<section class="slide cover" data-title="封面">
+ <div class="kicker">碩士論文指導 ‧ 教學簡報</div>
+ <h1>碩士在職專班<br>論文寫作注意事項</h1>
+ <p class="sub">從實務問題、學術理論到研究證據與管理貢獻（財金／企管為主）</p>
+ <p class="meta">操作：← → 或空白鍵翻頁 ‧ M 開目錄 ‧ N 講者備忘 ‧ F 全螢幕</p>
+ <div class="notes-src">本簡報為教學網站「碩士在職專班論文寫作注意事項」的投影片版，內容相同、方便課堂講授。提醒學生：本站是通用教學指引，不是校規；格式、口試與畢業規定以系所最新公告及指導教授指示為準。</div>
+</section>
+
+<!-- 2 三句話 -->
+<section class="slide" data-title="先記住三句話">
+ <div class="kicker">開場</div><h2>先記住三句話</h2>
+ <ul>
+  <li><b>論文 ≠ 工作報告、企劃書或心得</b></li>
+  <li><b>方法由研究問題決定</b>，不可先選迴歸或訪談再找題目</li>
+  <li><b>在職生的優勢</b>：把工作經驗轉化為學術問題</li>
+ </ul>
+ <div class="cols3" style="margin-top:1.6cqw">
+  <div class="card"><h3>量化路徑</h3><p>財金資料、問卷、迴歸與因果推論。先確認資料拿得到，再談模型。</p></div>
+  <div class="card gold"><h3>質化路徑</h3><p>個案、訪談與主題分析。重點是證據鏈，不是把逐字稿貼滿。</p></div>
+  <div class="card"><h3>混合路徑</h3><p>量化＋質化整合，兩邊互相回答問題，不是兩篇小論文拼在一起。</p></div>
+ </div>
+ <div class="notes-src">第三句最重要：不是把公司內部簡報改個封面交出去。先讓學生判斷自己走哪條路徑，後面五大分區都圍繞這三條路徑展開。</div>
+</section>
+
+<!-- 3 總覽 -->
+<section class="slide" data-title="五大分區總覽">
+ <div class="kicker">總覽</div><h2>五大分區</h2>
+ <div class="toc-grid">
+  <div class="toc-item" data-go="5"><div class="letter">A</div><div><h3>研究準備</h3><p>在職生定位、題目轉化、FINER、研究缺口、定題前七項工作</p></div></div>
+  <div class="toc-item" data-go="10"><div class="letter">B</div><div><h3>論文五章寫作</h3><p>緒論→文獻→方法→結果→結論，一條論證鏈</p></div></div>
+  <div class="toc-item" data-go="16"><div class="letter">C</div><div><h3>研究方法學習中心</h3><p>質化／量化／混合、相關 vs 因果、財金專屬注意事項</p></div></div>
+  <div class="toc-item" data-go="24"><div class="letter">D</div><div><h3>學術規範與範例論文</h3><p>格式引用、AI 界線、倫理、14 篇教學範例</p></div></div>
+  <div class="toc-item" data-go="29"><div class="letter">E</div><div><h3>實作與口試中心</h3><p>32 項檢核表、常見 20 問、口試答辯、12 個月規劃</p></div></div>
+  <div class="toc-item" data-go="4"><div class="letter">◆</div><div><h3>研究進度流程</h3><p>10 道檢核門（Stage Gate）：通過才往下，未過退回補救</p></div></div>
+ </div>
+ <div class="notes-src">點任一卡片可直接跳到該分區。建議講授順序：先流程圖讓學生定位自己在哪一步，再依分區講。</div>
+</section>
+
+<!-- 4 流程圖 -->
+<section class="slide" data-title="研究進度流程：10 道檢核門">
+ <div class="kicker">研究進度流程</div><h2>10 道檢核門（Stage Gate）</h2>
+ <div class="gates">
+  <div class="gate"><span class="n">1</span><h4>題目與可行性</h4><p>健檢表・文獻清單・資料實測</p><p class="dia">◆ 未過：留在第1步重縮題目</p></div>
+  <div class="gate"><span class="n">2</span><h4>文獻與研究缺口</h4><p>文獻矩陣・缺口陳述</p><p class="dia">◆ 未過：退回第1步</p></div>
+  <div class="gate"><span class="n">3</span><h4>問題、假說與架構</h4><p>對照表・架構圖</p><p class="dia">◆ 未過：退回第2步補理論</p></div>
+  <div class="gate"><span class="n">4</span><h4>研究設計與方法</h4><p>方法草稿・變數表／訪談大綱</p><p class="dia">◆ 未過：退回第3步</p></div>
+  <div class="gate"><span class="n">5</span><h4>倫理、授權與準備</h4><p>同意文件・授權・前測紀錄</p><p class="dia">◆ 未過：退回第4步改設計</p></div>
+  <div class="gate"><span class="n">6</span><h4>資料蒐集與清理</h4><p>原始備份・清理紀錄・排除清單</p><p class="dia">◆ 未過：退回第5步</p></div>
+  <div class="gate"><span class="n">7</span><h4>資料分析</h4><p>程式與輸出・診斷結果</p><p class="dia">◆ 未過：退回第6步查資料</p></div>
+  <div class="gate"><span class="n">8</span><h4>結果呈現與討論</h4><p>第四章草稿・圖表</p><p class="dia">◆ 未過：退回第7步補分析</p></div>
+  <div class="gate"><span class="n">9</span><h4>結論、貢獻與整合</h4><p>第五章・摘要・檢核表</p><p class="dia">◆ 未過：退回第8步</p></div>
+  <div class="gate"><span class="n">10</span><h4>口試、修正與繳交</h4><p>簡報・修正對照表・定稿</p><p class="dia">◆ 未過：退回對應章節</p></div>
+ </div>
+ <div class="callout">原則：<b>每一關全部檢核通過才能往下</b>；退回不是失敗，是避免帶著問題寫到最後才整篇重做。每一關的通過都要與指導教授確認，學生自評不能取代教授確認。</div>
+ <div class="notes-src">網站版有互動流程圖與逐項勾選。課堂上可請學生指出自己目前在哪一步、卡在哪一關。嚴禁先蒐集再補授權（第5關）。</div>
+</section>
+
+<!-- 5 分隔A -->
+<section class="slide divider" data-title="A 研究準備（分隔頁）">
+ <div class="big">A</div><h2>研究準備</h2>
+ <p>題目定得好，後面兩年都輕鬆；題目定不好，方法再炫也救不回來。</p>
+</section>
+
+<!-- 6 在職vs一般 -->
+<section class="slide" data-title="在職專班 vs 一般碩士">
+ <div class="kicker">A 研究準備</div><h2>在職專班 vs 一般碩士：差別在哪？</h2>
+ <table>
+  <tr><th>面向</th><th>一般碩士</th><th>碩士在職專班</th></tr>
+  <tr><td>問題來源</td><td>多從文獻缺口出發</td><td>多從實務現場出發，再回頭接文獻</td></tr>
+  <tr><td>優勢</td><td>時間完整、方法訓練紮實</td><td>懂產業脈絡、有人脈與現場觀察</td></tr>
+  <tr><td>常見風險</td><td>題目太學術、離實務遠</td><td>寫成工作報告；公司資料拿不到或不能公開；時間被工作切碎</td></tr>
+  <tr><td>貢獻定位</td><td>理論貢獻為主</td><td>理論連結＋管理／政策意涵，兩者都要有</td></tr>
+ </table>
+ <div class="notes-src">在職生最大的兩個翻車點：寫成工作報告、公司資料拿不到。貢獻要同時有理論連結與管理意涵。</div>
+</section>
+
+<!-- 7 轉化 -->
+<section class="slide" data-title="把工作經驗轉化為學術問題">
+ <div class="kicker">A 研究準備</div><h2>把工作經驗轉化為學術問題</h2>
+ <table>
+  <tr><th>工作現場的說法（還不是題目）</th><th>轉化後的學術問題</th></tr>
+  <tr><td>「我們銀行推數位帳戶，開戶數一直上不去。」</td><td>知覺有用性、易用性與數位信任，如何影響開立數位帳戶的行為意圖？（TAM／UTAUT 問卷）</td></tr>
+  <tr><td>「老闆說 ESG 做得好，股價就會好。」</td><td>ESG 評級與經營績效及股價報酬是否存在關聯？在何種條件下較強？（Panel 資料）</td></tr>
+  <tr><td>「分行同仁都說數位轉型很痛苦。」</td><td>地方型銀行在資源受限下，數位轉型的阻力來源與因應策略為何？（個案＋深度訪談）</td></tr>
+ </table>
+ <div class="callout"><b>轉化公式：</b>現場現象 → 對象是誰 → 核心變數／概念 → 理論怎麼說 → 用什麼證據回答。五個空格填不滿，題目就還沒成形。</div>
+ <div class="notes-src">課堂練習：請學生用自己的工作現場說法套公式，填不滿的空格就是下一步要補的。</div>
+</section>
+
+<!-- 8 FINER -->
+<section class="slide" data-title="FINER 原則與研究缺口八型">
+ <div class="kicker">A 研究準備</div><h2>題目可行性：FINER 原則</h2>
+ <div class="cols">
+  <ul>
+   <li><b>F 可行</b>：資料拿得到、樣本夠、時間內做得完（最常翻車）</li>
+   <li><b>I 有趣</b>：至少你與指導教授覺得值得花一年</li>
+   <li><b>N 新穎</b>：補一個情境、機制或衡量缺口即可</li>
+   <li><b>E 倫理</b>：不侵犯個資、不洩漏機密、知情同意</li>
+   <li><b>R 相關</b>：對學術討論或實務決策有話可說</li>
+  </ul>
+  <div>
+   <h3>研究缺口八種類型（挑一種講清楚）</h3>
+   <p>理論缺口 ‧ 實證缺口 ‧ 方法缺口 ‧ 衡量缺口<br>情境缺口 ‧ 機制缺口 ‧ 異質性缺口 ‧ 時間缺口</p>
+   <div class="callout red"><b>題目用詞要誠實：</b>「影響／效果」要有因果設計支持；只有相關證據用「關聯／關係」。口試委員最愛在這裡追問。</div>
+  </div>
+ </div>
+ <div class="notes-src">缺口例子：衡量缺口如 ESG 分數來源各異；時間缺口如疫情後、法規上路後舊結論需重新檢驗。網站有題目健檢互動評分（40 分，非驗證量表）。</div>
+</section>
+
+<!-- 9 七項 -->
+<section class="slide" data-title="確認題目前先做完七項工作">
+ <div class="kicker">A 研究準備</div><h2>確認題目前，先做完這七項工作</h2>
+ <div class="cols">
+  <ul>
+   <li><b>初步文獻掃描</b>：讀 10–15 篇核心文獻，確認缺口真的存在</li>
+   <li><b>資料可行性實測</b>：真的下載／申請一次；公司資料先取得書面授權</li>
+   <li><b>樣本盤點</b>：母體是誰、能取得多少、有無系統性遺漏</li>
+   <li><b>方法匹配</b>：不會的方法預留學習時間</li>
+  </ul>
+  <ul>
+   <li><b>倫理與授權</b>：倫理審查、去識別化方式</li>
+   <li><b>架構草圖</b>：一頁畫出變數關係，講不通先別定題目</li>
+   <li><b>時程規劃</b>：倒推口試日期，留 Plan B 題目或備用資料</li>
+  </ul>
+ </div>
+ <div class="callout"><b>在職生時間管理：</b>固定時段推進（如兩個晚上＋週末半天），不要等「有空的一整天」；與指導教授定期開會並留下書面紀錄；先小規模試跑（pilot）再擴大。</div>
+ <div class="notes-src">資料授權常是最大瓶頸，提早確認。會議後寄一封確認信給老師，寫明共識與下一步，避免半年後雙方記憶不同。</div>
+</section>
+
+<!-- 10 分隔B -->
+<section class="slide divider" data-title="B 論文五章寫作（分隔頁）">
+ <div class="big">B</div><h2>論文五章寫作</h2>
+ <p>五章是一條論證鏈：問題 → 理論 → 方法 → 證據 → 結論。任何一章斷掉，整篇就垮。</p>
+</section>
+
+<!-- 11 五章對照 -->
+<section class="slide" data-title="量化五章 vs 質化五章">
+ <div class="kicker">B 論文五章寫作</div><h2>量化五章 vs 質化五章</h2>
+ <table>
+  <tr><th>章</th><th>量化論文</th><th>質化論文</th><th>建議篇幅*</th></tr>
+  <tr><td>一、緒論</td><td>背景、動機、目的、問題、範圍、名詞定義</td><td>背景、動機、目的、問題、個案情境簡介</td><td>約 10%</td></tr>
+  <tr><td>二、文獻探討</td><td>理論、實證回顧、假說推導</td><td>理論視角、概念框架、既有個案研究</td><td>約 25%</td></tr>
+  <tr><td>三、研究方法</td><td>架構、樣本、變數、模型、診斷</td><td>個案選擇、資料蒐集、編碼、品質控管</td><td>約 20%</td></tr>
+  <tr><td>四、結果與討論</td><td>敘述統計、迴歸結果、穩健性、討論</td><td>主題呈現、證據引用、跨個案比較、討論</td><td>約 35%</td></tr>
+  <tr><td>五、結論</td><td>結論、貢獻、意涵、限制、未來研究</td><td>結論、理論意涵、管理意涵、限制</td><td>約 10%</td></tr>
+ </table>
+ <p class="small">*篇幅比例為教學建議（10/25/20/35/10），非校規。第四章是論文的心臟——第四章最薄，通常代表分析還沒做完。</p>
+ <div class="notes-src">讓學生對照自己目前各章厚度自我診斷。</div>
+</section>
+
+<!-- 12 一二章 -->
+<section class="slide" data-title="第一章與第二章">
+ <div class="kicker">B 論文五章寫作</div><h2>第一章漏斗式背景 ‧ 第二章反流水帳</h2>
+ <div class="cols">
+  <div>
+   <h3>第一章：漏斗寫法</h3>
+   <ul>
+    <li>大環境趨勢 → 產業現象 → 具體問題 → 本研究切入點</li>
+    <li>研究目的要<b>具體到可以被回答</b>，與問題逐條對應</li>
+    <li>錯誤：動機只寫「個人興趣」、背景引用無出處數據</li>
+    <li>錯誤：名詞定義與後面變數定義不一致</li>
+   </ul>
+  </div>
+  <div>
+   <h3>第二章：文獻五層次</h3>
+   <ul>
+    <li>定義層 → 理論層 → 實證層 → 批判層 → 整合層</li>
+    <li>依主題或爭點組織，讓文獻彼此比較、對話</li>
+    <li>維護<b>文獻整理矩陣</b>：問題／理論／樣本／方法／發現／限制</li>
+    <li>假說推導：理論 → 機制 → 實證支持 → 假說</li>
+   </ul>
+  </div>
+ </div>
+ <div class="callout red"><b>流水帳警訊：</b>「A（2020）研究了……B（2021）研究了……」一段一篇、互不對話。委員會問：機制是什麼？在你的情境下為什麼成立？</div>
+ <div class="notes-src">目的範例：「探討 ESG 的影響」太空泛；「檢驗 ESG 評級與台灣上市櫃公司 ROA 及股價報酬之關聯，並比較不同產業差異」才可執行。</div>
+</section>
+
+<!-- 13 第三章 -->
+<section class="slide" data-title="第三章：方法寫到別人能重做">
+ <div class="kicker">B 論文五章寫作</div><h2>第三章：方法寫到別人能重做</h2>
+ <div class="cols">
+  <div>
+   <h3>量化第三章</h3>
+   <ul>
+    <li>研究架構與假說（編號與第二章一致）</li>
+    <li>樣本來源與篩選：每一步淘汰多少要交代</li>
+    <li><b>變數定義表</b>：定義、計算、來源、預期方向</li>
+    <li>模型設定、標準誤處理（如 cluster）</li>
+    <li>診斷與穩健性事先規劃，非事後補救</li>
+   </ul>
+  </div>
+  <div>
+   <h3>質化第三章七節</h3>
+   <ul>
+    <li>研究取向與設計理由、個案／場域邊界</li>
+    <li>分析單位（個人？部門？組織？事件？）</li>
+    <li>資料來源與蒐集程序、受訪者選擇邏輯</li>
+    <li>資料分析程序（編碼步驟、主題形成）</li>
+    <li>品質控管與研究倫理（三角檢證、匿名同意）</li>
+   </ul>
+  </div>
+ </div>
+ <p class="small">變數定義範例：RET 個股月報酬（含息與否註明）、ESG 評分（註明機構與公布時點，防前視偏誤）、SIZE ln（總資產）或 ln（市值）不可混用。</p>
+ <div class="notes-src">變數表其他範例：LEV 總負債／總資產、PB 股價淨值比（負淨值處理規則）、BETA（估計窗口與市場指數）。</div>
+</section>
+
+<!-- 14 第四章 -->
+<section class="slide" data-title="第四章：結果五層次與口試地雷">
+ <div class="kicker">B 論文五章寫作</div><h2>第四章：結果五層次寫法</h2>
+ <div class="cols">
+  <ul>
+   <li><b>樣本與敘述統計</b>：樣本長什麼樣、有無異常值</li>
+   <li><b>主要結果</b>：逐條對應假說，係數、顯著性、方向</li>
+   <li><b>經濟意涵</b>：效果多大，換算成實務單位</li>
+   <li><b>穩健性與延伸</b>：換衡量、換樣本、異質性</li>
+   <li><b>討論</b>：支持誰、推翻誰、為什麼不同</li>
+  </ul>
+  <div>
+   <h3>常見錯誤解讀（口試地雷）</h3>
+   <ul>
+    <li>p &gt; 0.05 ≠「沒有影響」，是「未獲統計支持」</li>
+    <li>顯著 ≠ 因果；相關設計用相關語言</li>
+    <li>DID 必須檢查平行趨勢</li>
+    <li>換模型到顯著＝p-hacking，屬學術不端</li>
+   </ul>
+  </div>
+ </div>
+ <div class="callout"><b>統計顯著 ≠ 經濟顯著：</b>只報星號不報大小，是第四章最常見的弱點。結果不顯著不等於失敗——檢查衡量、樣本、機制與情境，誠實報告。</div>
+ <div class="notes-src">係數顯著但小到無實務意義要誠實說；係數不小但不顯著可能是檢定力不足，也要討論。</div>
+</section>
+
+<!-- 15 第五章 -->
+<section class="slide" data-title="第五章：結論、貢獻與摘要">
+ <div class="kicker">B 論文五章寫作</div><h2>第五章：結論、貢獻與對照表</h2>
+ <table>
+  <tr><th>研究目的</th><th>方法</th><th>主要結果</th><th>結論</th></tr>
+  <tr><td>目的 1：……</td><td>Panel 迴歸</td><td>係數為正且顯著</td><td>假說 1 獲支持</td></tr>
+  <tr><td>目的 2：……</td><td>子樣本分析</td><td>僅大型企業顯著</td><td>效果具異質性</td></tr>
+ </table>
+ <ul style="margin-top:1.4cqw">
+  <li>結論回答「<b>我們知道了什麼新東西</b>」，不是重抄第四章</li>
+  <li>貢獻至少講清一種：理論／實證／方法／實務</li>
+  <li>限制誠實寫，未來研究從限制自然延伸</li>
+  <li><b>摘要五要素</b>：背景、目的、方法、結果、結論意涵（結果＋結論約佔一半）</li>
+ </ul>
+ <div class="notes-src">題目最後再檢查：對象、核心變數、範圍是否都在，因果用詞是否與設計相符。</div>
+</section>
+
+<!-- 16 分隔C -->
+<section class="slide divider" data-title="C 研究方法學習中心（分隔頁）">
+ <div class="big">C</div><h2>研究方法學習中心</h2>
+ <p>方法由研究問題決定。先想清楚要回答什麼，再選工具。</p>
+</section>
+
+<!-- 17 路徑對照 -->
+<section class="slide" data-title="質化／量化／混合：先選路徑">
+ <div class="kicker">C 研究方法</div><h2>質化／量化／混合：先選路徑</h2>
+ <table>
+  <tr><th>面向</th><th>量化</th><th>質化</th><th>混合</th></tr>
+  <tr><td>目的</td><td>檢驗關係、估計效果、推論母體</td><td>理解歷程、意義與機制</td><td>同時回答「多少」與「為什麼」</td></tr>
+  <tr><td>資料</td><td>財金數據、問卷量表</td><td>訪談、文件、觀察</td><td>兩者，須整合</td></tr>
+  <tr><td>抽樣</td><td>機率抽樣／完整母體</td><td>立意抽樣，追求資訊豐富度</td><td>依設計串連或平行</td></tr>
+  <tr><td>假說</td><td>事先提出並檢驗</td><td>命題可演化，重視浮現</td><td>依階段分工</td></tr>
+  <tr><td>分析</td><td>統計模型</td><td>編碼、主題、個案比較</td><td>整合分析（joint display）</td></tr>
+  <tr><td>品質標準</td><td>信效度、識別、穩健性</td><td>可信性、可轉移性、證據鏈</td><td>兩邊標準＋整合品質</td></tr>
+ </table>
+ <div class="callout red"><b>七個層次不要混淆：</b>方法論→設計→蒐集→分析→工具→軟體→資料來源。「我的方法是 SPSS」——SPSS 是軟體；「我用 TEJ 方法」——TEJ 是資料來源。</div>
+ <div class="notes-src">口試經典糾正，務必讓學生能說清楚：設計是什麼、分析方法是什麼、軟體只是執行工具。</div>
+</section>
+
+<!-- 18 相關vs因果 -->
+<section class="slide" data-title="量化專章：相關 vs 因果">
+ <div class="kicker">C 研究方法</div><h2>相關 vs 因果：先認識威脅</h2>
+ <p class="lead">「你怎麼知道是 X 造成 Y，而不是反過來，或有第三個因素？」</p>
+ <div class="cols">
+  <ul>
+   <li><b>反向因果</b>：績效好才有資源做 ESG</li>
+   <li><b>遺漏變數</b>：沒控制的因素同時影響 X 與 Y</li>
+   <li><b>自我選擇</b>：自願揭露的樣本本來就不同</li>
+   <li><b>衡量誤差</b>：代理變數測不準</li>
+  </ul>
+  <ul>
+   <li><b>存活者偏誤</b>：只看活下來的公司／基金</li>
+   <li><b>前視偏誤</b>：用了當時還沒公布的資訊</li>
+   <li><b>資料探勘</b>：試幾十種設定只報顯著的</li>
+   <li><b>同期事件</b>：事件窗內同時發生其他消息</li>
+  </ul>
+ </div>
+ <div class="notes-src">沒有一種方法自動等於因果。說服力來自：威脅講清楚、設計對症下藥、限制誠實交代。</div>
+</section>
+
+<!-- 19 推論方法表 -->
+<section class="slide" data-title="各方法的推論能力與限制">
+ <div class="kicker">C 研究方法</div><h2>各方法的推論能力與關鍵限制</h2>
+ <table>
+  <tr><th>方法</th><th>推論能力</th><th>關鍵限制</th></tr>
+  <tr><td>OLS 迴歸</td><td>條件相關</td><td>遺漏變數與反向因果未解</td></tr>
+  <tr><td>固定效果 FE</td><td>消除不隨時間變的個體差異</td><td>隨時間變的混淆仍在</td></tr>
+  <tr><td>Event Study</td><td>事件的市場反應（異常報酬）</td><td>事件日認定、同期事件、預期已反映</td></tr>
+  <tr><td>DID</td><td>政策／處理的平均效果（ATT）</td><td>平行趨勢；交錯實施需用新估計量</td></tr>
+  <tr><td>PSM</td><td>可觀察特徵平衡後的比較</td><td>不可觀察差異無法處理</td></tr>
+  <tr><td>IV 工具變數</td><td>工具有效時識別因果</td><td>排除限制難證明，弱工具更糟</td></tr>
+  <tr><td>RDD</td><td>門檻附近的局部效果</td><td>結論只適用門檻附近</td></tr>
+ </table>
+ <div class="notes-src">請學生對照自己的方法，說出推論能力上限與關鍵限制，口試就這樣答。</div>
+</section>
+
+<!-- 20 財金方法 -->
+<section class="slide" data-title="財金方法對照表">
+ <div class="kicker">C 研究方法</div><h2>財金方法對照</h2>
+ <table>
+  <tr><th>方法</th><th>適用問題</th><th>注意事項</th></tr>
+  <tr><td>Panel 迴歸</td><td>公司—年度資料關係檢驗</td><td>FE/RE 選擇、cluster 標準誤、落後期</td></tr>
+  <tr><td>Event Study</td><td>宣告事件的股價反應</td><td>估計窗與事件窗、宣告日 vs 完成日</td></tr>
+  <tr><td>DID</td><td>法規／政策上路的效果</td><td>平行趨勢、交錯實施估計偏誤</td></tr>
+  <tr><td>Logistic</td><td>二元結果（違約、被併購）</td><td>解讀邊際效果，勿直接比係數</td></tr>
+  <tr><td>Quantile 迴歸</td><td>效果在分布不同位置是否不同</td><td>說明為何平均效果不夠</td></tr>
+  <tr><td>VAR／VECM</td><td>總體／市場變數動態互動</td><td>定態檢定、落後期、共整合</td></tr>
+  <tr><td>GARCH</td><td>波動率聚集與風險預測</td><td>報酬定義、分布假設、樣本外評估</td></tr>
+  <tr><td>VaR／CVaR</td><td>尾部風險衡量</td><td>信賴水準與持有期、回溯測試</td></tr>
+  <tr><td>PSM／IV</td><td>處理選擇偏誤</td><td>平衡檢定；相關性與排除限制</td></tr>
+ </table>
+ <div class="notes-src">依學生題目挑對應列深入講即可，不必逐列念。</div>
+</section>
+
+<!-- 21 財金地雷 -->
+<section class="slide" data-title="財金專屬地雷與資料來源">
+ <div class="kicker">C 研究方法</div><h2>財金專屬地雷</h2>
+ <ul>
+  <li><b>報酬定義</b>：簡單或對數、含息或除息、無風險利率來源——全文一致</li>
+  <li><b>ETF／基金存活者偏誤</b>：排除已下市基金，績效系統性高估</li>
+  <li><b>ESG 公布日</b>：用年底評分解釋年初報酬＝把未來用在過去</li>
+  <li><b>併購宣告日 vs 完成日</b>：市場反應通常在宣告日</li>
+  <li><b>ROA／ROE／Tobin's Q 口徑</b>：分母期末或平均，各庫定義不同不可混用</li>
+ </ul>
+ <div class="callout"><b>常用資料來源：</b>TEJ（授權）、MOPS、TWSE、TPEx、TAIFEX、中央銀行、FRED、Kenneth French、SEC EDGAR、World Bank、IMF、BIS。授權資料不得整批公開散布，註明來源與擷取日期。</div>
+ <div class="notes-src">口徑問題是財金論文最常見的隱形錯誤，變數定義表就是防線。</div>
+</section>
+
+<!-- 22 問卷 -->
+<section class="slide" data-title="問卷研究完整設計">
+ <div class="kicker">C 研究方法</div><h2>問卷研究完整設計</h2>
+ <div class="cols">
+  <ul>
+   <li><b>構念定義</b>先於題項；操作型定義寫清計分</li>
+   <li><b>量表來源</b>：優先已驗證量表；翻譯做回譯與專家檢視</li>
+   <li><b>前測 pilot</b>：檢查題意、反向題、填答時間</li>
+   <li><b>樣本與檢定力</b>：依效果量估計，不只寫「回收 200 份」</li>
+  </ul>
+  <ul>
+   <li><b>信度</b>：α 與 ω 並報；α 高 ≠ 單一構面</li>
+   <li><b>效度</b>：內容、建構、收斂與區別效度</li>
+   <li><b>共同方法偏誤</b>：事前設計＋事後檢驗並行</li>
+  </ul>
+ </div>
+ <div class="callout red"><b>錯誤觀念：</b>「α&gt;0.7 所以有效」（信度≠效度）；「樣本越多越好」（偏誤樣本只是精確地錯）；「用 PLS 不用管樣本數」（檢定力不會因軟體消失）。</div>
+ <div class="notes-src">自編量表需要完整的發展與驗證程序，「找老師看過」不夠。</div>
+</section>
+
+<!-- 23 質化混合 -->
+<section class="slide" data-title="質化強化與混合研究三設計">
+ <div class="kicker">C 研究方法</div><h2>質化強化 ‧ 混合研究整合</h2>
+ <div class="cols">
+  <ul>
+   <li><b>個案邊界與分析單位</b>先界定，防層次錯誤</li>
+   <li><b>研究者位置</b>：研究自己公司要交代雙重身分</li>
+   <li><b>編碼程序</b>：開放→主軸→主題，保留編碼簿</li>
+   <li><b>反例處理</b>：矛盾資料要呈現，不可藏</li>
+   <li><b>三角檢證與證據鏈</b>：結論每步可追溯</li>
+  </ul>
+  <div>
+   <h3>混合三設計</h3>
+   <ul>
+    <li><b>聚斂型</b>：量質平行，結果對照驗證</li>
+    <li><b>解釋型</b>：先量後質，訪談解釋機制</li>
+    <li><b>探索型</b>：先質後量，浮現概念再驗證</li>
+   </ul>
+  </div>
+ </div>
+ <div class="callout">SWOT／PESTEL／五力只是分析架構，<b>本身不是研究方法</b>。受訪者人數無硬門檻（教學常見 8–15 位起點），標準是資訊飽和。混合研究的靈魂是<b>整合</b>：設計、方法、詮釋三層都要有整合點。</div>
+ <div class="notes-src">兩邊各寫各的、結論互不相干，只是「兩種方法並存」，不是混合研究。</div>
+</section>
+
+<!-- 24 分隔D -->
+<section class="slide divider" data-title="D 學術規範與範例論文（分隔頁）">
+ <div class="big">D</div><h2>學術規範與範例論文</h2>
+ <p>格式與倫理是基本功；範例是拿來學「怎麼論證」，不是拿來模仿整篇。</p>
+</section>
+
+<!-- 25 格式AI -->
+<section class="slide" data-title="格式引用查證與 AI 使用界線">
+ <div class="kicker">D 學術規範</div><h2>格式、引用查證與 AI 界線</h2>
+ <div class="cols">
+  <ul>
+   <li>圖表依章編號，正文必須引用每一張圖表</li>
+   <li>單位、樣本數、期間、來源寫在表註</li>
+   <li><b>表文一致</b>：正文數字與表格完全相同</li>
+   <li>引用與參考文獻<b>雙向交叉核對</b>，查 DOI</li>
+   <li>格式依系所；未規定可用 APA 第七版，全文一致</li>
+  </ul>
+  <div>
+   <h3>生成式 AI</h3>
+   <ul>
+    <li><b>可輔助</b>（仍須查證）：關鍵詞發想、大綱檢查、語言潤飾、程式除錯</li>
+    <li><b>絕對禁止</b>：捏造結果／假文獻／假訪談、改資料求顯著、代寫核心論證、上傳機密個資</li>
+   </ul>
+  </div>
+ </div>
+ <div class="callout red"><b>假文獻是紅線：</b>AI 很容易捏造「看起來很真」的文獻與 DOI。每一篇都要親自查證原文存在；查不到的，一律刪除。研究者負全責，「是 AI 寫錯的」不是免責理由。</div>
+ <div class="notes-src">AI 使用方式依學校與系所規定揭露。顯著星號定義全文一致並註明。</div>
+</section>
+
+<!-- 26 倫理寫作 -->
+<section class="slide" data-title="研究倫理、寫作語言與資料管理">
+ <div class="kicker">D 學術規範</div><h2>倫理、寫作語言與資料管理</h2>
+ <div class="cols">
+  <ul>
+   <li>公司資料先授權，確認可公開範圍與去識別化</li>
+   <li>問卷訪談：知情同意、錄音先徵得同意、匿名</li>
+   <li>人體研究或敏感個資：倫理審查核准後才蒐集</li>
+   <li><b>PEEL 段落</b>：主題句→證據→解釋→連回問題</li>
+  </ul>
+  <div>
+   <h3>專案資料夾（可重現性）</h3>
+   <p class="small" style="font-size:1.45cqw;line-height:1.9">01_Proposal ‧ 02_Literature ‧ 03_Data_Raw ‧ 04_Data_Clean ‧ 05_Code ‧ 06_Analysis ‧ 07_Tables_Figures ‧ 08_Draft ‧ 09_References ‧ 10_Defense</p>
+   <ul>
+    <li>原始資料唯讀，清理寫成程式或紀錄</li>
+    <li>備份雲端＋本機，檔名含日期版本</li>
+   </ul>
+  </div>
+ </div>
+ <div class="callout">寫法對照：「ESG 一定賺錢」✗ →「ESG 評分與 ROA 呈顯著正向關聯（β=0.032, p&lt;.05），惟無法排除反向因果，解讀應保守」✓</div>
+ <div class="notes-src">不要出現「最終版2_真的最終版」。保留清理紀錄與分析程式，讓半年後的你能重現結果。</div>
+</section>
+
+<!-- 27 國際範例 -->
+<section class="slide" data-title="範例論文：國際方法經典">
+ <div class="kicker">D 範例論文</div><h2>國際方法經典（學論證，不模仿整篇）</h2>
+ <table>
+  <tr><th>論文</th><th>示範什麼</th></tr>
+  <tr><td>Fama &amp; French (1993)</td><td>因子模型如何建立：從實證異常建構可檢驗因子</td></tr>
+  <tr><td>MacKinlay (1997)</td><td>事件研究的標準程序：事件窗、估計窗、異常報酬</td></tr>
+  <tr><td>Friede et al. (2015)</td><td>文獻整合：2000+ 篇 ESG 研究的系統性彙整</td></tr>
+  <tr><td>Callaway &amp; Sant'Anna (2021)</td><td>現代 DID：交錯實施的偏誤與 group-time ATT</td></tr>
+  <tr><td>Davis (1989)</td><td>TAM 與量表發展：構念、題項、信效度經典流程</td></tr>
+  <tr><td>Eisenhardt (1989)</td><td>個案如何建構理論：質化論文的骨架</td></tr>
+  <tr><td>Braun &amp; Clarke (2006)</td><td>主題分析六階段與研究者反思</td></tr>
+  <tr><td>Fetters et al. (2013)</td><td>混合方法整合：設計、方法、詮釋三層次</td></tr>
+ </table>
+ <p class="small">DOI 與連結見附錄頁／講者備忘（按 N）。付費牆文章可透過學校圖書館取得。</p>
+ <div class="notes-src">DOI：Fama&amp;French 10.1016/0304-405X(93)90023-5；MacKinlay 10.2307/2729691；Friede 10.1080/20430795.2015.1118917；Callaway 10.1016/j.jeconom.2020.12.001；Davis 10.2307/249008；Eisenhardt 10.2307/258557；Braun 10.1191/1478088706qp063oa；Fetters 10.1111/1475-6773.12117。批判思考點見網站版。</div>
+</section>
+
+<!-- 28 國內範例 -->
+<section class="slide" data-title="範例論文：國內碩士論文">
+ <div class="kicker">D 範例論文</div><h2>國內碩士論文（已查證典藏）</h2>
+ <table>
+  <tr><th>論文</th><th>示範什麼</th></tr>
+  <tr><td>蔡菀娗（2023）《考量 ESG 之選股投資績效》</td><td>ESG 選股策略與投資績效的量化設計（高雄科大）</td></tr>
+  <tr><td>林孟萱（2025）《台灣 ESG ETF 投資績效之探討》</td><td>ESG ETF 與風險調整後報酬比較（臺北商大）</td></tr>
+  <tr><td>何佳怡（2016）《銀行數位化對銀行轉型的影響》</td><td>在職專班自家產業個案＋深度訪談（逢甲）</td></tr>
+  <tr><td>鄭羽彤（2024）《台灣地方型銀行轉型策略之研究》</td><td>地方型銀行多重壓力下的個案訪談（成大）</td></tr>
+  <tr><td>林軒德（2025）《影響 CBDC 使用行為意圖之因素》</td><td>UTAUT 問卷與行為意圖模型流程（中正）</td></tr>
+  <tr><td>彭裕宣（2019）《使用虛擬貨幣支付之態度與意願》</td><td>知覺有用性、易用性與知覺價值問卷（輔仁）</td></tr>
+ </table>
+ <p class="small">典藏連結見網站版；或至國家圖書館「臺灣博碩士論文知識加值系統」以關鍵詞＋系所檢索，優先近五年、同方法類型。</p>
+ <div class="notes-src">閱讀時對照各章檢查表：這篇哪裡做得好、哪裡我可以做得更好。全文開放程度依作者授權。</div>
+</section>
+
+<!-- 29 分隔E -->
+<section class="slide divider" data-title="E 實作與口試中心（分隔頁）">
+ <div class="big">E</div><h2>實作與口試中心</h2>
+ <p>交出去之前逐項打勾；口試不是背稿，是證明這篇論文是你做的、你懂的。</p>
+</section>
+
+<!-- 30 檢核表 -->
+<section class="slide" data-title="繳交前 32 項檢核表摘要">
+ <div class="kicker">E 實作與口試</div><h2>繳交前 32 項檢核表（摘要）</h2>
+ <div class="cols3">
+  <div class="card"><h3>第一章 緒論（5）</h3><p>漏斗背景、目的可回答、問題逐條對應、範圍界定、名詞定義一致</p></div>
+  <div class="card"><h3>第二章 文獻（5）</h3><p>五層次齊全、非流水帳、矩陣完整、假說有機制、缺口明確</p></div>
+  <div class="card"><h3>第三章 方法（6）</h3><p>架構與假說一致、篩選流程、變數表、程序可重做、診斷規劃、倫理授權</p></div>
+  <div class="card"><h3>第四章 結果（6）</h3><p>敘述統計、逐條對應、經濟意涵、穩健性、不顯著誠實報告、與文獻對話</p></div>
+  <div class="card"><h3>第五章 結論（4）</h3><p>對照表完整、貢獻具體、限制誠實、摘要五要素</p></div>
+  <div class="card gold"><h3>格式與倫理（6）</h3><p>圖表編號來源、表文一致、引用雙向核對、AI 揭露、去識別化、備份版本</p></div>
+ </div>
+ <div class="callout green">全部勾完不保證通過口試，但沒勾完就交，通常會後悔。最後請一位同學或同事通讀，檢查錯字、表文數字與引用對應。網站版可逐項互動勾選。</div>
+ <div class="notes-src">32 項明細在網站版互動檢核表。課堂可印出讓學生對自己進度打勾。</div>
+</section>
+
+<!-- 31 常見20 -->
+<section class="slide" data-title="常見 20 項問題與改善方向">
+ <div class="kicker">E 實作與口試</div><h2>常見 20 項問題 → 改善方向</h2>
+ <div class="cols">
+  <ul>
+   <li>題目太大 → 縮到對象、變數與期間</li>
+   <li>先選方法再找題目 → 讓問題決定方法</li>
+   <li>寫成工作報告 → 補理論連結與缺口</li>
+   <li>資料拿不到才發現 → 定題前實測與授權</li>
+   <li>文獻流水帳 → 依主題組織、彼此對話</li>
+   <li>假說沒有機制 → 補「透過什麼管道」</li>
+   <li>變數定義含糊 → 定義表逐項寫清口徑</li>
+   <li>樣本篩選不交代 → 淘汰流程寫清楚</li>
+   <li>只報星號 → 補經濟意涵換算</li>
+   <li>p&gt;0.05 寫「無影響」 → 改「未獲支持」</li>
+  </ul>
+  <ul>
+   <li>相關寫成因果 → 用詞與設計對齊</li>
+   <li>換模型到顯著 → 事先規劃、完整報告</li>
+   <li>問卷自編未驗證 → 已驗證量表或完整前測</li>
+   <li>α 高宣稱有效 → 信效度分開檢驗</li>
+   <li>訪談只貼逐字稿 → 編碼、主題、反例、證據鏈</li>
+   <li>SWOT 當方法 → 補蒐集與分析程序</li>
+   <li>混合兩邊不整合 → 設計整合點</li>
+   <li>圖表無編號來源 → 逐表核對單位期間</li>
+   <li>引用查不到原文 → 查 DOI，查不到就刪</li>
+   <li>結論重抄結果 → 對照表回答目的</li>
+  </ul>
+ </div>
+ <div class="notes-src">這頁適合當課堂快速診斷：請學生圈出自己中了哪幾項。</div>
+</section>
+
+<!-- 32 口試 -->
+<section class="slide" data-title="研究計畫口試 vs 學位論文口試">
+ <div class="kicker">E 實作與口試</div><h2>研究計畫口試 vs 學位論文口試</h2>
+ <table>
+  <tr><th>面向</th><th>研究計畫口試</th><th>學位論文口試</th></tr>
+  <tr><td>核心問題</td><td>題目值得做、做得完嗎？</td><td>你做了什麼、發現什麼、可信嗎？</td></tr>
+  <tr><td>委員焦點</td><td>缺口、資料可行性、方法匹配、倫理</td><td>結果解讀、穩健性、貢獻、限制</td></tr>
+  <tr><td>簡報重點</td><td>問題→缺口→設計→預期貢獻→時程</td><td>問題→方法→主要結果→貢獻→限制</td></tr>
+  <tr><td>最怕被問</td><td>「資料拿得到嗎？」「差在哪？」</td><td>「為什麼不顯著？」「這是因果嗎？」</td></tr>
+ </table>
+ <div class="callout"><b>答辯準備：</b>預想委員問題至少 20 題；主動說明限制——自己先講叫誠實，被問出來才承認叫心虛。每頁一個訊息，備份雲端＋隨身碟各一份。</div>
+ <div class="notes-src">口試程序與文件要求以系所公告為準。</div>
+</section>
+
+<!-- 33 規劃Rubric -->
+<section class="slide" data-title="12 個月規劃與評閱 Rubric">
+ <div class="kicker">E 實作與口試</div><h2>12 個月規劃 ‧ 評閱 Rubric</h2>
+ <div class="cols">
+  <table>
+   <tr><th>月份</th><th>重點工作</th></tr>
+   <tr><td>1–2 月</td><td>文獻掃描、題目轉化、資料實測</td></tr>
+   <tr><td>3 月</td><td>計畫書、架構圖、倫理與授權申請</td></tr>
+   <tr><td>4–5 月</td><td>小規模試跑 pilot</td></tr>
+   <tr><td>6–8 月</td><td>正式蒐集、邊整理邊初步分析</td></tr>
+   <tr><td>9–10 月</td><td>完整分析、第四五章初稿</td></tr>
+   <tr><td>11 月</td><td>全文修訂、格式引用、32 項檢核</td></tr>
+   <tr><td>12 月</td><td>口試簡報、模擬答辯、繳交</td></tr>
+  </table>
+  <div>
+   <h3>Rubric（教學參考權重）</h3>
+   <p>題目價值 10% ‧ 背景目的 10% ‧ 文獻理論 15%<br>設計方法 20% ‧ 資料分析 20% ‧ 結果討論 10%<br>結論貢獻 10% ‧ 寫作格式 5%</p>
+   <div class="callout red"><b>研究倫理是必要條件</b>，不在權重裡討價還價：抄襲、捏造、未授權機密資料，任一成立都不是扣幾分的問題。</div>
+  </div>
+ </div>
+ <div class="notes-src">在職生把工作旺季、結帳期與家庭行程先標進來，時程寧可保守；倫理與授權是前置作業，拖到蒐集階段整年卡住。實際評分以系所與委員會規定為準。</div>
+</section>
+
+<!-- 34 結尾 -->
+<section class="slide cover" data-title="結尾：推薦書籍與提醒">
+ <div class="kicker">結尾</div>
+ <h1 style="font-size:3.8cqw">把工作經驗，<br>變成學術證據</h1>
+ <p class="sub" style="font-size:1.7cqw;line-height:1.9">
+ 推薦書籍：Creswell《Research Design》‧ Saunders《Research Methods for Business Students》‧ Wooldridge《Introductory Econometrics》‧ Yin《Case Study Research》‧ Braun &amp; Clarke《Thematic Analysis》‧ Hair《Multivariate Data Analysis》<br>
+ 官方資源：教育部臺灣學術倫理教育資源中心 ‧ APA Style（第七版）‧ COPE 出版倫理委員會</p>
+ <p class="meta">格式、口試與畢業規定以銘傳大學各系所最新公告及指導教授指示為準 ‧ 完整互動版見教學網站</p>
+ <div class="notes-src">收尾回到開場三句話，請學生說出自己下一步要過的是哪一道檢核門。</div>
+</section>
+
+</div></div>
+<div class="zone" id="zoneL"></div><div class="zone" id="zoneR"></div>
+<div id="bar"></div>
+<div id="hud">
+ <span id="counter"></span>
+ <button id="btnToc" title="目錄 (M)">目錄</button>
+ <button id="btnNotes" title="講者備忘 (N)">備忘</button>
+ <button id="btnFs" title="全螢幕 (F)">全螢幕</button>
+</div>
+<div id="tocOverlay"><h2>目錄（點選跳頁，Esc 關閉）</h2><div class="items" id="tocItems"></div></div>
+<div id="notes"></div>
+<script>
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var cur=0, toc=document.getElementById('tocOverlay'), notesEl=document.getElementById('notes');
+function show(n){
+ cur=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach(function(s,i){s.classList.toggle('active',i===cur)});
+ document.getElementById('counter').textContent=(cur+1)+' / '+slides.length;
+ document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+ var src=slides[cur].querySelector('.notes-src');
+ notesEl.innerHTML='<b>講者備忘｜'+slides[cur].dataset.title+'</b><br>'+(src?src.innerHTML:'（無）');
+ history.replaceState(null,'','#'+(cur+1));
+}
+function next(){show(cur+1)} function prev(){show(cur-1)}
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+ else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
+ else if(e.key==='m'||e.key==='M'){toc.classList.toggle('open')}
+ else if(e.key==='n'||e.key==='N'){notesEl.classList.toggle('open')}
+ else if(e.key==='f'||e.key==='F'){toggleFs()}
+ else if(e.key==='Escape'){toc.classList.remove('open');notesEl.classList.remove('open')}
+});
+function toggleFs(){if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen()}}
+document.getElementById('zoneR').addEventListener('click',next);
+document.getElementById('zoneL').addEventListener('click',prev);
+document.getElementById('btnToc').addEventListener('click',function(){toc.classList.toggle('open')});
+document.getElementById('btnNotes').addEventListener('click',function(){notesEl.classList.toggle('open')});
+document.getElementById('btnFs').addEventListener('click',toggleFs);
+var tocItems=document.getElementById('tocItems');
+slides.forEach(function(s,i){
+ var b=document.createElement('button');
+ b.textContent=(i+1)+'. '+s.dataset.title;
+ b.addEventListener('click',function(){toc.classList.remove('open');show(i)});
+ tocItems.appendChild(b);
+});
+document.querySelectorAll('[data-go]').forEach(function(el){
+ el.addEventListener('click',function(ev){ev.stopPropagation();show(parseInt(el.dataset.go,10)-1)});
+});
+var tx=null;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){
+ if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;
+ if(dx<-50)next();else if(dx>50)prev();tx=null;
+},{passive:true});
+var start=parseInt((location.hash||'').slice(1),10);
+show(isNaN(start)?0:start-1);
+</script>
+</body>
+</html>
