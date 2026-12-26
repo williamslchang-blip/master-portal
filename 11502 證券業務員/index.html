@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>證券商業務員（初業）V11.6.0｜全套 23 章互動教學與雙科模擬考平台</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- All 23 Chapters Data Bundle (works locally via file:// and on GitHub Pages) -->
+  <script src="data/chapters-data.js"></script>
+  <!-- Alpine.js CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    [x-cloak] { display: none !important; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.92);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200"
+      x-data="secHub()" x-init="init()">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-indigo-700 via-blue-700 to-teal-700 text-white text-xs sm:text-sm py-2 px-4 shadow-sm">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center space-x-2 font-medium">
+        <span class="bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-bold">11502 專業證照全套系列</span>
+        <span class="hidden sm:inline">證券商業務員（初業）・全 23 章互動重點教材與雙科模擬考 (V11.6.0)</span>
+        <span class="sm:hidden">證券業務員初業 V11.6.0 全 23 章</span>
+      </div>
+      <div class="flex items-center space-x-3 text-xs">
+        <a href="../index.html" class="hover:underline flex items-center gap-1 font-semibold text-amber-200">
+          <i class="fa-solid fa-house"></i> 回 Master Portal
+        </a>
+        <span class="opacity-50">|</span>
+        <button @click="openOverview()" class="hover:underline flex items-center gap-1">
+          <i class="fa-solid fa-table-cells-large"></i> 23章總覽
+        </button>
+        <span class="opacity-50">|</span>
+        <button @click="openMockCenter()" class="hover:underline flex items-center gap-1 text-emerald-200 font-semibold">
+          <i class="fa-solid fa-stopwatch"></i> 雙科模擬考 (<span x-text="totalQuizCount"></span>題)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center space-x-3 min-w-0">
+        <button @click="mobileSidebarOpen = !mobileSidebarOpen"
+                class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                title="開啟章節目錄">
+          <i :class="mobileSidebarOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+        </button>
+
+        <button @click="openOverview()" class="flex items-center space-x-3 text-left min-w-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 flex items-center justify-center text-white shadow-md shrink-0 group-hover:scale-105 transition">
+            <i class="fa-solid fa-chart-line text-lg"></i>
+          </div>
+          <div class="truncate">
+            <h1 class="font-extrabold text-sm sm:text-base lg:text-lg tracking-tight bg-gradient-to-r from-indigo-700 to-blue-700 dark:from-indigo-400 dark:to-sky-300 bg-clip-text text-transparent truncate">
+              證券商業務員（初業）・全 23 章互動平台
+            </h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              <span x-show="viewMode === 'overview'">證券投資 6 章 ＋ 財務分析 8 章 ＋ 法規實務 9 章・完整數位知識庫</span>
+              <span x-show="viewMode === 'chapter'" x-text="currentChapter ? (currentChapter.trackLabel + '・' + currentChapter.chapterNum + ' ' + currentChapter.shortTitle) : ''"></span>
+              <span x-show="viewMode === 'mock'">雙科 50 題全真模擬考與錯題複習中心</span>
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Mode Switcher Pills -->
+      <nav class="hidden md:flex items-center space-x-1.5 text-xs sm:text-sm font-semibold">
+        <button @click="openOverview()"
+                :class="viewMode === 'overview' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'"
+                class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-compass"></i> 課程總覽
+        </button>
+        <button @click="selectChapter(currentChapter ? currentChapter.id : 'inv-ch01')"
+                :class="viewMode === 'chapter' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'"
+                class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open"></i> 章節精讀
+        </button>
+        <button @click="openMockCenter()"
+                :class="viewMode === 'mock' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'"
+                class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-list-check"></i> 雙科模擬考
+          <span x-show="wrongQuestionIds.length > 0"
+                class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-rose-500 text-white"
+                x-text="wrongQuestionIds.length + '錯'"></span>
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center space-x-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs">
+          <span class="text-slate-500 dark:text-slate-400">練題進度</span>
+          <span class="font-extrabold text-indigo-600 dark:text-indigo-400" x-text="totalAnsweredCount + '/' + totalQuizCount"></span>
+          <span class="text-emerald-600 dark:text-emerald-400 font-bold" x-show="totalAnsweredCount > 0" x-text="'(' + globalAccuracy + '%)'"></span>
+        </div>
+        <a href="../index.html"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition"
+           title="返回 Master Portal 總入口">
+          <i class="fa-solid fa-house text-indigo-600 dark:text-indigo-400"></i>
+          <span>總入口</span>
+        </a>
+        <button @click="toggleTheme()"
+                class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition"
+                title="切換亮色 / 夜間模式">
+          <i :class="darkMode ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-slate-600'"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: 3-Track Sidebar + Content Canvas -->
+  <div class="max-w-[1440px] mx-auto flex relative">
+
+    <!-- Mobile Backdrop -->
+    <div x-show="mobileSidebarOpen" x-cloak @click="mobileSidebarOpen = false"
+         class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside :class="mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+           class="fixed lg:sticky top-16 left-0 z-50 lg:z-20 w-80 lg:w-72 xl:w-80 h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-200 shrink-0 shadow-xl lg:shadow-none">
+
+      <!-- Search + Progress -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" x-model="searchQuery" placeholder="搜尋章節名稱或考點（如 CAPM、內線）"
+                 class="w-full pl-8 pr-7 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button x-show="searchQuery" @click="searchQuery = ''"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">全 23 章題庫作答進度</span>
+            <span class="text-indigo-600 dark:text-indigo-400" x-text="Math.round((totalAnsweredCount / Math.max(totalQuizCount, 1)) * 100) + '%'"></span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-500 transition-all duration-300"
+                 :style="'width: ' + Math.round((totalAnsweredCount / Math.max(totalQuizCount, 1)) * 100) + '%'"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable 3-Track Lists -->
+      <div class="flex-1 overflow-y-auto custom-scroll p-3 space-y-5">
+        <div class="grid grid-cols-2 gap-2">
+          <button @click="openOverview(); mobileSidebarOpen = false"
+                  :class="viewMode === 'overview' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'"
+                  class="px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-table-cells-large"></i> 23章總覽
+          </button>
+          <button @click="openMockCenter(); mobileSidebarOpen = false"
+                  :class="viewMode === 'mock' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100'"
+                  class="px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-stopwatch"></i> 模擬考中心
+          </button>
+        </div>
+
+        <!-- Track 1: 證券投資概論 (6章) -->
+        <div class="space-y-1">
+          <div class="px-2 py-1 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <span><i class="fa-solid fa-chart-line mr-1.5"></i>一、證券投資概論 (6章)</span>
+            <span class="text-slate-400 font-semibold" x-text="getTrackAnswered('investment') + '/' + getTrackTotal('investment')"></span>
+          </div>
+          <template x-for="ch in filteredChapters('investment')" :key="ch.id">
+            <button @click="selectChapter(ch.id); mobileSidebarOpen = false"
+                    :class="viewMode === 'chapter' && activeChapterId === ch.id
+                      ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 font-bold'
+                      : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'"
+                    class="w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0"
+                      :class="viewMode === 'chapter' && activeChapterId === ch.id ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'">
+                  <i :class="ch.icon"></i>
+                </span>
+                <div class="truncate">
+                  <div class="text-[10px] opacity-70" x-text="ch.chapterNum"></div>
+                  <div class="truncate" x-text="ch.shortTitle"></div>
+                </div>
+              </div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md font-bold shrink-0"
+                    :class="getChapterBadgeClass(ch)"
+                    x-text="getChapterProgressLabel(ch)"></span>
+            </button>
+          </template>
+        </div>
+
+        <!-- Track 2: 財務分析 (8章) -->
+        <div class="space-y-1">
+          <div class="px-2 py-1 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span><i class="fa-solid fa-calculator mr-1.5"></i>二、財務分析 (8章)</span>
+            <span class="text-slate-400 font-semibold" x-text="getTrackAnswered('finance') + '/' + getTrackTotal('finance')"></span>
+          </div>
+          <template x-for="ch in filteredChapters('finance')" :key="ch.id">
+            <button @click="selectChapter(ch.id); mobileSidebarOpen = false"
+                    :class="viewMode === 'chapter' && activeChapterId === ch.id
+                      ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 font-bold'
+                      : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'"
+                    class="w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0"
+                      :class="viewMode === 'chapter' && activeChapterId === ch.id ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'">
+                  <i :class="ch.icon"></i>
+                </span>
+                <div class="truncate">
+                  <div class="text-[10px] opacity-70" x-text="ch.chapterNum"></div>
+                  <div class="truncate" x-text="ch.shortTitle"></div>
+                </div>
+              </div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md font-bold shrink-0"
+                    :class="getChapterBadgeClass(ch)"
+                    x-text="getChapterProgressLabel(ch)"></span>
+            </button>
+          </template>
+        </div>
+
+        <!-- Track 3: 證券交易相關法規與實務 (9章) -->
+        <div class="space-y-1">
+          <div class="px-2 py-1 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            <span><i class="fa-solid fa-scale-balanced mr-1.5"></i>三、法規與實務 (9章)</span>
+            <span class="text-slate-400 font-semibold" x-text="getTrackAnswered('law') + '/' + getTrackTotal('law')"></span>
+          </div>
+          <template x-for="ch in filteredChapters('law')" :key="ch.id">
+            <button @click="selectChapter(ch.id); mobileSidebarOpen = false"
+                    :class="viewMode === 'chapter' && activeChapterId === ch.id
+                      ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-700 font-bold'
+                      : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'"
+                    class="w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0"
+                      :class="viewMode === 'chapter' && activeChapterId === ch.id ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'">
+                  <i :class="ch.icon"></i>
+                </span>
+                <div class="truncate">
+                  <div class="text-[10px] opacity-70" x-text="ch.chapterNum"></div>
+                  <div class="truncate" x-text="ch.shortTitle"></div>
+                </div>
+              </div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md font-bold shrink-0"
+                    :class="getChapterBadgeClass(ch)"
+                    x-text="getChapterProgressLabel(ch)"></span>
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <span>V11.6.0・160 頁全萃取</span>
+        <button @click="clearAllProgress()" class="text-rose-500 hover:underline font-semibold">
+          <i class="fa-solid fa-trash-can mr-1"></i>重置進度
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8 space-y-12">
+
+      <!-- ================================================================ -->
+      <!-- VIEW 1: 23-CHAPTER OVERVIEW DASHBOARD                            -->
+      <!-- ================================================================ -->
+      <div x-show="viewMode === 'overview'" x-cloak class="space-y-12">
+
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white p-7 sm:p-11 shadow-2xl border border-indigo-900/50">
+          <div class="max-w-3xl space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <i class="fa-solid fa-graduation-cap"></i> 證券商業務員（初業）專業測驗・全套數位互動教材
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              證券投資・財務分析・法規實務<br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">
+                全 23 章精華筆記與雙科模擬考
+              </span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              完整萃取《JY電子檔筆記-證券初業-V11.6.0》全部 160 頁重點（含 2026 年最新修法與行為財務學考點），整合 23 份獨立中文筆記、4 座互動財務計算模擬器、138 項速查檢驗儀、228 道高頻歷屆試題與 138 張衝刺口訣卡！
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button @click="selectChapter('inv-ch01')"
+                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 hover:brightness-110 transition">
+                <i class="fa-solid fa-play"></i> 依建議順序：從投資概論 Ch1 開始
+              </button>
+              <button @click="startMockExam('subj1')"
+                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-bold text-sm border border-emerald-400/40 transition">
+                <i class="fa-solid fa-scale-balanced"></i> 第一科 法規實務 50 題
+              </button>
+              <button @click="startMockExam('subj2')"
+                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition">
+                <i class="fa-solid fa-chart-pie"></i> 第二科 投資財分 50 題
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-9 pt-7 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="p-4 rounded-2xl bg-white/5">
+              <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">23 章</div>
+              <div class="text-xs text-slate-300 mt-1">投資 6 ＋ 財分 8 ＋ 法規 9</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5">
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400" x-text="totalQuizCount + ' 題'"></div>
+              <div class="text-xs text-slate-300 mt-1">法規 90 題 ＋ 投資財分 138 題</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5">
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">4 大模擬器</div>
+              <div class="text-xs text-slate-300 mt-1">債券・CAPM・杜邦・維持率</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5">
+              <div class="text-2xl sm:text-3xl font-extrabold text-teal-300"
+                   x-text="totalAnsweredCount > 0 ? (globalAccuracy + '%') : (totalMnemonicCount + ' 張')"></div>
+              <div class="text-xs text-slate-300 mt-1" x-text="totalAnsweredCount > 0 ? ('目前總答對率 (' + totalAnsweredCount + '題)') : '考前衝刺口訣速記卡'"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Official Exam Rules & 4 Exclusive Simulators -->
+        <section class="space-y-4">
+          <div class="p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-950/35 border border-blue-200 dark:border-blue-900/60 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5 text-blue-900 dark:text-blue-200">
+              <i class="fa-solid fa-award text-blue-600 dark:text-blue-400 text-base"></i>
+              <span><strong>官方測驗合格標準：</strong>第一科【證券交易相關法規與實務】（60分鐘/50題）、第二科【證券投資與財務分析】（90分鐘/50題）；<strong>2 科總分達 140 分且任 1 科不低於 50 分</strong>。</span>
+            </div>
+            <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300">💡 建議先讀「投資與財分」再背「法規實務」</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <button @click="selectChapter('inv-ch02', 'sim-inv-ch02')"
+                    class="text-left p-5 rounded-2xl bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/50 dark:to-blue-950/50 border border-indigo-200 dark:border-indigo-800 hover:shadow-md transition space-y-1.5">
+              <div class="flex items-center justify-between font-extrabold text-sm text-indigo-700 dark:text-indigo-300">
+                <span><i class="fa-solid fa-file-contract mr-1.5"></i> 債券價格與存續期間</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">投資 Ch2：即時精算債券現值、折溢價、Macaulay／修正存續期間與升息衝擊。</p>
+            </button>
+
+            <button @click="selectChapter('inv-ch04', 'sim-inv-ch04')"
+                    class="text-left p-5 rounded-2xl bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-950/50 dark:to-indigo-950/50 border border-purple-200 dark:border-purple-800 hover:shadow-md transition space-y-1.5">
+              <div class="flex items-center justify-between font-extrabold text-sm text-purple-700 dark:text-purple-300">
+                <span><i class="fa-solid fa-shield-halved mr-1.5"></i> CAPM 與高登股價模型</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">投資 Ch4：即時計算必要報酬率 k、理論股價 P0 與高估／低估套利判斷。</p>
+            </button>
+
+            <button @click="selectChapter('fin-ch07', 'sim-fin-ch07')"
+                    class="text-left p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/50 dark:to-teal-950/50 border border-emerald-200 dark:border-emerald-800 hover:shadow-md transition space-y-1.5">
+              <div class="flex items-center justify-between font-extrabold text-sm text-emerald-700 dark:text-emerald-300">
+                <span><i class="fa-solid fa-chart-pie mr-1.5"></i> 杜邦三因子 ROE 拆解</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">財分 Ch7：動態調整淨利率、資產週轉率與負債比率，即時透視 ROA 與 ROE。</p>
+            </button>
+
+            <button @click="selectChapter('law-ch08', 'sim-law-ch08')"
+                    class="text-left p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-rose-50 dark:from-amber-950/50 dark:to-rose-950/50 border border-amber-200 dark:border-amber-800 hover:shadow-md transition space-y-1.5">
+              <div class="flex items-center justify-between font-extrabold text-sm text-amber-800 dark:text-amber-300">
+                <span><i class="fa-solid fa-hand-holding-dollar mr-1.5"></i> 整戶擔保維持率 (130%)</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">法規 Ch8：輸入融資張數與市價，秒判是否觸發 130% 追繳線與需補繳金額。</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- Track Grids -->
+        <template x-for="tr in trackMeta" :key="tr.key">
+          <section class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="w-2.5 h-8 rounded-full" :class="tr.barClass"></span>
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight" x-text="tr.heading"></h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400" x-text="tr.desc"></p>
+                </div>
+              </div>
+              <button @click="startMockExam(tr.mockPreset)" class="text-xs font-bold hover:underline" :class="tr.linkClass">
+                <i class="fa-solid fa-bolt mr-1"></i> <span x-text="tr.mockCta"></span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+              <template x-for="ch in getTrackChapters(tr.key)" :key="ch.id">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg transition flex flex-col justify-between gap-4"
+                     :class="tr.hoverBorder">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="w-10 h-10 rounded-xl flex items-center justify-center text-base" :class="tr.iconBg">
+                        <i :class="ch.icon"></i>
+                      </span>
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="ch.pdfPages"></span>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold" :class="tr.linkClass" x-text="ch.chapterNum"></div>
+                      <h4 class="font-extrabold text-base text-slate-900 dark:text-white mt-0.5" x-text="ch.shortTitle"></h4>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed" x-text="ch.subtitle"></p>
+                    </div>
+                  </div>
+                  <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span class="text-slate-500" x-text="ch.quiz.length + ' 題高頻測驗'"></span>
+                      <span class="font-bold px-2 py-0.5 rounded" :class="getChapterBadgeClass(ch)" x-text="getChapterProgressLabel(ch)"></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button @click="selectChapter(ch.id)"
+                              class="flex-1 py-2 px-3 rounded-xl text-white text-xs font-bold transition"
+                              :class="tr.btnClass">
+                        進入互動學習
+                      </button>
+                      <a :href="encodeURI(ch.mdPath)" target="_blank"
+                         class="py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs transition"
+                         title="開啟本章獨立 Markdown 筆記">
+                        <i class="fa-brands fa-markdown"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </section>
+        </template>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 2: SINGLE CHAPTER INTERACTIVE WORKSPACE                     -->
+      <!-- ================================================================ -->
+      <div x-show="viewMode === 'chapter' && currentChapter" x-cloak class="space-y-12">
+        <template x-if="currentChapter">
+          <div class="space-y-12">
+
+            <!-- Breadcrumb & In-Page Jump -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <button @click="openOverview()" class="hover:text-indigo-600 font-semibold">23章總覽</button>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                <span x-text="currentChapter.trackLabel"></span>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                <span class="font-bold text-slate-800 dark:text-slate-200" x-text="currentChapter.chapterNum + ' ' + currentChapter.shortTitle"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <a href="#ch-sections" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium">核心架構</a>
+                <a href="#ch-checker" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold">速查檢驗儀</a>
+                <a x-show="hasSimulator(currentChapter.id)" :href="'#sim-' + currentChapter.id"
+                   class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold">專屬模擬器</a>
+                <a href="#ch-quiz" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">章節測驗 (<span x-text="currentChapter.quiz.length"></span>)</a>
+                <a href="#ch-mnemonics" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-semibold">口訣卡</a>
+              </div>
+            </div>
+
+            <!-- Chapter Hero Banner -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br text-white p-7 sm:p-10 shadow-xl border border-white/10"
+                     :class="currentChapter.track === 'investment' ? 'from-slate-900 via-indigo-950 to-purple-950' : (currentChapter.track === 'finance' ? 'from-slate-900 via-emerald-950 to-teal-950' : 'from-slate-900 via-blue-950 to-slate-900')">
+              <div class="space-y-4 max-w-4xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 border border-white/20">
+                    <i :class="currentChapter.icon" class="mr-1.5"></i>
+                    <span x-text="currentChapter.trackLabel + '・' + currentChapter.chapterNum"></span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-400/30"
+                        x-text="'教材 ' + currentChapter.pdfPages"></span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-200"
+                        x-text="currentChapter.examSubject === 'law_prac' ? '第一科：法規與實務' : '第二科：投資與財務分析'"></span>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" x-text="currentChapter.shortTitle"></h2>
+                <p class="text-xs sm:text-sm font-semibold text-teal-300" x-text="currentChapter.subtitle"></p>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed" x-text="currentChapter.heroSummary"></p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <a href="#ch-quiz"
+                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm hover:bg-slate-100 transition shadow-md">
+                    <i class="fa-solid fa-circle-play text-emerald-600"></i> 進入本章 <span x-text="currentChapter.quiz.length"></span> 題測驗
+                  </a>
+                  <a href="#ch-checker"
+                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition">
+                    <i class="fa-solid fa-filter"></i> 操作互動檢驗儀
+                  </a>
+                  <a :href="encodeURI(currentChapter.mdPath)" target="_blank"
+                     class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/50 hover:bg-slate-950/75 text-slate-200 border border-white/15 transition text-xs sm:text-sm">
+                    <i class="fa-brands fa-markdown"></i> 閱讀完整 Markdown 筆記
+                  </a>
+                </div>
+              </div>
+
+              <!-- 4 KPI Stats -->
+              <div class="mt-8 pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <template x-for="(st, sIdx) in currentChapter.stats" :key="sIdx">
+                  <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                    <div class="text-lg sm:text-2xl font-extrabold text-amber-300" x-text="st.value"></div>
+                    <div class="text-[11px] sm:text-xs text-slate-300 mt-1" x-text="st.label"></div>
+                  </div>
+                </template>
+              </div>
+            </section>
+
+            <!-- Chapter Structured Sections -->
+            <div id="ch-sections" class="space-y-10 scroll-mt-20">
+              <template x-for="(sec, secIdx) in currentChapter.sections" :key="sec.id || secIdx">
+                <section class="space-y-5">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="w-2.5 h-7 rounded-full"
+                          :class="currentChapter.track === 'investment' ? 'bg-indigo-600' : (currentChapter.track === 'finance' ? 'bg-emerald-600' : 'bg-blue-600')"></span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight" x-text="sec.title"></h3>
+                    <span x-show="sec.badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300" x-text="sec.badge"></span>
+                  </div>
+
+                  <p x-show="sec.summary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800" x-text="sec.summary"></p>
+
+                  <!-- Highlighted Formula Banner -->
+                  <div x-show="sec.formula" class="p-4 rounded-2xl bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm border border-slate-700 shadow-xs overflow-x-auto">
+                    <span class="text-slate-400 font-sans font-bold mr-2">📐 核心公式：</span>
+                    <span x-text="sec.formula"></span>
+                  </div>
+
+                  <!-- Callout Alert -->
+                  <template x-if="sec.callout && sec.callout.text">
+                    <div class="p-4 rounded-2xl border flex items-start gap-3 text-xs sm:text-sm"
+                         :class="sec.callout.type === 'warning'
+                           ? 'bg-rose-50/80 dark:bg-rose-950/35 border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200'
+                           : (sec.callout.type === 'tip'
+                             ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200'
+                             : 'bg-blue-50/80 dark:bg-blue-950/35 border-blue-200 dark:border-blue-900/60 text-blue-900 dark:text-blue-200')">
+                      <i class="mt-0.5 text-base shrink-0"
+                         :class="sec.callout.type === 'warning' ? 'fa-solid fa-triangle-exclamation text-rose-500' : (sec.callout.type === 'tip' ? 'fa-solid fa-lightbulb text-emerald-500' : 'fa-solid fa-circle-info text-blue-500')"></i>
+                      <div class="space-y-1">
+                        <div class="font-extrabold" x-text="sec.callout.title"></div>
+                        <p class="leading-relaxed opacity-90" x-text="sec.callout.text"></p>
+                      </div>
+                    </div>
+                  </template>
+
+                  <!-- Bullets Checklist (when section uses bullets/points) -->
+                  <template x-if="sec.bullets && sec.bullets.length > 0">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+                      <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                        <template x-for="(b, bIdx) in sec.bullets" :key="bIdx">
+                          <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5" x-text="bIdx + 1"></span>
+                            <span x-text="b"></span>
+                          </li>
+                        </template>
+                      </ul>
+                    </div>
+                  </template>
+
+                  <!-- Cards Grid -->
+                  <template x-if="sec.cards && sec.cards.length > 0">
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                      <template x-for="(card, cIdx) in sec.cards" :key="cIdx">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                          <div class="space-y-2.5">
+                            <span x-show="card.badge"
+                                  class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
+                                  x-text="card.badge"></span>
+                            <h4 class="font-extrabold text-base text-slate-900 dark:text-white" x-text="card.title"></h4>
+                            <p x-show="card.subtitle" class="text-xs font-semibold text-blue-600 dark:text-blue-400" x-text="card.subtitle"></p>
+                            <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                              <template x-for="(pt, pIdx) in (card.points || [])" :key="pIdx">
+                                <li class="flex items-start gap-2">
+                                  <i class="fa-solid fa-check text-emerald-500 mt-1 text-[10px] shrink-0"></i>
+                                  <span x-text="pt"></span>
+                                </li>
+                              </template>
+                            </ul>
+                          </div>
+                          <div x-show="card.highlight"
+                               class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-900/50 text-xs text-amber-900 dark:text-amber-200 font-medium leading-relaxed">
+                            <i class="fa-solid fa-star text-amber-500 mr-1"></i>
+                            <span x-text="card.highlight"></span>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+
+                  <!-- Comparative Tables -->
+                  <template x-if="sec.tables && sec.tables.length > 0">
+                    <div class="space-y-5">
+                      <template x-for="(tbl, tIdx) in sec.tables" :key="tIdx">
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+                          <div x-show="tbl.caption" class="px-4 py-3 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-table text-indigo-500"></i>
+                            <span x-text="tbl.caption"></span>
+                          </div>
+                          <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-700">
+                              <tr>
+                                <template x-for="(h, hIdx) in (tbl.headers || [])" :key="hIdx">
+                                  <th class="p-3.5 whitespace-nowrap" x-text="h"></th>
+                                </template>
+                              </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                              <template x-for="(row, rIdx) in (tbl.rows || [])" :key="rIdx">
+                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                                  <template x-for="(cell, clIdx) in row" :key="clIdx">
+                                    <td class="p-3.5 leading-relaxed"
+                                        :class="clIdx === 0 ? 'font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap' : 'text-slate-600 dark:text-slate-300'"
+                                        x-text="cell"></td>
+                                  </template>
+                                </tr>
+                              </template>
+                            </tbody>
+                          </table>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+                </section>
+              </template>
+            </div>
+
+            <!-- Interactive Diagnostic Checker (All 23 Chapters) -->
+            <section id="ch-checker" class="p-6 rounded-3xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5 scroll-mt-20">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-extrabold text-lg flex items-center gap-2">
+                  <i class="fa-solid fa-filter text-indigo-600 dark:text-indigo-400"></i>
+                  <span x-text="currentChapter.checker.title"></span>
+                </h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400" x-text="currentChapter.checker.subtitle"></span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+                <template x-for="(item, idx) in currentChapter.checker.items" :key="item.id || idx">
+                  <button @click="activeCheckerIndex = idx"
+                          :class="getCheckerButtonClass(item, idx)"
+                          class="p-3 rounded-xl border transition text-center font-semibold leading-snug">
+                    <span x-text="item.label"></span>
+                  </button>
+                </template>
+              </div>
+
+              <template x-if="activeCheckerItem">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/90 border-2 transition space-y-2"
+                     :class="activeCheckerItem.status === 'invalid' ? 'border-rose-400 dark:border-rose-700' : (activeCheckerItem.status === 'valid' ? 'border-emerald-400 dark:border-emerald-700' : 'border-indigo-400 dark:border-indigo-700')">
+                  <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base"
+                       :class="activeCheckerItem.status === 'invalid' ? 'text-rose-600 dark:text-rose-400' : (activeCheckerItem.status === 'valid' ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400')">
+                    <i :class="activeCheckerItem.status === 'invalid' ? 'fa-solid fa-circle-xmark' : (activeCheckerItem.status === 'valid' ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-info')"></i>
+                    <span x-text="activeCheckerItem.verdict"></span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" x-text="activeCheckerItem.detail"></p>
+                </div>
+              </template>
+            </section>
+
+            <!-- SIMULATOR 1: Bond Price & Duration (inv-ch02) -->
+            <section id="sim-inv-ch02" x-show="currentChapter.id === 'inv-ch02'" class="scroll-mt-20">
+              <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 text-white shadow-xl border border-indigo-800/40 space-y-6">
+                <div class="space-y-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Bond Valuation & Duration Simulator</span>
+                  <h3 class="text-xl sm:text-3xl font-extrabold">債券現值、折溢價與存續期間互動試算器</h3>
+                  <p class="text-xs sm:text-sm text-slate-300">調整票面利率、市場殖利率（YTM）與年期，立即觀察折／溢價、馬凱爾定理與利率衝擊對債價的影響！</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  <div class="lg:col-span-6 bg-white/5 p-5 rounded-2xl border border-white/10 grid grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <label class="block text-slate-300 mb-1">債券面額 (元)</label>
+                      <input type="number" step="1000" min="100" x-model.number="bondFace" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">剩餘年期 (年)</label>
+                      <input type="number" step="1" min="1" max="30" x-model.number="bondYears" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">票面利率 (%)</label>
+                      <input type="number" step="0.25" min="0" max="20" x-model.number="bondCoupon" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">市場殖利率 YTM (%)</label>
+                      <input type="number" step="0.25" min="0.1" max="25" x-model.number="bondYtm" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div class="col-span-2">
+                      <label class="block text-slate-300 mb-1">模擬利率瞬間變動 Δy (%)：<strong class="text-amber-300" x-text="(bondDeltaY >= 0 ? '+' : '') + bondDeltaY + '%'"></strong></label>
+                      <input type="range" min="-3" max="3" step="0.25" x-model.number="bondDeltaY" class="w-full accent-teal-400">
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-6 bg-slate-900/90 p-6 rounded-2xl border-2 border-teal-500/40 space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300" x-text="getBondCalc().status"></span>
+                      <span class="text-xs text-slate-400">年付息一次折現精算</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="p-3.5 rounded-xl bg-white/5">
+                        <div class="text-xs text-slate-400">理論債券價格</div>
+                        <div class="text-2xl font-black text-amber-400 mt-0.5" x-text="getBondCalc().price.toLocaleString() + ' 元'"></div>
+                      </div>
+                      <div class="p-3.5 rounded-xl bg-white/5">
+                        <div class="text-xs text-slate-400">Macaulay / 修正存續期間</div>
+                        <div class="text-xl font-black text-sky-300 mt-0.5" x-text="getBondCalc().macD + ' / ' + getBondCalc().modD + ' 年'"></div>
+                      </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-blue-950/60 border border-blue-800/50 text-xs text-blue-200 leading-relaxed">
+                      <i class="fa-solid fa-bolt text-amber-400 mr-1"></i>
+                      <strong>利率衝擊估算：</strong>當 YTM 變動 <strong x-text="(bondDeltaY >= 0 ? '+' : '') + bondDeltaY + '%'"></strong> 時，由修正存續期間推估債價約變動
+                      <strong class="text-amber-300" x-text="(getBondCalc().estPctChange >= 0 ? '+' : '') + getBondCalc().estPctChange + '%'"></strong>（零息債券之 Macaulay 存續期間必等於到期年限！）。
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SIMULATOR 2: CAPM & Gordon Growth Model (inv-ch04) -->
+            <section id="sim-inv-ch04" x-show="currentChapter.id === 'inv-ch04'" class="scroll-mt-20">
+              <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-purple-950 via-slate-900 to-indigo-950 text-white shadow-xl border border-purple-800/40 space-y-6">
+                <div class="space-y-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-purple-300">CAPM & Gordon Growth Simulator</span>
+                  <h3 class="text-xl sm:text-3xl font-extrabold">CAPM 必要報酬與高登股價互動試算器</h3>
+                  <p class="text-xs sm:text-sm text-slate-300">串聯 CAPM 公式與高登股利折現模式（DDM），同步演練 SML 高估／低估與市場風險溢酬陷阱！</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  <div class="lg:col-span-6 bg-white/5 p-5 rounded-2xl border border-white/10 grid grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <label class="block text-slate-300 mb-1">無風險利率 Rf (%)</label>
+                      <input type="number" step="0.25" x-model.number="capmRf" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">市場預期報酬 E(Rm) (%)</label>
+                      <input type="number" step="0.5" x-model.number="capmRm" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">個股系統風險 β 係數</label>
+                      <input type="number" step="0.1" x-model.number="capmBeta" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">下期預期股利 D1 (元)</label>
+                      <input type="number" step="0.5" min="0" x-model.number="capmD1" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">股利固定成長率 g (%)</label>
+                      <input type="number" step="0.5" x-model.number="capmG" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">市場現行股價 (元)</label>
+                      <input type="number" step="1" min="1" x-model.number="capmMarketP" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-6 bg-slate-900/90 p-6 rounded-2xl border-2 border-purple-500/40 space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="p-3.5 rounded-xl bg-white/5">
+                        <div class="text-xs text-slate-400">CAPM 必要報酬率 k</div>
+                        <div class="text-2xl font-black text-amber-400 mt-0.5" x-text="getCapmCalc().k + '%'"></div>
+                        <div class="text-[11px] text-slate-400 mt-0.5" x-text="'市場溢酬 ' + getCapmCalc().mrp + '%｜風險貼水 ' + getCapmCalc().stockPrem + '%'"></div>
+                      </div>
+                      <div class="p-3.5 rounded-xl bg-white/5">
+                        <div class="text-xs text-slate-400">高登合理股價 P0</div>
+                        <div class="text-2xl font-black text-emerald-400 mt-0.5" x-text="getCapmCalc().fairPriceText"></div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">公式：D1 ÷ (k − g)</div>
+                      </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-purple-950/60 border border-purple-800/50 text-xs text-purple-200 leading-relaxed">
+                      <i class="fa-solid fa-bullseye text-amber-400 mr-1"></i>
+                      <strong>評價結論：</strong><span x-text="getCapmCalc().verdict"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SIMULATOR 3: DuPont ROE Breakdown (fin-ch07) -->
+            <section id="sim-fin-ch07" x-show="currentChapter.id === 'fin-ch07'" class="scroll-mt-20">
+              <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 text-white shadow-xl border border-emerald-800/40 space-y-6">
+                <div class="space-y-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">DuPont ROE Identity Simulator</span>
+                  <h3 class="text-xl sm:text-3xl font-extrabold">杜邦分析三因子 ROE 互動拆解模擬器</h3>
+                  <p class="text-xs sm:text-sm text-slate-300">ROE ＝ 淨利率 × 總資產週轉率 × 權益乘數（權益乘數 ＝ 1 ÷ (1 − 負債比率)）。滑動參數立即體會槓桿放大效應！</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  <div class="lg:col-span-6 bg-white/5 p-5 rounded-2xl border border-white/10 space-y-4 text-xs">
+                    <div>
+                      <label class="flex justify-between text-slate-300 mb-1"><span>1. 淨利率（獲利能力）</span><strong class="text-amber-300" x-text="dupontMargin + '%'"></strong></label>
+                      <input type="range" min="1" max="40" step="0.5" x-model.number="dupontMargin" class="w-full accent-emerald-400">
+                    </div>
+                    <div>
+                      <label class="flex justify-between text-slate-300 mb-1"><span>2. 總資產週轉率（經營效能）</span><strong class="text-amber-300" x-text="dupontTurnover + ' 次'"></strong></label>
+                      <input type="range" min="0.2" max="4" step="0.1" x-model.number="dupontTurnover" class="w-full accent-teal-400">
+                    </div>
+                    <div>
+                      <label class="flex justify-between text-slate-300 mb-1"><span>3. 負債比率（財務槓桿）</span><strong class="text-amber-300" x-text="dupontDebtRatio + '%'"></strong></label>
+                      <input type="range" min="0" max="85" step="5" x-model.number="dupontDebtRatio" class="w-full accent-sky-400">
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-6 bg-slate-900/90 p-6 rounded-2xl border-2 border-emerald-500/40 space-y-4">
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-[11px] text-slate-400">權益乘數 (A/E)</div>
+                        <div class="text-xl font-black text-sky-300 mt-0.5" x-text="getDupontCalc().em + ' 倍'"></div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-[11px] text-slate-400">資產報酬率 ROA</div>
+                        <div class="text-xl font-black text-teal-300 mt-0.5" x-text="getDupontCalc().roa + '%'"></div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-emerald-500/20 border border-emerald-400/40">
+                        <div class="text-[11px] text-emerald-200">股東權益報酬 ROE</div>
+                        <div class="text-2xl font-black text-amber-300 mt-0.5" x-text="getDupontCalc().roe + '%'"></div>
+                      </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/5 text-xs text-slate-300 font-mono"
+                         x-text="'ROE = ' + dupontMargin + '% × ' + dupontTurnover + ' × ' + getDupontCalc().em + ' = ' + getDupontCalc().roe + '%'"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SIMULATOR 4: Margin Maintenance Ratio 130% (law-ch08) -->
+            <section id="sim-law-ch08" x-show="currentChapter.id === 'law-ch08'" class="scroll-mt-20">
+              <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-950 via-slate-900 to-rose-950 text-white shadow-xl border border-amber-800/40 space-y-6">
+                <div class="space-y-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Margin Maintenance Ratio Simulator</span>
+                  <h3 class="text-xl sm:text-3xl font-extrabold">融資整戶擔保維持率（130% 追繳警戒）試算器</h3>
+                  <p class="text-xs sm:text-sm text-slate-300">上市／上櫃最高融資成數 6 成，整戶擔保維持率低於 130% 即發出追繳通知，須於通知送達日起 2 個營業日內補繳！</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  <div class="lg:col-span-6 bg-white/5 p-5 rounded-2xl border border-white/10 grid grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <label class="block text-slate-300 mb-1">融資買進股價 (元)</label>
+                      <input type="number" step="5" min="1" x-model.number="marginBuyP" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">買進張數 (1張=1,000股)</label>
+                      <input type="number" step="1" min="1" x-model.number="marginLots" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">融資成數 (%)</label>
+                      <input type="number" step="10" min="10" max="60" x-model.number="marginLoanPct" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                    <div>
+                      <label class="block text-slate-300 mb-1">目前收盤市價 (元)</label>
+                      <input type="number" step="1" min="1" x-model.number="marginCurrP" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 font-bold">
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-6 bg-slate-900/90 p-6 rounded-2xl border-2 space-y-4"
+                       :class="getMarginCalc().isCall ? 'border-rose-500' : 'border-emerald-500/50'">
+                    <div class="flex items-center justify-between">
+                      <span class="px-3 py-1 rounded-full text-xs font-bold"
+                            :class="getMarginCalc().isCall ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'"
+                            x-text="getMarginCalc().isCall ? '⚠️ 低於 130%！觸發追繳通知' : '✅ 維持率安全（≥ 130%）'"></span>
+                      <span class="text-xs text-slate-400" x-text="'追繳警戒價：' + getMarginCalc().callPrice + ' 元'"></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="p-3.5 rounded-xl bg-white/5">
+                        <div class="text-xs text-slate-400">目前整戶擔保維持率</div>
+                        <div class="text-3xl font-black mt-0.5"
+                             :class="getMarginCalc().isCall ? 'text-rose-400' : 'text-emerald-400'"
+                             x-text="getMarginCalc().ratio + '%'"></div>
+                      </div>
+                      <div class="p-3.5 rounded-xl bg-white/5">
+                        <div class="text-xs text-slate-400">融資金額 / 現行市值</div>
+                        <div class="text-sm font-bold text-white mt-1" x-text="getMarginCalc().loan.toLocaleString() + ' / ' + getMarginCalc().mktVal.toLocaleString() + ' 元'"></div>
+                        <div class="text-[11px] text-amber-300 mt-0.5" x-show="getMarginCalc().isCall" x-text="'須補繳至 130%：約 ' + getMarginCalc().needPay.toLocaleString() + ' 元'"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Chapter Quiz -->
+            <section id="ch-quiz" class="space-y-6 scroll-mt-20">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                  <span class="w-2.5 h-8 bg-emerald-600 rounded-full"></span>
+                  <div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">歷屆高頻考題・本章互動測驗</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">點選選項即時顯示詳解，答錯題目自動收錄至「錯題複習本」</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+                    已作答：<span class="text-indigo-600 dark:text-indigo-400" x-text="getChapterAnsweredCount(currentChapter)"></span> / <span x-text="currentChapter.quiz.length"></span> 題
+                  </span>
+                  <button x-show="getChapterAnsweredCount(currentChapter) > 0"
+                          @click="resetChapterQuiz(currentChapter)"
+                          class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200 dark:border-rose-800 transition">
+                    <i class="fa-solid fa-arrows-rotate mr-1"></i> 重測本章
+                  </button>
+                </div>
+              </div>
+
+              <div x-show="getChapterAnsweredCount(currentChapter) > 0"
+                   class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-5">
+                  <div class="text-sm font-bold">
+                    本章得分：<span class="text-2xl font-black text-emerald-600 dark:text-emerald-400" x-text="getChapterScore(currentChapter)"></span> 分
+                  </div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">
+                    正確率：<strong class="text-slate-800 dark:text-slate-200" x-text="getChapterAccuracy(currentChapter) + '%'"></strong>
+                  </div>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full"
+                      :class="getChapterAccuracy(currentChapter) >= 70 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'"
+                      x-text="getChapterAccuracy(currentChapter) >= 70 ? '✅ 達 70 分平均合格線' : '⚠️ 建議複習解析與口訣卡'"></span>
+              </div>
+
+              <div class="space-y-5">
+                <template x-for="(q, idx) in currentChapter.quiz" :key="q.id">
+                  <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-extrabold text-xs flex items-center justify-center" x-text="idx + 1"></span>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="q.tag"></span>
+                      </div>
+                      <template x-if="userAnswers[q.id] !== undefined">
+                        <span :class="userAnswers[q.id] === q.ans ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300' : 'text-rose-700 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300'"
+                              class="px-2.5 py-0.5 rounded-full text-xs font-bold flex items-center gap-1">
+                          <i :class="userAnswers[q.id] === q.ans ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-xmark'"></i>
+                          <span x-text="userAnswers[q.id] === q.ans ? '答對' : '答錯'"></span>
+                        </span>
+                      </template>
+                    </div>
+
+                    <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-relaxed" x-text="q.stem"></p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <template x-for="(opt, oIdx) in q.opts" :key="oIdx">
+                        <button @click="answerChapterQ(q, oIdx)"
+                                :disabled="userAnswers[q.id] !== undefined"
+                                :class="getOptionClass(q, oIdx, userAnswers[q.id])"
+                                class="p-3.5 rounded-xl border text-left transition flex items-start gap-2.5 text-xs sm:text-sm">
+                          <span class="font-extrabold text-xs mt-0.5 uppercase shrink-0" x-text="['A', 'B', 'C', 'D'][oIdx] + '.'"></span>
+                          <span class="leading-snug" x-text="opt"></span>
+                        </button>
+                      </template>
+                    </div>
+
+                    <div x-show="userAnswers[q.id] !== undefined" x-transition
+                         class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5">
+                      <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        正解：<span class="text-indigo-600 dark:text-indigo-400" x-text="['A', 'B', 'C', 'D'][q.ans]"></span>
+                      </div>
+                      <p class="text-slate-600 dark:text-slate-300 leading-relaxed" x-text="q.explain"></p>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </section>
+
+            <!-- Chapter 6 Mnemonic Cards -->
+            <section id="ch-mnemonics" class="space-y-5 scroll-mt-20">
+              <div class="flex items-center space-x-3">
+                <span class="w-2.5 h-8 bg-amber-500 rounded-full"></span>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">考前 3 分鐘衝刺・本章必背口訣卡</h3>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <template x-for="(m, mIdx) in currentChapter.mnemonics" :key="mIdx">
+                  <div class="p-5 rounded-2xl border space-y-2 bg-gradient-to-br from-amber-500/10 via-transparent to-transparent border-amber-500/30 dark:border-amber-500/25">
+                    <div class="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400" x-text="m.code"></div>
+                    <h4 class="font-extrabold text-base text-slate-900 dark:text-white" x-text="m.title"></h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" x-text="m.body"></p>
+                  </div>
+                </template>
+              </div>
+            </section>
+
+            <!-- Prev / Next Navigation -->
+            <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+              <button x-show="prevChapter" @click="selectChapter(prevChapter.id)"
+                      class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-xs sm:text-sm font-bold transition">
+                <i class="fa-solid fa-arrow-left text-indigo-600"></i>
+                <div class="text-left">
+                  <div class="text-[10px] text-slate-400">上一章</div>
+                  <div x-text="prevChapter ? (prevChapter.trackLabel + '・' + prevChapter.chapterNum + ' ' + prevChapter.shortTitle) : ''"></div>
+                </div>
+              </button>
+              <div x-show="!prevChapter"></div>
+
+              <button x-show="nextChapter" @click="selectChapter(nextChapter.id)"
+                      class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-md">
+                <div class="text-right">
+                  <div class="text-[10px] text-indigo-200">下一章</div>
+                  <div x-text="nextChapter ? (nextChapter.trackLabel + '・' + nextChapter.chapterNum + ' ' + nextChapter.shortTitle) : ''"></div>
+                </div>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 3: DUAL-SUBJECT MOCK EXAM & WRONG-ANSWER CENTER             -->
+      <!-- ================================================================ -->
+      <div x-show="viewMode === 'mock'" x-cloak class="space-y-8">
+        <div x-show="!mockSession.active" class="space-y-8">
+          <div class="p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-indigo-950 text-white shadow-xl border border-emerald-800/40 space-y-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <i class="fa-solid fa-stopwatch mr-1"></i> 證券商業務員（初業）雙科全真考場
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold">雙科模擬考與錯題複習中心</h2>
+            <p class="text-sm text-slate-300 max-w-2xl leading-relaxed">
+              比照官方測驗配置（兩科各 50 題、總分達 140 分且任一科不得低於 50 分），自全套 23 章（共 <strong class="text-white" x-text="totalQuizCount"></strong> 題）隨機組卷演練！
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2 text-xs">
+              <span class="text-slate-400 font-bold">回饋模式：</span>
+              <button @click="mockInstantMode = true"
+                      :class="mockInstantMode ? 'bg-emerald-500 text-white font-bold' : 'bg-white/10 text-slate-300'"
+                      class="px-3.5 py-1.5 rounded-xl transition">逐題即時看解析（練習模式）</button>
+              <button @click="mockInstantMode = false"
+                      :class="!mockInstantMode ? 'bg-blue-500 text-white font-bold' : 'bg-white/10 text-slate-300'"
+                      class="px-3.5 py-1.5 rounded-xl transition">交卷統一計分（實戰考場模式）</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">第一科全真</span>
+                <h3 class="text-lg font-extrabold">證券交易相關法規與實務（50 題）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">自法規實務 9 章（90 題題庫）隨機抽 50 題・限時 60 分鐘。</p>
+              </div>
+              <button @click="startMockExam('subj1')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                開始第一科 50 題模擬考
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">第二科全真</span>
+                <h3 class="text-lg font-extrabold">證券投資與財務分析（50 題）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">自投資 6 章＋財分 8 章（138 題題庫）隨機抽 50 題・限時 90 分鐘。</p>
+              </div>
+              <button @click="startMockExam('subj2')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                開始第二科 50 題模擬考
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">精簡快測</span>
+                <h3 class="text-lg font-extrabold">跨科綜合快測（20 題）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">跨全冊 23 章隨機抽 20 題・限時 20 分鐘，快速維持考試手感。</p>
+              </div>
+              <button @click="startMockExam('quick20')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                開始 20 題快速衝刺
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">地毯式掃描</span>
+                <h3 class="text-lg font-extrabold">全題庫馬拉松（<span x-text="totalQuizCount"></span> 題）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">不限時完整刷過 23 章全部歷屆精選試題，全面檢視弱點！</p>
+              </div>
+              <button @click="startMockExam('all')" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition">
+                挑戰全題庫馬拉松
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-rose-300 dark:border-rose-800 shadow-xs space-y-4 flex flex-col justify-between md:col-span-2">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">弱點專攻</span>
+                  <span class="text-xs font-extrabold text-rose-600 dark:text-rose-400" x-text="'目前收錄 ' + wrongQuestionIds.length + ' 題'"></span>
+                </div>
+                <h3 class="text-lg font-extrabold">我的錯題複習本</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">系統自動收錄各章與模擬考答錯題目；於錯題本重新答對即自動移除！</p>
+              </div>
+              <button @click="startMockExam('wrong')"
+                      :disabled="wrongQuestionIds.length === 0"
+                      :class="wrongQuestionIds.length === 0 ? 'opacity-50 cursor-not-allowed bg-slate-400' : 'bg-rose-600 hover:bg-rose-700'"
+                      class="w-full py-2.5 rounded-xl text-white text-xs font-bold transition">
+                <span x-text="wrongQuestionIds.length === 0 ? '目前尚無錯題（先去刷題吧！）' : ('進入錯題複習本 (' + wrongQuestionIds.length + ' 題)')"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Mock Arena -->
+        <div x-show="mockSession.active" class="space-y-6">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button @click="exitMockExam()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">
+                <i class="fa-solid fa-arrow-left mr-1"></i> 返回選單
+              </button>
+              <div>
+                <div class="font-extrabold text-sm" x-text="mockSession.title"></div>
+                <div class="text-[11px] text-slate-500">
+                  已答 <strong class="text-indigo-600 dark:text-indigo-400" x-text="Object.keys(mockSession.answers).length"></strong> / <span x-text="mockSession.questions.length"></span> 題
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div x-show="mockSession.timeLimitSec > 0 && !mockSession.submitted"
+                   class="px-3.5 py-1.5 rounded-xl font-mono text-sm font-extrabold"
+                   :class="mockSession.remainingSec < 300 ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'">
+                <i class="fa-solid fa-clock mr-1.5"></i>
+                <span x-text="formatSeconds(mockSession.remainingSec)"></span>
+              </div>
+              <button x-show="!mockSession.submitted" @click="submitMockExam()"
+                      class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
+                <i class="fa-solid fa-paper-plane mr-1"></i> 交卷看成績
+              </button>
+              <button x-show="mockSession.submitted" @click="startMockExam(mockSession.preset)"
+                      class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-rotate-right mr-1"></i> 再考一次
+              </button>
+            </div>
+          </div>
+
+          <div x-show="mockSession.submitted"
+               class="p-6 rounded-3xl border-2 flex flex-wrap items-center justify-between gap-4"
+               :class="getMockScore() >= 70
+                 ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-700'
+                 : (getMockScore() >= 50
+                   ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-400 dark:border-amber-700'
+                   : 'bg-rose-50 dark:bg-rose-950/40 border-rose-400 dark:border-rose-700')">
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider opacity-75">模擬考成績報告（雙科總分 ≥140 且任一科 ≥50）</div>
+              <div class="text-3xl sm:text-4xl font-black">
+                <span x-text="getMockScore()"></span> <span class="text-base font-bold">分</span>
+                <span class="text-sm font-bold ml-2" x-text="'（答對 ' + getMockCorrectCount() + ' / ' + mockSession.questions.length + ' 題）'"></span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold"
+                 x-text="getMockScore() >= 70 ? '🎉 恭喜達標！已達平均 70 分合格水準！' : (getMockScore() >= 50 ? '⚠️ 通過單科 50 分門檻，需由另一科補足至雙科合計 140 分，建議加強錯題！' : '❗ 低於單科 50 分淘汰線，請務必複習錯題解析與口訣卡！')"></p>
+            </div>
+            <button @click="mockOnlyWrong = !mockOnlyWrong"
+                    class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-50">
+              <span x-text="mockOnlyWrong ? '顯示全部試題' : '僅檢視答錯題目'"></span>
+            </button>
+          </div>
+
+          <div class="space-y-5">
+            <template x-for="(q, idx) in mockSession.questions" :key="q.id">
+              <div x-show="!mockOnlyWrong || !mockSession.submitted || mockSession.answers[q.id] !== q.ans"
+                   class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-extrabold text-xs flex items-center justify-center" x-text="idx + 1"></span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300" x-text="q._chapterLabel"></span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="q.tag"></span>
+                  </div>
+                  <template x-if="(mockInstantMode || mockSession.submitted) && mockSession.answers[q.id] !== undefined">
+                    <span :class="mockSession.answers[q.id] === q.ans ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300' : 'text-rose-700 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300'"
+                          class="px-2.5 py-0.5 rounded-full text-xs font-bold">
+                      <span x-text="mockSession.answers[q.id] === q.ans ? '✓ 答對' : '✗ 答錯'"></span>
+                    </span>
+                  </template>
+                </div>
+
+                <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-relaxed" x-text="q.stem"></p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <template x-for="(opt, oIdx) in q.opts" :key="oIdx">
+                    <button @click="answerMockQ(q, oIdx)"
+                            :disabled="mockSession.submitted || (mockInstantMode && mockSession.answers[q.id] !== undefined)"
+                            :class="getMockOptionClass(q, oIdx)"
+                            class="p-3.5 rounded-xl border text-left transition flex items-start gap-2.5 text-xs sm:text-sm">
+                      <span class="font-extrabold text-xs mt-0.5 uppercase shrink-0" x-text="['A', 'B', 'C', 'D'][oIdx] + '.'"></span>
+                      <span class="leading-snug" x-text="opt"></span>
+                    </button>
+                  </template>
+                </div>
+
+                <div x-show="mockSession.submitted || (mockInstantMode && mockSession.answers[q.id] !== undefined)"
+                     class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5">
+                  <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                    正解：<span class="text-indigo-600 dark:text-indigo-400" x-text="['A', 'B', 'C', 'D'][q.ans]"></span>
+                  </div>
+                  <p class="text-slate-600 dark:text-slate-300 leading-relaxed" x-text="q.explain"></p>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="space-y-1 text-center sm:text-left">
+          <p class="font-bold text-slate-700 dark:text-slate-300 text-sm">11502 學期專業證照微課程・證券商業務員（初業）數位教學庫</p>
+          <p>依據《JY電子檔筆記-證券初業-V11.6.0》全 160 頁編制・供自主研究、教學與證照應試使用</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="../index.html" class="hover:underline font-bold text-indigo-600 dark:text-indigo-400">
+            <i class="fa-solid fa-house mr-1"></i>Master Portal
+          </a>
+          <span>•</span>
+          <a href="README.md" target="_blank" class="hover:underline">README</a>
+          <span>•</span>
+          <a href="PROJECT_STATUS.md" target="_blank" class="hover:underline">PROJECT_STATUS</a>
+          <span>•</span>
+          <button @click="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-indigo-600">
+            <i class="fa-solid fa-arrow-up mr-1"></i>回頂部
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Alpine.js Application Controller -->
+  <script>
+    function secHub() {
+      const STORAGE_KEY = 'sec_exam_v1160_progress_v1';
+
+      return {
+        chapters: window.SEC_CHAPTERS || [],
+        darkMode: false,
+        mobileSidebarOpen: false,
+        searchQuery: '',
+
+        viewMode: 'overview',
+        activeChapterId: 'inv-ch01',
+        activeCheckerIndex: 0,
+
+        trackMeta: [
+          {
+            key: 'investment',
+            heading: '一、證券投資概論（第 1 ～ 6 章）',
+            desc: '投資工具、債券存續期間、股價評價與技術分析、CAPM、效率市場與行為財務、總經貨幣政策（頁 3 ～ 40）',
+            barClass: 'bg-indigo-600',
+            linkClass: 'text-indigo-600 dark:text-indigo-400',
+            iconBg: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400',
+            hoverBorder: 'hover:border-indigo-400 dark:hover:border-indigo-600',
+            btnClass: 'bg-indigo-600 hover:bg-indigo-700',
+            mockPreset: 'subj2',
+            mockCta: '挑戰第二科（投資＋財分）50 題模擬考 →'
+          },
+          {
+            key: 'finance',
+            heading: '二、財務分析（第 1 ～ 8 章）',
+            desc: 'IFRS 與三大報表、資產／負債權益、買賣損益與 EPS、現金流量表、合併報表、財務比率與 18 大黃金公式（頁 41 ～ 82）',
+            barClass: 'bg-emerald-600',
+            linkClass: 'text-emerald-600 dark:text-emerald-400',
+            iconBg: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400',
+            hoverBorder: 'hover:border-emerald-400 dark:hover:border-emerald-600',
+            btnClass: 'bg-emerald-600 hover:bg-emerald-700',
+            mockPreset: 'subj2',
+            mockCta: '挑戰第二科（投資＋財分）50 題模擬考 →'
+          },
+          {
+            key: 'law',
+            heading: '三、證券交易相關法規與實務（第 1 ～ 9 章）',
+            desc: '公司法、董監與公發管理、募集承銷上市櫃、券商證交所集保、集中店頭交易、融資融券與內線操縱刑責（頁 83 ～ 160）',
+            barClass: 'bg-blue-600',
+            linkClass: 'text-blue-600 dark:text-blue-400',
+            iconBg: 'bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400',
+            hoverBorder: 'hover:border-blue-400 dark:hover:border-blue-600',
+            btnClass: 'bg-blue-600 hover:bg-blue-700',
+            mockPreset: 'subj1',
+            mockCta: '挑戰第一科（法規與實務）50 題模擬考 →'
+          }
+        ],
+
+        // Simulator 1: Bond Price & Duration
+        bondFace: 100000,
+        bondYears: 5,
+        bondCoupon: 4,
+        bondYtm: 5,
+        bondDeltaY: 1,
+
+        // Simulator 2: CAPM & Gordon Growth
+        capmRf: 2,
+        capmRm: 10,
+        capmBeta: 1.2,
+        capmD1: 4,
+        capmG: 5,
+        capmMarketP: 55,
+
+        // Simulator 3: DuPont ROE
+        dupontMargin: 12,
+        dupontTurnover: 1.2,
+        dupontDebtRatio: 50,
+
+        // Simulator 4: Margin Maintenance Ratio
+        marginBuyP: 100,
+        marginLots: 1,
+        marginLoanPct: 60,
+        marginCurrP: 82,
+
+        // Persisted Quiz State
+        userAnswers: {},
+        wrongQuestionIds: [],
+
+        // Mock Exam State
+        mockInstantMode: true,
+        mockOnlyWrong: false,
+        mockTimerId: null,
+        mockSession: {
+          active: false,
+          preset: '',
+          title: '',
+          questions: [],
+          answers: {},
+          submitted: false,
+          timeLimitSec: 0,
+          remainingSec: 0
+        },
+
+        init() {
+          const savedTheme = localStorage.getItem('sec_theme');
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            this.darkMode = true;
+            document.documentElement.classList.add('dark');
+          }
+
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              this.userAnswers = parsed.userAnswers || {};
+              this.wrongQuestionIds = Array.isArray(parsed.wrongQuestionIds) ? parsed.wrongQuestionIds : [];
+            }
+          } catch (e) {}
+
+          this.applyHashRoute();
+          window.addEventListener('hashchange', () => this.applyHashRoute());
+        },
+
+        applyHashRoute() {
+          const hash = (window.location.hash || '').replace('#', '').trim();
+          if (hash === 'mock') {
+            this.viewMode = 'mock';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (hash === 'overview' || hash === '') {
+            this.viewMode = 'overview';
+          } else if (hash === 'sim-bond') {
+            this.selectChapter('inv-ch02', 'sim-inv-ch02');
+          } else if (hash === 'sim-capm') {
+            this.selectChapter('inv-ch04', 'sim-inv-ch04');
+          } else if (hash === 'sim-dupont') {
+            this.selectChapter('fin-ch07', 'sim-fin-ch07');
+          } else if (hash === 'sim-margin') {
+            this.selectChapter('law-ch08', 'sim-law-ch08');
+          } else if (this.chapters.some(c => c.id === hash)) {
+            this.activeChapterId = hash;
+            this.activeCheckerIndex = 0;
+            this.viewMode = 'chapter';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        },
+
+        saveProgress() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              userAnswers: this.userAnswers,
+              wrongQuestionIds: this.wrongQuestionIds
+            }));
+          } catch (e) {}
+        },
+
+        toggleTheme() {
+          this.darkMode = !this.darkMode;
+          document.documentElement.classList.toggle('dark', this.darkMode);
+          try { localStorage.setItem('sec_theme', this.darkMode ? 'dark' : 'light'); } catch (e) {}
+        },
+
+        hasSimulator(cid) {
+          return ['inv-ch02', 'inv-ch04', 'fin-ch07', 'law-ch08'].includes(cid);
+        },
+
+        get currentChapter() {
+          return this.chapters.find(c => c.id === this.activeChapterId) || this.chapters[0] || null;
+        },
+
+        get currentChapterIndex() {
+          return this.chapters.findIndex(c => c.id === this.activeChapterId);
+        },
+
+        get prevChapter() {
+          const i = this.currentChapterIndex;
+          return i > 0 ? this.chapters[i - 1] : null;
+        },
+
+        get nextChapter() {
+          const i = this.currentChapterIndex;
+          return i >= 0 && i < this.chapters.length - 1 ? this.chapters[i + 1] : null;
+        },
+
+        get activeCheckerItem() {
+          if (!this.currentChapter || !this.currentChapter.checker) return null;
+          return this.currentChapter.checker.items[this.activeCheckerIndex] || this.currentChapter.checker.items[0];
+        },
+
+        get totalQuizCount() {
+          return this.chapters.reduce((sum, c) => sum + c.quiz.length, 0);
+        },
+
+        get totalMnemonicCount() {
+          return this.chapters.reduce((sum, c) => sum + c.mnemonics.length, 0);
+        },
+
+        get totalAnsweredCount() {
+          return Object.keys(this.userAnswers).length;
+        },
+
+        get globalAccuracy() {
+          if (this.totalAnsweredCount === 0) return 0;
+          let correct = 0;
+          for (const c of this.chapters) {
+            for (const q of c.quiz) {
+              if (this.userAnswers[q.id] !== undefined && this.userAnswers[q.id] === q.ans) correct++;
+            }
+          }
+          return Math.round((correct / this.totalAnsweredCount) * 100);
+        },
+
+        openOverview() {
+          this.stopMockTimer();
+          this.viewMode = 'overview';
+          history.replaceState(null, '', '#overview');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        openMockCenter() {
+          this.viewMode = 'mock';
+          history.replaceState(null, '', '#mock');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        selectChapter(chId, scrollTargetId) {
+          this.stopMockTimer();
+          this.activeChapterId = chId;
+          this.activeCheckerIndex = 0;
+          this.viewMode = 'chapter';
+          history.replaceState(null, '', '#' + chId);
+          this.$nextTick(() => {
+            if (scrollTargetId) {
+              const el = document.getElementById(scrollTargetId);
+              if (el) { el.scrollIntoView({ behavior: 'smooth' }); return; }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        },
+
+        getTrackChapters(track) {
+          return this.chapters.filter(c => c.track === track);
+        },
+
+        filteredChapters(track) {
+          const q = (this.searchQuery || '').trim().toLowerCase();
+          return this.chapters.filter(c => {
+            if (c.track !== track) return false;
+            if (!q) return true;
+            return (c.shortTitle + ' ' + c.subtitle + ' ' + c.chapterNum + ' ' + c.heroSummary).toLowerCase().includes(q);
+          });
+        },
+
+        getChapterAnsweredCount(ch) {
+          return ch.quiz.filter(q => this.userAnswers[q.id] !== undefined).length;
+        },
+
+        getChapterCorrectCount(ch) {
+          return ch.quiz.filter(q => this.userAnswers[q.id] === q.ans).length;
+        },
+
+        getChapterScore(ch) {
+          return ch.quiz.length ? Math.round((this.getChapterCorrectCount(ch) / ch.quiz.length) * 100) : 0;
+        },
+
+        getChapterAccuracy(ch) {
+          const a = this.getChapterAnsweredCount(ch);
+          return a ? Math.round((this.getChapterCorrectCount(ch) / a) * 100) : 0;
+        },
+
+        getChapterProgressLabel(ch) {
+          const a = this.getChapterAnsweredCount(ch);
+          return a === 0 ? (ch.quiz.length + '題') : (this.getChapterCorrectCount(ch) + '/' + ch.quiz.length);
+        },
+
+        getChapterBadgeClass(ch) {
+          const a = this.getChapterAnsweredCount(ch);
+          if (a === 0) return 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+          if (a === ch.quiz.length && this.getChapterAccuracy(ch) >= 70) {
+            return 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+          }
+          return 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300';
+        },
+
+        getTrackAnswered(track) {
+          return this.getTrackChapters(track).reduce((sum, c) => sum + this.getChapterAnsweredCount(c), 0);
+        },
+
+        getTrackTotal(track) {
+          return this.getTrackChapters(track).reduce((sum, c) => sum + c.quiz.length, 0);
+        },
+
+        getCheckerButtonClass(item, idx) {
+          const sel = this.activeCheckerIndex === idx;
+          if (item.status === 'invalid') {
+            return sel ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900';
+          }
+          if (item.status === 'valid') {
+            return sel ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+          }
+          return sel ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+        },
+
+        answerChapterQ(q, oIdx) {
+          if (this.userAnswers[q.id] !== undefined) return;
+          this.userAnswers[q.id] = oIdx;
+          this.syncWrongRecord(q, oIdx);
+        },
+
+        syncWrongRecord(q, oIdx) {
+          if (oIdx !== q.ans) {
+            if (!this.wrongQuestionIds.includes(q.id)) this.wrongQuestionIds.push(q.id);
+          } else {
+            this.wrongQuestionIds = this.wrongQuestionIds.filter(id => id !== q.id);
+          }
+          this.saveProgress();
+        },
+
+        resetChapterQuiz(ch) {
+          for (const q of ch.quiz) delete this.userAnswers[q.id];
+          this.saveProgress();
+        },
+
+        clearAllProgress() {
+          if (!confirm('確定要清除所有 23 章作答紀錄與錯題複習本嗎？')) return;
+          this.userAnswers = {};
+          this.wrongQuestionIds = [];
+          this.saveProgress();
+        },
+
+        getOptionClass(q, oIdx, chosen) {
+          if (chosen === undefined) {
+            return 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+          }
+          if (oIdx === q.ans) return 'bg-emerald-100 dark:bg-emerald-950/70 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+          if (chosen === oIdx && chosen !== q.ans) return 'bg-rose-100 dark:bg-rose-950/70 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
+          return 'opacity-50 border-slate-200 dark:border-slate-800 text-slate-500';
+        },
+
+        // Simulator 1: Bond Price & Duration
+        getBondCalc() {
+          const F = Math.max(100, Number(this.bondFace) || 100000);
+          const n = Math.max(1, Math.min(50, Math.round(Number(this.bondYears) || 5)));
+          const c = Math.max(0, Number(this.bondCoupon) || 0) / 100;
+          const y = Math.max(0.0001, Number(this.bondYtm) || 5) / 100;
+          const C = F * c;
+          let price = 0;
+          let weighted = 0;
+          for (let t = 1; t <= n; t++) {
+            const cf = (t === n) ? (C + F) : C;
+            const pv = cf / Math.pow(1 + y, t);
+            price += pv;
+            weighted += t * pv;
+          }
+          const macD = price > 0 ? (weighted / price) : n;
+          const modD = macD / (1 + y);
+          const dy = (Number(this.bondDeltaY) || 0) / 100;
+          const estPctChange = Math.round((-modD * dy * 100) * 100) / 100;
+
+          let status = '平價發行（票面利率 ＝ YTM）';
+          if (c < y - 0.00001) status = '折價債券（票面利率 ＜ YTM）';
+          else if (c > y + 0.00001) status = '溢價債券（票面利率 ＞ YTM）';
+
+          return {
+            price: Math.round(price),
+            macD: macD.toFixed(2),
+            modD: modD.toFixed(2),
+            estPctChange,
+            status
+          };
+        },
+
+        // Simulator 2: CAPM & Gordon Growth
+        getCapmCalc() {
+          const rf = Number(this.capmRf) || 0;
+          const rm = Number(this.capmRm) || 0;
+          const beta = Number(this.capmBeta) || 0;
+          const d1 = Math.max(0, Number(this.capmD1) || 0);
+          const g = Number(this.capmG) || 0;
+          const mktP = Math.max(0.01, Number(this.capmMarketP) || 1);
+
+          const mrp = Math.round((rm - rf) * 100) / 100;
+          const stockPrem = Math.round((beta * mrp) * 100) / 100;
+          const k = Math.round((rf + stockPrem) * 100) / 100;
+
+          if (k <= g) {
+            return {
+              k: k.toFixed(2),
+              mrp: mrp.toFixed(2),
+              stockPrem: stockPrem.toFixed(2),
+              fairPriceText: '無法適用 (k ≤ g)',
+              verdict: '高登模式必須滿足 k > g（必要報酬率大於股利成長率），目前條件不成立！'
+            };
+          }
+          const fairP = d1 / ((k - g) / 100);
+          let verdict = '';
+          if (mktP < fairP * 0.98) {
+            verdict = `市價 ${mktP} 元 ＜ 理論合理價 ${fairP.toFixed(2)} 元 ➔ 股價「被低估」（位於 SML 上方），建議買進！`;
+          } else if (mktP > fairP * 1.02) {
+            verdict = `市價 ${mktP} 元 ＞ 理論合理價 ${fairP.toFixed(2)} 元 ➔ 股價「被高估」（位於 SML 下方），建議賣出或放空！`;
+          } else {
+            verdict = `市價 ${mktP} 元 ≈ 理論合理價 ${fairP.toFixed(2)} 元 ➔ 處於市場均衡狀態（位於 SML 線上）。`;
+          }
+          return {
+            k: k.toFixed(2),
+            mrp: mrp.toFixed(2),
+            stockPrem: stockPrem.toFixed(2),
+            fairPriceText: fairP.toFixed(2) + ' 元',
+            verdict
+          };
+        },
+
+        // Simulator 3: DuPont ROE
+        getDupontCalc() {
+          const m = Number(this.dupontMargin) || 0;
+          const t = Number(this.dupontTurnover) || 0;
+          const d = Math.min(95, Math.max(0, Number(this.dupontDebtRatio) || 0)) / 100;
+          const em = 1 / (1 - d);
+          const roa = m * t;
+          const roe = roa * em;
+          return {
+            em: em.toFixed(2),
+            roa: roa.toFixed(2),
+            roe: roe.toFixed(2)
+          };
+        },
+
+        // Simulator 4: Margin Maintenance Ratio
+        getMarginCalc() {
+          const buyP = Math.max(1, Number(this.marginBuyP) || 100);
+          const lots = Math.max(1, Number(this.marginLots) || 1);
+          const pct = Math.min(60, Math.max(10, Number(this.marginLoanPct) || 60)) / 100;
+          const currP = Math.max(0.1, Number(this.marginCurrP) || 80);
+
+          const loan = Math.floor((buyP * lots * 1000 * pct) / 1000) * 1000;
+          const mktVal = Math.round(currP * lots * 1000);
+          const ratio = loan > 0 ? Math.round((mktVal / loan) * 1000) / 10 : 0;
+          const isCall = ratio < 130;
+          const callPrice = ((loan * 1.3) / (lots * 1000)).toFixed(2);
+          const needPay = isCall ? Math.max(0, Math.ceil(loan - (mktVal / 1.3))) : 0;
+
+          return { loan, mktVal, ratio: ratio.toFixed(1), isCall, callPrice, needPay };
+        },
+
+        // Mock Exam Engine
+        shuffleArray(arr) {
+          const c = arr.slice();
+          for (let i = c.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [c[i], c[j]] = [c[j], c[i]];
+          }
+          return c;
+        },
+
+        getAllTaggedQuestions(subjectFilter) {
+          const pool = [];
+          for (const ch of this.chapters) {
+            if (subjectFilter && ch.examSubject !== subjectFilter) continue;
+            for (const q of ch.quiz) {
+              pool.push({
+                ...q,
+                _chapterLabel: ch.trackLabel + '・' + ch.chapterNum + ' ' + ch.shortTitle
+              });
+            }
+          }
+          return pool;
+        },
+
+        startMockExam(preset) {
+          this.stopMockTimer();
+          let pool = [];
+          let title = '';
+          let limit = 0;
+
+          if (preset === 'subj1') {
+            pool = this.shuffleArray(this.getAllTaggedQuestions('law_prac')).slice(0, 50);
+            title = '第一科【證券交易相關法規與實務】全真模擬考（50 題）';
+            limit = 60 * 60;
+          } else if (preset === 'subj2') {
+            pool = this.shuffleArray(this.getAllTaggedQuestions('invest_fin')).slice(0, 50);
+            title = '第二科【證券投資與財務分析】全真模擬考（50 題）';
+            limit = 90 * 60;
+          } else if (preset === 'quick20') {
+            pool = this.shuffleArray(this.getAllTaggedQuestions(null)).slice(0, 20);
+            title = '跨科綜合快速衝刺（20 題）';
+            limit = 20 * 60;
+          } else if (preset === 'wrong') {
+            pool = this.shuffleArray(this.getAllTaggedQuestions(null).filter(q => this.wrongQuestionIds.includes(q.id)));
+            if (pool.length === 0) return;
+            title = '我的錯題複習本（' + pool.length + ' 題）';
+            limit = 0;
+          } else {
+            pool = this.shuffleArray(this.getAllTaggedQuestions(null));
+            title = '全套 23 章題庫馬拉松（' + pool.length + ' 題）';
+            limit = 0;
+          }
+
+          this.viewMode = 'mock';
+          this.mockOnlyWrong = false;
+          this.mockSession = {
+            active: true,
+            preset,
+            title,
+            questions: pool,
+            answers: {},
+            submitted: false,
+            timeLimitSec: limit,
+            remainingSec: limit
+          };
+
+          if (limit > 0) {
+            this.mockTimerId = setInterval(() => {
+              if (this.mockSession.remainingSec > 0) this.mockSession.remainingSec--;
+              else this.submitMockExam();
+            }, 1000);
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        stopMockTimer() {
+          if (this.mockTimerId) { clearInterval(this.mockTimerId); this.mockTimerId = null; }
+        },
+
+        exitMockExam() {
+          this.stopMockTimer();
+          this.mockSession.active = false;
+        },
+
+        answerMockQ(q, oIdx) {
+          if (this.mockSession.submitted) return;
+          if (this.mockInstantMode && this.mockSession.answers[q.id] !== undefined) return;
+          this.mockSession.answers[q.id] = oIdx;
+          if (this.mockInstantMode) this.syncWrongRecord(q, oIdx);
+        },
+
+        submitMockExam() {
+          this.stopMockTimer();
+          this.mockSession.submitted = true;
+          for (const q of this.mockSession.questions) {
+            const ans = this.mockSession.answers[q.id];
+            if (ans !== undefined) this.syncWrongRecord(q, ans);
+            else if (!this.wrongQuestionIds.includes(q.id)) this.wrongQuestionIds.push(q.id);
+          }
+          this.saveProgress();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        getMockOptionClass(q, oIdx) {
+          const chosen = this.mockSession.answers[q.id];
+          const reveal = this.mockSession.submitted || (this.mockInstantMode && chosen !== undefined);
+          if (!reveal) {
+            if (chosen === oIdx) return 'bg-indigo-100 dark:bg-indigo-950/70 border-indigo-500 text-indigo-900 dark:text-indigo-200 font-bold';
+            return 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+          }
+          return this.getOptionClass(q, oIdx, chosen);
+        },
+
+        getMockCorrectCount() {
+          return this.mockSession.questions.filter(q => this.mockSession.answers[q.id] === q.ans).length;
+        },
+
+        getMockScore() {
+          return this.mockSession.questions.length ? Math.round((this.getMockCorrectCount() / this.mockSession.questions.length) * 100) : 0;
+        },
+
+        formatSeconds(sec) {
+          const m = Math.floor(sec / 60);
+          const s = sec % 60;
+          return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+      };
+    }
+  </script>
+</body>
+</html>
