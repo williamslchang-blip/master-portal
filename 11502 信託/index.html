@@ -3,955 +3,1734 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>信託法規篇 第一章：信託概論與分類 | 互動教學與測驗系統</title>
-  
+  <title>信託業務專業測驗 V8.6.0｜全套 16 章互動教學與模擬考平台</title>
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Alpine.js CDN -->
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
   <!-- FontAwesome Icons CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- All 16 Chapters Data Bundle (works both locally via file:// and on GitHub Pages) -->
+  <script src="data/chapters-data.js"></script>
+  <!-- Alpine.js CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
 
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            brand: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              500: '#16a34a',
-              600: '#15803d',
-              700: '#166534',
-              800: '#14532d',
-              900: '#052e16',
-            },
-            trust: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
-              900: '#1e3a8a',
-            }
-          },
           fontFamily: {
             sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
     [x-cloak] { display: none !important; }
     .glass-card {
       background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
     }
     .dark .glass-card {
-      background: rgba(30, 41, 59, 0.92);
+      background: rgba(15, 23, 42, 0.92);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
     }
   </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-200"
-      x-data="trustApp()">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200"
+      x-data="trustHub()" x-init="init()">
 
   <!-- Top Announcement Bar -->
   <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-emerald-700 text-white text-xs sm:text-sm py-2 px-4 shadow-sm">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center space-x-2 font-medium">
-        <span class="bg-white/20 px-2 py-0.5 rounded-full text-xs font-semibold">11502 專業證照系列</span>
-        <span>信託業務人員專業測驗・數位化互動重點教材 (V8.6.0)</span>
+        <span class="bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-bold">11502 專業證照全套系列</span>
+        <span class="hidden sm:inline">信託業務人員專業測驗・全 16 章互動重點教材與題庫 (V8.6.0)</span>
+        <span class="sm:hidden">信託業務 V8.6.0 全 16 章平台</span>
       </div>
       <div class="flex items-center space-x-3 text-xs">
-        <a href="../index.html" class="hover:underline flex items-center gap-1 font-semibold text-amber-200"><i class="fa-solid fa-house"></i> 回 Master Portal</a>
-        <span>|</span>
-        <a href="#simulator" class="hover:underline flex items-center gap-1"><i class="fa-solid fa-calculator"></i> 分類模擬器</a>
-        <span>|</span>
-        <a href="#quiz" class="hover:underline flex items-center gap-1"><i class="fa-solid fa-circle-question"></i> 題庫實測</a>
+        <a href="../index.html" class="hover:underline flex items-center gap-1 font-semibold text-amber-200">
+          <i class="fa-solid fa-house"></i> 回 Master Portal
+        </a>
+        <span class="opacity-50">|</span>
+        <button @click="openOverview()" class="hover:underline flex items-center gap-1">
+          <i class="fa-solid fa-table-cells-large"></i> 總覽
+        </button>
+        <span class="opacity-50">|</span>
+        <button @click="openMockCenter()" class="hover:underline flex items-center gap-1 text-emerald-200 font-semibold">
+          <i class="fa-solid fa-stopwatch"></i> 模擬考 (<span x-text="totalQuizCount"></span>題)
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Main Navigation -->
-  <header class="sticky top-0 z-50 glass-card border-b border-slate-200/80 dark:border-slate-800 shadow-sm transition-all duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md">
-          <i class="fa-solid fa-scale-balanced text-lg"></i>
-        </div>
-        <div>
-          <h1 class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-blue-700 to-indigo-800 dark:from-blue-400 dark:to-indigo-300 bg-clip-text text-transparent">
-            信託概論與分類
-          </h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">信託法規篇・第一章精華互動平台</p>
-        </div>
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center space-x-3 min-w-0">
+        <!-- Mobile Sidebar Trigger -->
+        <button @click="mobileSidebarOpen = !mobileSidebarOpen"
+                class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                title="開啟章節目錄">
+          <i :class="mobileSidebarOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+        </button>
+
+        <button @click="openOverview()" class="flex items-center space-x-3 text-left min-w-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md shrink-0 group-hover:scale-105 transition">
+            <i class="fa-solid fa-scale-balanced text-lg"></i>
+          </div>
+          <div class="truncate">
+            <h1 class="font-extrabold text-sm sm:text-base lg:text-lg tracking-tight bg-gradient-to-r from-blue-700 to-indigo-700 dark:from-blue-400 dark:to-indigo-300 bg-clip-text text-transparent truncate">
+              信託業務專業測驗・全 16 章互動平台
+            </h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              <span x-show="viewMode === 'overview'">信託法規 8 章 ＋ 信託實務 8 章・完整數位知識庫</span>
+              <span x-show="viewMode === 'chapter'" x-text="currentChapter ? (currentChapter.trackLabel + '・' + currentChapter.chapterNum + ' ' + currentChapter.title) : ''"></span>
+              <span x-show="viewMode === 'mock'">跨章節全真模擬測驗與錯題複習中心</span>
+            </p>
+          </div>
+        </button>
       </div>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
-        <a href="#structure" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">信託本質</a>
-        <a href="#certainties" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">三大確定性</a>
-        <a href="#classification" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">信託分類</a>
-        <a href="#simulator" class="px-3 py-1.5 rounded-lg text-blue-700 dark:text-blue-300 font-semibold bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-compass"></i> 管理矩陣模擬器
-        </a>
-        <a href="#quiz" class="px-3 py-1.5 rounded-lg text-emerald-700 dark:text-emerald-300 font-semibold bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-list-check"></i> 高頻測驗 (<span x-text="quizQuestions.length"></span>)
-        </a>
-        <a href="#mnemonics" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">衝刺速記卡</a>
+      <!-- Top Mode Switcher Pills -->
+      <nav class="hidden md:flex items-center space-x-1.5 text-xs sm:text-sm font-semibold">
+        <button @click="openOverview()"
+                :class="viewMode === 'overview' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'"
+                class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-compass"></i> 課程總覽
+        </button>
+        <button @click="selectChapter(currentChapter ? currentChapter.id : 'law-ch01')"
+                :class="viewMode === 'chapter' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'"
+                class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open"></i> 章節精讀
+        </button>
+        <button @click="openMockCenter()"
+                :class="viewMode === 'mock' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'"
+                class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-list-check"></i> 全真模擬考
+          <span x-show="wrongQuestionIds.length > 0"
+                class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-rose-500 text-white"
+                x-text="wrongQuestionIds.length + '錯'"></span>
+        </button>
       </nav>
 
-      <!-- Theme Switcher & Actions -->
-      <div class="flex items-center space-x-2">
-        <a href="../index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300/80 dark:border-slate-700 transition" title="返回 Master Portal 總入口">
+      <!-- Right Controls -->
+      <div class="flex items-center space-x-2 shrink-0">
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs">
+          <span class="text-slate-500 dark:text-slate-400">總練題進度</span>
+          <span class="font-extrabold text-blue-600 dark:text-blue-400" x-text="totalAnsweredCount + '/' + totalQuizCount"></span>
+          <span class="text-emerald-600 dark:text-emerald-400 font-bold" x-show="totalAnsweredCount > 0" x-text="'(' + globalAccuracy + '%)'"></span>
+        </div>
+        <a href="../index.html"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition"
+           title="返回 Master Portal 總入口">
           <i class="fa-solid fa-house text-blue-600 dark:text-blue-400"></i>
           <span>總入口</span>
         </a>
-        <button @click="toggleTheme()" 
-                class="p-2 rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                title="切換色彩模式">
+        <button @click="toggleTheme()"
+                class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition"
+                title="切換亮色 / 夜間模式">
           <i :class="darkMode ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-slate-600'"></i>
         </button>
-        <button @click="mobileMenuOpen = !mobileMenuOpen" 
-                class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i :class="mobileMenuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div x-show="mobileMenuOpen" x-cloak class="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
-      <a href="../index.html" class="block py-2 px-3 rounded-md font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40">🏛️ 返回 Master Portal 總入口</a>
-      <a @click="mobileMenuOpen = false" href="#structure" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800">1. 信託本質與基本架構</a>
-      <a @click="mobileMenuOpen = false" href="#certainties" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800">2. 信託成立三大確定性</a>
-      <a @click="mobileMenuOpen = false" href="#classification" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800">3. 多維度信託分類體系</a>
-      <a @click="mobileMenuOpen = false" href="#simulator" class="block py-2 px-3 rounded-md font-semibold text-blue-600 dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800">4. 資金管理運用矩陣模擬器</a>
-      <a @click="mobileMenuOpen = false" href="#quiz" class="block py-2 px-3 rounded-md font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800">5. 歷屆高頻陷阱題測驗</a>
-      <a @click="mobileMenuOpen = false" href="#mnemonics" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800">6. 考前衝刺速記卡片</a>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+  <!-- Main Workspace Layout: Sidebar + Content -->
+  <div class="max-w-[1440px] mx-auto flex relative">
 
-    <!-- HERO SECTION -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white p-8 sm:p-12 shadow-2xl border border-indigo-900/50">
-      <div class="relative z-10 max-w-3xl space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-          <i class="fa-solid fa-graduation-cap"></i> 信託業務專業測驗・歷屆命題熱點
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          信託概論與分類<br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-300 to-emerald-400">
-            全景思維圖解與實戰測驗
-          </span>
-        </h2>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-          信託法規的第一道大門：掌握委託人、受託人與受益人間的實質名義分配，精通三大確定性與管理運用四象限矩陣，輕鬆破解歷屆常考陷阱！
-        </p>
+    <!-- Mobile Backdrop -->
+    <div x-show="mobileSidebarOpen" x-cloak @click="mobileSidebarOpen = false"
+         class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden"></div>
 
-        <!-- Quick CTA Buttons -->
-        <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#simulator" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold shadow-lg shadow-blue-500/30 hover:brightness-110 transition">
-            <i class="fa-solid fa-sliders"></i> 操作四象限模擬器
-          </a>
-          <a href="#quiz" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold backdrop-blur-sm border border-white/20 transition">
-            <i class="fa-solid fa-circle-play"></i> 進入 10 題高頻測驗
-          </a>
-          <a href="docs/law/ch01-trust-overview.md" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition text-sm">
-            <i class="fa-brands fa-markdown"></i> 閱讀 Markdown 筆記
-          </a>
-        </div>
-      </div>
+    <!-- Left Chapter Navigation Sidebar -->
+    <aside :class="mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+           class="fixed lg:sticky top-16 left-0 z-50 lg:z-20 w-80 lg:w-72 xl:w-80 h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-200 shrink-0 shadow-xl lg:shadow-none">
 
-      <!-- Hero Stats Bar -->
-      <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-        <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm">
-          <div class="text-2xl sm:text-3xl font-extrabold text-blue-400">第 1 條</div>
-          <div class="text-xs text-slate-400 mt-1">信託法定定義基準</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm">
-          <div class="text-2xl sm:text-3xl font-extrabold text-teal-400">3 大原則</div>
-          <div class="text-xs text-slate-400 mt-1">意圖・標的・受益人</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm">
-          <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">4 大象限</div>
-          <div class="text-xs text-slate-400 mt-1">特定/指定/單獨/集合</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm">
-          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">100%</div>
-          <div class="text-xs text-slate-400 mt-1">歷屆試題考點涵蓋率</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: 信託本質與基本架構 -->
-    <section id="structure" class="space-y-8 scroll-mt-20">
-      <div class="flex items-center space-x-3">
-        <span class="w-2.5 h-8 bg-blue-600 rounded-full"></span>
-        <h3 class="text-2xl font-bold tracking-tight">壹、信託法理本質與基本架構</h3>
-      </div>
-
-      <!-- Legal Definition Card -->
-      <div class="p-6 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 shadow-sm">
-        <div class="flex items-start gap-4">
-          <div class="p-3 bg-blue-600 text-white rounded-xl shadow-md hidden sm:block">
-            <i class="fa-solid fa-book-bookmark text-xl"></i>
-          </div>
-          <div class="space-y-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">信託法第 1 條 Statutory Definition</span>
-            <blockquote class="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100 leading-relaxed italic">
-              「稱信託者，謂委託人將<span class="text-blue-600 dark:text-blue-400 underline decoration-2">財產權移轉或為其他處分</span>，使受託人依<span class="text-indigo-600 dark:text-indigo-400 underline decoration-2">信託本旨</span>，為<span class="text-emerald-600 dark:text-emerald-400 underline decoration-2">受益人之利益或為特定之目的</span>，<span class="text-rose-600 dark:text-rose-400 underline decoration-2">管理或處分信託財產</span>之關係。」
-            </blockquote>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Parties Interactive Visual Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- 委託人 -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition">
-          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-hand-holding-dollar"></i>
-          </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">委託人 (Trustor / Settlor)</h4>
-          <p class="text-sm font-medium text-amber-600 dark:text-amber-400 mt-1">「提供財產、設立信託」</p>
-          <ul class="text-xs text-slate-600 dark:text-slate-300 mt-3 space-y-2 leading-relaxed">
-            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> 將自身有處分權之財產權移轉予受託人。</li>
-            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> 移轉完成後，原則上脫離實質支配權。</li>
-            <li><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1.5"></i> 考點：委託人交出資產後，權利並非最大！</li>
-          </ul>
-        </div>
-
-        <!-- 受託人 -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border-2 border-blue-500/40 dark:border-blue-500/40 shadow-sm hover:shadow-md transition relative">
-          <div class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white">
-            以自己名義行使
-          </div>
-          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-building-columns"></i>
-          </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">受託人 (Trustee)</h4>
-          <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mt-1">「名義所有人、忠實義務」</p>
-          <ul class="text-xs text-slate-600 dark:text-slate-300 mt-3 space-y-2 leading-relaxed">
-            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> 取得信託財產的名義所有權。</li>
-            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> <strong>以受託人自己名義</strong>對外管理或處分。</li>
-            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> 負有善良管理人注意義務與信託利益交付義務。</li>
-          </ul>
-        </div>
-
-        <!-- 受益人 -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-award"></i>
-          </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">受益人 (Beneficiary)</h4>
-          <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-1">「實質獲益者、權利最大」</p>
-          <ul class="text-xs text-slate-600 dark:text-slate-300 mt-3 space-y-2 leading-relaxed">
-            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> 享有信託本金與孳息之經濟實質利益。</li>
-            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> 信託關係中<strong>實質權利最大者</strong>。</li>
-            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> 享有受託人違背任務時之撤銷與損害賠償請求權。</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Comparative Table: 信託 vs 委任 vs 借名登記 -->
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-100/80 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 font-semibold border-b border-slate-200 dark:border-slate-700">
-            <tr>
-              <th class="p-4">比較構面</th>
-              <th class="p-4 text-blue-600 dark:text-blue-400">信託 (Trust)</th>
-              <th class="p-4">委任 (Mandate)</th>
-              <th class="p-4">借名登記 (Nominee)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-700/60 text-xs sm:text-sm">
-            <tr>
-              <td class="p-4 font-semibold text-slate-600 dark:text-slate-300">名義執行主體</td>
-              <td class="p-4 font-bold text-blue-600 dark:text-blue-400">受託人以自己名義</td>
-              <td class="p-4">受任人以委託人名義</td>
-              <td class="p-4">出名人名義（無實質處分意願）</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-semibold text-slate-600 dark:text-slate-300">財產所有權移轉</td>
-              <td class="p-4 text-emerald-600 dark:text-emerald-400 font-bold">實質名義移轉（公示外觀）</td>
-              <td class="p-4">財產仍在委託人名下</td>
-              <td class="p-4">形式登記，內部實質歸借名人</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-semibold text-slate-600 dark:text-slate-300">管理與處分權限</td>
-              <td class="p-4">受託人依信託本旨全權管理處分</td>
-              <td class="p-4">受任人受委任人指示指揮</td>
-              <td class="p-4 font-bold text-rose-500">名義人無管理處分權 ➔ 非信託！</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-semibold text-slate-600 dark:text-slate-300">破產隔離獨立性</td>
-              <td class="p-4 text-emerald-600 dark:text-emerald-400 font-bold">享有信託財產獨立性，不可強制執行</td>
-              <td class="p-4">無獨立性，屬委任人責任財產</td>
-              <td class="p-4">可能遭名義人之債權人查封執行</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION 2: 信託成立三大確定性 -->
-    <section id="certainties" class="space-y-8 scroll-mt-20">
-      <div class="flex items-center space-x-3">
-        <span class="w-2.5 h-8 bg-indigo-600 rounded-full"></span>
-        <h3 class="text-2xl font-bold tracking-tight">貳、信託成立要件與三大確定性</h3>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- 意圖確定性 -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">確定性 ①</div>
-          <h4 class="text-lg font-bold">信託設立意圖確定性</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            委託人必須有明確建立信託關係之法效意思。內容若模糊不清或無從查知，信託<strong>不成立</strong>。
-          </p>
-          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/40 text-xs text-rose-700 dark:text-rose-300 font-medium">
-            <i class="fa-solid fa-circle-exclamation mr-1"></i> <strong>歷屆陷阱</strong>：將金錢交付債權人以「清償債務」為目的者，為清償行為，<strong>非為信託</strong>！
-          </div>
-        </div>
-
-        <!-- 標的確定性 -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">確定性 ②</div>
-          <h4 class="text-lg font-bold">信託標的確定性</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            信託標的須為委託人<strong>有權處分之積極財產權</strong>，並具備可得特定之範圍。
-          </p>
-          <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/40 text-xs text-amber-800 dark:text-amber-300 font-medium">
-            <i class="fa-solid fa-ban mr-1"></i> <strong>不得為標的</strong>：純消極債務、事業經營權、商譽（缺乏獨立財產權實體）。
-          </div>
-        </div>
-
-        <!-- 受益人確定性 -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">確定性 ③</div>
-          <h4 class="text-lg font-bold">受益人確定性</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            私益信託之受益人設立時得尚未存在，但<strong>必須可得確定</strong>（例如以尚未出生之胎兒為受益人，合法有效）。
-          </p>
-          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/40 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
-            <i class="fa-solid fa-hand-holding-heart mr-1"></i> <strong>公益特例</strong>：公益信託目的在促進公眾利益，受益人為不特定多數人，不要求具體特定。
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Subject Matter Checker -->
-      <div class="p-6 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-4">
-        <div class="flex items-center justify-between">
-          <h4 class="font-bold text-sm sm:text-base flex items-center gap-2">
-            <i class="fa-solid fa-filter text-indigo-600"></i> 信託財產標的・互動識別檢驗儀
-          </h4>
-          <span class="text-xs text-slate-500">點選標籤查看法理判別依據</span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-xs">
-          <button @click="selectedAsset = 'cash'" :class="selectedAsset === 'cash' ? 'bg-blue-600 text-white font-bold' : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200'" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-600 transition text-center">
-            💰 金錢現金
-          </button>
-          <button @click="selectedAsset = 'realestate'" :class="selectedAsset === 'realestate' ? 'bg-blue-600 text-white font-bold' : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200'" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-600 transition text-center">
-            🏢 土地與房屋
-          </button>
-          <button @click="selectedAsset = 'debt'" :class="selectedAsset === 'debt' ? 'bg-blue-600 text-white font-bold' : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200'" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-600 transition text-center">
-            📜 債券與股票
-          </button>
-          <button @click="selectedAsset = 'patent'" :class="selectedAsset === 'patent' ? 'bg-blue-600 text-white font-bold' : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200'" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-600 transition text-center">
-            💡 專利著作權
-          </button>
-          <button @click="selectedAsset = 'pure_debt'" :class="selectedAsset === 'pure_debt' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'" class="p-2.5 rounded-xl border border-rose-200 dark:border-rose-900 transition text-center">
-            ❌ 純消極債務
-          </button>
-          <button @click="selectedAsset = 'goodwill'" :class="selectedAsset === 'goodwill' ? 'bg-rose-600 text-white font-bold' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'" class="p-2.5 rounded-xl border border-rose-200 dark:border-rose-900 transition text-center">
-            ❌ 商譽與經營權
+      <!-- Search + Overall Progress -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" x-model="searchQuery" placeholder="搜尋章節名稱或考點關鍵字..."
+                 class="w-full pl-8 pr-7 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button x-show="searchQuery" @click="searchQuery = ''"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+            <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
-        <!-- Asset Diagnostic Result -->
-        <div class="p-4 rounded-xl bg-white dark:bg-slate-700/80 border border-slate-200 dark:border-slate-600 text-sm">
-          <template x-if="selectedAsset === 'cash'">
-            <div class="text-emerald-700 dark:text-emerald-300 font-medium">
-              <i class="fa-solid fa-circle-check mr-1.5"></i> <strong>合法有效標的</strong>：金錢信託為目前我國信託業規模最大宗之業務型態，具高度流通性與管理彈性。
-            </div>
-          </template>
-          <template x-if="selectedAsset === 'realestate'">
-            <div class="text-emerald-700 dark:text-emerald-300 font-medium">
-              <i class="fa-solid fa-circle-check mr-1.5"></i> <strong>合法有效標的</strong>：屬物權信託，移轉時須辦理所有權移轉信託登記以具公示對抗要件。
-            </div>
-          </template>
-          <template x-if="selectedAsset === 'debt'">
-            <div class="text-emerald-700 dark:text-emerald-300 font-medium">
-              <i class="fa-solid fa-circle-check mr-1.5"></i> <strong>合法有效標的</strong>：屬有價證券信託，股票可分管理型、運用型（借券放款）與處分型。
-            </div>
-          </template>
-          <template x-if="selectedAsset === 'patent'">
-            <div class="text-emerald-700 dark:text-emerald-300 font-medium">
-              <i class="fa-solid fa-circle-check mr-1.5"></i> <strong>合法有效標的</strong>：屬無體財產權/權利信託，可將專利授權金收益或處分權交付受託人管理。
-            </div>
-          </template>
-          <template x-if="selectedAsset === 'pure_debt'">
-            <div class="text-rose-600 dark:text-rose-400 font-medium">
-              <i class="fa-solid fa-circle-xmark mr-1.5"></i> <strong>絕對不得信託</strong>：信託財產須為「積極財產權」，單純消極債務無法成為信託標的（亦不得以清償債務成立信託）。
-            </div>
-          </template>
-          <template x-if="selectedAsset === 'goodwill'">
-            <div class="text-rose-600 dark:text-rose-400 font-medium">
-              <i class="fa-solid fa-circle-xmark mr-1.5"></i> <strong>絕對不得信託</strong>：商譽及公司經營權缺乏獨立之財產權實體與處分可能性，依法不得單獨信託。
-            </div>
-          </template>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: 多維度信託分類體系 -->
-    <section id="classification" class="space-y-8 scroll-mt-20">
-      <div class="flex items-center space-x-3">
-        <span class="w-2.5 h-8 bg-emerald-600 rounded-full"></span>
-        <h3 class="text-2xl font-bold tracking-tight">參、多維度信託核心分類體系</h3>
-      </div>
-
-      <!-- Categories Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- 營業信託 vs 民事信託 (必考對照) -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-500/30 dark:border-emerald-500/30 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <i class="fa-solid fa-briefcase text-emerald-600"></i> 營業信託 vs 民事信託
-            </h4>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">考試重中之重</span>
+        <!-- Mini Progress Bar -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">全套題庫作答進度</span>
+            <span class="text-blue-600 dark:text-blue-400" x-text="Math.round((totalAnsweredCount / Math.max(totalQuizCount, 1)) * 100) + '%'"></span>
           </div>
-
-          <div class="space-y-3 text-xs sm:text-sm">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
-              <div class="font-bold text-slate-900 dark:text-white mb-1">🏦 營業信託（商事信託）：</div>
-              <ul class="space-y-1 text-slate-600 dark:text-slate-300">
-                <li>• 受託人：經主管機關許可之<strong>信託業（如銀行）</strong>。</li>
-                <li>• 形式要件：<strong>要式行為</strong>（必須訂立<strong>書面契約</strong>，否則無效！）。</li>
-                <li>• 適用法律：優先適用《信託業法》及相關行政規章。</li>
-                <li>• 監督機關：金融監督管理委員會（金管會）。</li>
-              </ul>
-            </div>
-
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
-              <div class="font-bold text-slate-900 dark:text-white mb-1">👤 民事信託（非營業信託）：</div>
-              <ul class="space-y-1 text-slate-600 dark:text-slate-300">
-                <li>• 受託人：一般自然人、親友、律師、會計師。</li>
-                <li>• 形式要件：<strong>不要式行為</strong>（<strong>口頭</strong>或書面均可成立！）。</li>
-                <li>• 經理對象：除法令另有規定外，<strong>僅得受託經理特定人</strong>之財產。</li>
-                <li>• 監督機關：受<strong>法院</strong>監督。</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- 意定信託 vs 法定信託 -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <i class="fa-solid fa-scroll text-indigo-600"></i> 意定信託的三大形式
-            </h4>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">設立方式區分</span>
-          </div>
-
-          <div class="space-y-3 text-xs sm:text-sm">
-            <div class="p-3 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
-              <span class="font-bold text-indigo-700 dark:text-indigo-300">1. 契約信託（雙方行為）：</span>
-              <p class="text-slate-600 dark:text-slate-300 mt-0.5">委託人與受託人意思合意並交付財產生效。</p>
-            </div>
-
-            <div class="p-3 rounded-xl bg-purple-50/50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/40">
-              <span class="font-bold text-purple-700 dark:text-purple-300">2. 遺囑信託（單方要式行為）：</span>
-              <p class="text-slate-600 dark:text-slate-300 mt-0.5">立遺囑時<strong>成立</strong>；於<strong>立遺囑人死亡且受益人存活時生效</strong>。</p>
-            </div>
-
-            <div class="p-3 rounded-xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40">
-              <span class="font-bold text-amber-800 dark:text-amber-300">3. 宣言信託（單獨要式行為・高頻題）：</span>
-              <ul class="text-slate-600 dark:text-slate-300 mt-1 space-y-0.5">
-                <li>• 委託人<strong>限於法人</strong>（自然人不得宣言信託）。</li>
-                <li>• 目的<strong>限於增進公共利益（公益）</strong>。</li>
-                <li>• 須經<strong>目的事業主管機關許可</strong>。</li>
-                <li>• 對外宣告自為受託人，無須財產移轉登記。</li>
-              </ul>
-            </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-300"
+                 :style="'width: ' + Math.round((totalAnsweredCount / Math.max(totalQuizCount, 1)) * 100) + '%'"></div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- SECTION 4: 資金管理運用四象限矩陣（互動判定模擬器） -->
-    <section id="simulator" class="space-y-8 scroll-mt-20">
-      <div class="flex items-center space-x-3">
-        <span class="w-2.5 h-8 bg-blue-600 rounded-full"></span>
-        <h3 class="text-2xl font-bold tracking-tight">肆、資金管理運用四象限矩陣・互動判定模擬器</h3>
-      </div>
-
-      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-blue-900 via-indigo-950 to-slate-900 text-white shadow-xl border border-blue-800/40">
-        <div class="max-w-3xl space-y-2 mb-8">
-          <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Interactive Trust Matrix Simulator</span>
-          <h4 class="text-2xl sm:text-3xl font-extrabold text-white">點選條件・即時推導法定信託名稱與命題題型</h4>
-          <p class="text-sm text-slate-300">
-            信託業務員測驗中，考生最常混淆「特定」、「指定」與「單獨」、「集合」之定義。請切換下方參數，系統將為您自動定位矩陣並解析實例！
-          </p>
+      <!-- Scrollable Chapter Lists -->
+      <div class="flex-1 overflow-y-auto custom-scroll p-3 space-y-5">
+        <!-- Quick Links -->
+        <div class="grid grid-cols-2 gap-2">
+          <button @click="openOverview(); mobileSidebarOpen = false"
+                  :class="viewMode === 'overview' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'"
+                  class="px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-table-cells-large"></i> 16章總覽
+          </button>
+          <button @click="openMockCenter(); mobileSidebarOpen = false"
+                  :class="viewMode === 'mock' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100'"
+                  class="px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-stopwatch"></i> 模擬考中心
+          </button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Simulator Controls -->
-          <div class="lg:col-span-6 space-y-6 bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-md">
-            <!-- Control 1: 運用決定權 -->
-            <div>
-              <label class="block text-xs font-bold text-slate-300 uppercase mb-2">1. 受託人對信託財產是否具有運用決定權？</label>
-              <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
-                <button @click="simHasPower = true" :class="simHasPower ? 'bg-blue-600 text-white font-bold ring-2 ring-blue-400' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition text-center">
-                  <i class="fa-solid fa-user-gear mr-1"></i> 是（受託人有決定權）
-                </button>
-                <button @click="simHasPower = false" :class="!simHasPower ? 'bg-blue-600 text-white font-bold ring-2 ring-blue-400' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition text-center">
-                  <i class="fa-solid fa-lock mr-1"></i> 否（委託人保留/指明標的）
-                </button>
-              </div>
-            </div>
-
-            <!-- Control 2: 營運範圍指定方式 (若有決定權) -->
-            <div x-show="simHasPower" x-transition>
-              <label class="block text-xs font-bold text-slate-300 uppercase mb-2">2. 委託人是否指定營運範圍或方法？</label>
-              <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
-                <button @click="simSpecifiedScope = true" :class="simSpecifiedScope ? 'bg-indigo-600 text-white font-bold ring-2 ring-indigo-400' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition text-center">
-                  指定範圍（如上市股票/債券）
-                </button>
-                <button @click="simSpecifiedScope = false" :class="!simSpecifiedScope ? 'bg-indigo-600 text-white font-bold ring-2 ring-indigo-400' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition text-center">
-                  未指定範圍（由受託人決定）
-                </button>
-              </div>
-            </div>
-
-            <!-- Control 3: 管理集合程度 -->
-            <div>
-              <label class="block text-xs font-bold text-slate-300 uppercase mb-2">3. 資金是否與他人性質相同之資金集合運用？</label>
-              <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
-                <button @click="simIsPooled = false" :class="!simIsPooled ? 'bg-emerald-600 text-white font-bold ring-2 ring-emerald-400' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition text-center">
-                  <i class="fa-solid fa-user mr-1"></i> 單獨管理運用（單獨設帳）
-                </button>
-                <button @click="simIsPooled = true" :class="simIsPooled ? 'bg-emerald-600 text-white font-bold ring-2 ring-emerald-400' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition text-center">
-                  <i class="fa-solid fa-users mr-1"></i> 集合管理運用（共同帳戶）
-                </button>
-              </div>
-            </div>
+        <!-- Track 1: 信託法規篇 -->
+        <div class="space-y-1">
+          <div class="px-2 py-1 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            <span><i class="fa-solid fa-scale-balanced mr-1.5"></i>一、信託法規篇 (8章)</span>
+            <span class="text-slate-400 font-semibold" x-text="getTrackAnswered('law') + '/' + getTrackTotal('law')"></span>
           </div>
-
-          <!-- Simulator Dynamic Result Output -->
-          <div class="lg:col-span-6 bg-slate-900/90 p-6 sm:p-7 rounded-2xl border-2 border-teal-500/50 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30">
-                <i class="fa-solid fa-bullseye"></i> 模擬推導結果
-              </span>
-              <span class="text-xs text-slate-400">信託法規命題標準名稱</span>
-            </div>
-
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-              <div class="text-xs text-slate-400 mb-1">法定信託業務類型：</div>
-              <h5 class="text-xl sm:text-2xl font-black text-amber-400 tracking-tight" x-text="getSimResult().name"></h5>
-            </div>
-
-            <div class="space-y-3 text-xs sm:text-sm">
-              <div class="flex items-start gap-2">
-                <span class="font-bold text-teal-400 whitespace-nowrap">💡 實務情境：</span>
-                <span class="text-slate-300" x-text="getSimResult().scenario"></span>
+          <template x-for="ch in filteredChapters('law')" :key="ch.id">
+            <button @click="selectChapter(ch.id); mobileSidebarOpen = false"
+                    :class="viewMode === 'chapter' && activeChapterId === ch.id
+                      ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-700 font-bold shadow-xs'
+                      : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'"
+                    class="w-full text-left px-3 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0"
+                      :class="viewMode === 'chapter' && activeChapterId === ch.id ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'">
+                  <i :class="ch.icon"></i>
+                </span>
+                <div class="truncate">
+                  <div class="text-[10px] opacity-70" x-text="ch.chapterNum"></div>
+                  <div class="truncate" x-text="ch.shortTitle"></div>
+                </div>
               </div>
-              <div class="flex items-start gap-2">
-                <span class="font-bold text-blue-400 whitespace-nowrap">🎯 考題特徵：</span>
-                <span class="text-slate-300" x-text="getSimResult().examHint"></span>
-              </div>
-              <div class="p-3 rounded-xl bg-blue-950/60 border border-blue-800/50 text-xs text-blue-200">
-                <i class="fa-solid fa-key text-amber-400 mr-1"></i> <strong>秒殺解法</strong>：<span x-text="getSimResult().rule"></span>
-              </div>
-            </div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md font-bold shrink-0"
+                    :class="getChapterBadgeClass(ch)"
+                    x-text="getChapterProgressLabel(ch)"></span>
+            </button>
+          </template>
+        </div>
+
+        <!-- Track 2: 信託實務篇 -->
+        <div class="space-y-1">
+          <div class="px-2 py-1 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span><i class="fa-solid fa-briefcase mr-1.5"></i>二、信託實務篇 (8章)</span>
+            <span class="text-slate-400 font-semibold" x-text="getTrackAnswered('practice') + '/' + getTrackTotal('practice')"></span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: 歷屆高頻試題實戰測驗 -->
-    <section id="quiz" class="space-y-8 scroll-mt-20">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-          <span class="w-2.5 h-8 bg-emerald-600 rounded-full"></span>
-          <h3 class="text-2xl font-bold tracking-tight">伍、歷屆高頻陷阱題・互動測驗</h3>
-        </div>
-        <div class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
-          已作答：<span class="text-blue-600 dark:text-blue-400 font-bold" x-text="Object.keys(userAnswers).length"></span> / <span x-text="quizQuestions.length"></span> 題
+          <template x-for="ch in filteredChapters('practice')" :key="ch.id">
+            <button @click="selectChapter(ch.id); mobileSidebarOpen = false"
+                    :class="viewMode === 'chapter' && activeChapterId === ch.id
+                      ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 font-bold shadow-xs'
+                      : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'"
+                    class="w-full text-left px-3 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0"
+                      :class="viewMode === 'chapter' && activeChapterId === ch.id ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'">
+                  <i :class="ch.icon"></i>
+                </span>
+                <div class="truncate">
+                  <div class="text-[10px] opacity-70" x-text="ch.chapterNum"></div>
+                  <div class="truncate" x-text="ch.shortTitle"></div>
+                </div>
+              </div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md font-bold shrink-0"
+                    :class="getChapterBadgeClass(ch)"
+                    x-text="getChapterProgressLabel(ch)"></span>
+            </button>
+          </template>
         </div>
       </div>
 
-      <!-- Quiz Score Card (Visible when answered at least 1) -->
-      <div x-show="Object.keys(userAnswers).length > 0" x-transition class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center space-x-4">
-          <div class="text-sm font-bold text-slate-700 dark:text-slate-200">
-            目前得分：<span class="text-2xl font-black text-emerald-600 dark:text-emerald-400" x-text="getScore()"></span> 分
-          </div>
-          <div class="text-xs text-slate-500">
-            正確率：<span class="font-bold text-slate-700 dark:text-slate-300" x-text="getAccuracy()"></span>%
-          </div>
-        </div>
-        <button @click="resetQuiz()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200 dark:border-rose-800 transition">
-          <i class="fa-solid fa-arrows-rotate mr-1"></i> 重新作答
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <span>V8.6.0・149 頁全萃取</span>
+        <button @click="clearAllProgress()" class="text-rose-500 hover:underline font-semibold" title="清除本機作答紀錄">
+          <i class="fa-solid fa-trash-can mr-1"></i>重置進度
         </button>
       </div>
+    </aside>
 
-      <!-- Quiz Question Cards -->
-      <div class="space-y-6">
-        <template x-for="(q, idx) in quizQuestions" :key="q.id">
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold text-xs flex items-center justify-center" x-text="idx + 1"></span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300" x-text="q.tag"></span>
+    <!-- Main Dynamic Content Panel -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8 space-y-12">
+
+      <!-- ================================================================ -->
+      <!-- VIEW 1: OVERVIEW DASHBOARD (16-CHAPTER HUB)                      -->
+      <!-- ================================================================ -->
+      <div x-show="viewMode === 'overview'" x-cloak class="space-y-12">
+
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white p-7 sm:p-11 shadow-2xl border border-indigo-900/50">
+          <div class="max-w-3xl space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <i class="fa-solid fa-graduation-cap"></i> 信託業業務人員信託業務專業測驗・全套數位互動教材
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              信託法規 ＋ 信託實務<br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-300 to-emerald-400">
+                全 16 章精華筆記與模擬考系統
+              </span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              完整萃取《JY電子檔筆記-信託業務-V8.6.0》全部 149 頁核心重點，整合 16 章獨立結構化筆記、96 項法規／比率速查檢驗儀、互動判定與贈與折現試算模擬器、159 題歷屆高頻考題與 96 張考前衝刺口訣卡！
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button @click="selectChapter('law-ch01')"
+                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-blue-500/25 hover:brightness-110 transition">
+                <i class="fa-solid fa-play"></i> 從法規第 1 章開始學習
+              </button>
+              <button @click="startMockExam('law50')"
+                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-bold text-sm border border-emerald-400/40 transition">
+                <i class="fa-solid fa-stopwatch"></i> 法規 50 題全真模擬考
+              </button>
+              <button @click="startMockExam('prac80')"
+                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition">
+                <i class="fa-solid fa-briefcase"></i> 實務 80 題全真模擬考
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero KPI Bar -->
+          <div class="mt-9 pt-7 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-xs">
+              <div class="text-2xl sm:text-3xl font-extrabold text-blue-400">16 章</div>
+              <div class="text-xs text-slate-300 mt-1">法規 8 章 ＋ 實務 8 章</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-xs">
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400" x-text="totalQuizCount + ' 題'"></div>
+              <div class="text-xs text-slate-300 mt-1">歷屆高頻單選題庫</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-xs">
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-400" x-text="totalCheckerCount + ' 項'"></div>
+              <div class="text-xs text-slate-300 mt-1">互動法規／比率檢驗儀</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-xs">
+              <div class="text-2xl sm:text-3xl font-extrabold text-teal-300"
+                   x-text="totalAnsweredCount > 0 ? (globalAccuracy + '%') : (totalMnemonicCount + ' 張')"></div>
+              <div class="text-xs text-slate-300 mt-1" x-text="totalAnsweredCount > 0 ? ('目前總答對率 (' + totalAnsweredCount + '題)') : '考前衝刺口訣速記卡'"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Exam Rules & Special Tools Strip -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+            <div class="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm">
+              <i class="fa-solid fa-award"></i> 官方測驗合格標準
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>第一科《信託法規》</strong>：50 題／60 分鐘；<strong>第二科《信託實務》</strong>：80 題／90 分鐘。兩科總分須達 <strong>140 分</strong>，且任一科不得低於 <strong>60 分</strong>。
+            </p>
+          </div>
+          <button @click="selectChapter('law-ch01', 'sim-law-ch01')"
+                  class="text-left p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/50 dark:to-indigo-950/50 border border-blue-200 dark:border-blue-800 hover:shadow-md transition space-y-2">
+            <div class="flex items-center justify-between text-blue-700 dark:text-blue-300 font-bold text-sm">
+              <span><i class="fa-solid fa-sliders mr-1.5"></i> 資金管理四象限判定模擬器</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              內建於法規篇 Ch1：動態切換受託人決定權、營運範圍與集合狀態，秒推法定業務名稱！
+            </p>
+          </button>
+          <button @click="selectChapter('law-ch08', 'sim-law-ch08')"
+                  class="text-left p-5 rounded-2xl bg-gradient-to-br from-rose-50 to-amber-50 dark:from-rose-950/50 dark:to-amber-950/50 border border-rose-200 dark:border-rose-800 hover:shadow-md transition space-y-2">
+            <div class="flex items-center justify-between text-rose-700 dark:text-rose-300 font-bold text-sm">
+              <span><i class="fa-solid fa-calculator mr-1.5"></i> 他益信託贈與稅折現試算器</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              內建於法規篇 Ch8：套用郵政儲金一年期固定利率複利現值公式，即時演練本金／孳息他益贈與價額！
+            </p>
+          </button>
+        </section>
+
+        <!-- Track 1 Grid: 信託法規篇 (8 Chapters) -->
+        <section class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-8 bg-blue-600 rounded-full"></span>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">一、信託法規篇（第 1 ～ 8 章）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">信託法、信託業法、公益信託、共同信託基金、稅制與刑民行政責任（頁 4 ～ 70）</p>
               </div>
-              <template x-if="userAnswers[q.id]">
-                <span :class="userAnswers[q.id] === q.ans ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300' : 'text-rose-600 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300'" class="px-2.5 py-0.5 rounded-full text-xs font-bold flex items-center gap-1">
-                  <i :class="userAnswers[q.id] === q.ans ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-xmark'"></i>
-                  <span x-text="userAnswers[q.id] === q.ans ? '答對' : '答錯'"></span>
-                </span>
+            </div>
+            <button @click="startMockExam('law50')" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
+              <i class="fa-solid fa-bolt mr-1"></i> 挑戰法規篇 50 題模擬考 →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+            <template x-for="ch in getTrackChapters('law')" :key="ch.id">
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-600 transition flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base">
+                      <i :class="ch.icon"></i>
+                    </span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="ch.pdfPages"></span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-blue-600 dark:text-blue-400" x-text="ch.chapterNum"></div>
+                    <h4 class="font-extrabold text-base text-slate-900 dark:text-white mt-0.5" x-text="ch.title"></h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed" x-text="ch.subtitle"></p>
+                  </div>
+                </div>
+                <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-slate-500" x-text="ch.quiz.length + ' 題高頻測驗'"></span>
+                    <span class="font-bold px-2 py-0.5 rounded" :class="getChapterBadgeClass(ch)" x-text="getChapterProgressLabel(ch)"></span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button @click="selectChapter(ch.id)"
+                            class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                      進入互動學習
+                    </button>
+                    <a :href="encodeURI(ch.mdPath)" target="_blank"
+                       class="py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs transition"
+                       title="開啟本章 Markdown 筆記">
+                      <i class="fa-brands fa-markdown"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </section>
+
+        <!-- Track 2 Grid: 信託實務篇 (8 Chapters) -->
+        <section class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-8 bg-emerald-600 rounded-full"></span>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">二、信託實務篇（第 1 ～ 8 章）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">特定金錢信託、員工持股、有價證券、不動產、證券化、保管業務與集合帳戶（頁 71 ～ 149）</p>
+              </div>
+            </div>
+            <button @click="startMockExam('prac80')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+              <i class="fa-solid fa-bolt mr-1"></i> 挑戰實務篇 80 題模擬考 →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+            <template x-for="ch in getTrackChapters('practice')" :key="ch.id">
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-lg hover:border-emerald-400 dark:hover:border-emerald-600 transition flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base">
+                      <i :class="ch.icon"></i>
+                    </span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="ch.pdfPages"></span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400" x-text="ch.chapterNum"></div>
+                    <h4 class="font-extrabold text-base text-slate-900 dark:text-white mt-0.5" x-text="ch.title"></h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed" x-text="ch.subtitle"></p>
+                  </div>
+                </div>
+                <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-slate-500" x-text="ch.quiz.length + ' 題高頻測驗'"></span>
+                    <span class="font-bold px-2 py-0.5 rounded" :class="getChapterBadgeClass(ch)" x-text="getChapterProgressLabel(ch)"></span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button @click="selectChapter(ch.id)"
+                            class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                      進入互動學習
+                    </button>
+                    <a :href="encodeURI(ch.mdPath)" target="_blank"
+                       class="py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs transition"
+                       title="開啟本章 Markdown 筆記">
+                      <i class="fa-brands fa-markdown"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 2: SINGLE CHAPTER INTERACTIVE WORKSPACE                     -->
+      <!-- ================================================================ -->
+      <div x-show="viewMode === 'chapter' && currentChapter" x-cloak class="space-y-12">
+        <template x-if="currentChapter">
+          <div class="space-y-12">
+
+            <!-- Breadcrumb & In-Page Quick Jump -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <button @click="openOverview()" class="hover:text-blue-600 font-semibold">課程總覽</button>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                <span x-text="currentChapter.trackLabel"></span>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                <span class="font-bold text-slate-800 dark:text-slate-200" x-text="currentChapter.chapterNum + ' ' + currentChapter.title"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <a href="#ch-sections" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium">核心架構</a>
+                <a href="#ch-checker" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold">速查檢驗儀</a>
+                <a x-show="currentChapter.id === 'law-ch01' || currentChapter.id === 'law-ch08'" :href="'#sim-' + currentChapter.id"
+                   class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold">專屬模擬器</a>
+                <a href="#ch-quiz" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">章節測驗 (<span x-text="currentChapter.quiz.length"></span>)</a>
+                <a href="#ch-mnemonics" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-semibold">口訣卡</a>
+              </div>
+            </div>
+
+            <!-- Chapter Hero Banner -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br text-white p-7 sm:p-10 shadow-xl border border-white/10"
+                     :class="currentChapter.track === 'law' ? 'from-slate-900 via-indigo-950 to-blue-950' : 'from-slate-900 via-emerald-950 to-teal-950'">
+              <div class="space-y-4 max-w-4xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 border border-white/20">
+                    <i :class="currentChapter.icon" class="mr-1.5"></i>
+                    <span x-text="currentChapter.trackLabel + '・' + currentChapter.chapterNum"></span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-400/30"
+                        x-text="'教材 ' + currentChapter.pdfPages"></span>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" x-text="currentChapter.title"></h2>
+                <p class="text-xs sm:text-sm font-semibold text-teal-300" x-text="currentChapter.subtitle"></p>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed" x-text="currentChapter.heroSummary"></p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <a href="#ch-quiz"
+                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm hover:bg-slate-100 transition shadow-md">
+                    <i class="fa-solid fa-circle-play text-emerald-600"></i> 進入本章 <span x-text="currentChapter.quiz.length"></span> 題測驗
+                  </a>
+                  <a href="#ch-checker"
+                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition">
+                    <i class="fa-solid fa-filter"></i> 操作互動檢驗儀
+                  </a>
+                  <a :href="encodeURI(currentChapter.mdPath)" target="_blank"
+                     class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/50 hover:bg-slate-950/75 text-slate-200 border border-white/15 transition text-xs sm:text-sm">
+                    <i class="fa-brands fa-markdown"></i> 閱讀完整 Markdown 筆記
+                  </a>
+                </div>
+              </div>
+
+              <!-- Chapter 4 KPI Stats -->
+              <div class="mt-8 pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <template x-for="(st, sIdx) in currentChapter.stats" :key="sIdx">
+                  <div class="p-3.5 rounded-2xl bg-white/5 backdrop-blur-xs border border-white/10">
+                    <div class="text-lg sm:text-2xl font-extrabold text-amber-300" x-text="st.value"></div>
+                    <div class="text-[11px] sm:text-xs text-slate-300 mt-1" x-text="st.label"></div>
+                  </div>
+                </template>
+              </div>
+            </section>
+
+            <!-- Chapter Structured Knowledge Sections -->
+            <div id="ch-sections" class="space-y-10 scroll-mt-20">
+              <template x-for="(sec, secIdx) in currentChapter.sections" :key="sec.id || secIdx">
+                <section class="space-y-5">
+                  <div class="flex items-center space-x-3">
+                    <span class="w-2.5 h-7 rounded-full"
+                          :class="currentChapter.track === 'law' ? 'bg-blue-600' : 'bg-emerald-600'"></span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight" x-text="sec.title"></h3>
+                  </div>
+
+                  <!-- Section Summary -->
+                  <p x-show="sec.summary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800" x-text="sec.summary"></p>
+
+                  <!-- Optional Callout Alert -->
+                  <template x-if="sec.callout && sec.callout.text">
+                    <div class="p-4 rounded-2xl border flex items-start gap-3 text-xs sm:text-sm"
+                         :class="sec.callout.type === 'warning'
+                           ? 'bg-rose-50/80 dark:bg-rose-950/35 border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200'
+                           : (sec.callout.type === 'tip'
+                             ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200'
+                             : 'bg-blue-50/80 dark:bg-blue-950/35 border-blue-200 dark:border-blue-900/60 text-blue-900 dark:text-blue-200')">
+                      <i class="mt-0.5 text-base shrink-0"
+                         :class="sec.callout.type === 'warning' ? 'fa-solid fa-triangle-exclamation text-rose-500' : (sec.callout.type === 'tip' ? 'fa-solid fa-lightbulb text-emerald-500' : 'fa-solid fa-circle-info text-blue-500')"></i>
+                      <div class="space-y-1">
+                        <div class="font-extrabold" x-text="sec.callout.title"></div>
+                        <p class="leading-relaxed opacity-90" x-text="sec.callout.text"></p>
+                      </div>
+                    </div>
+                  </template>
+
+                  <!-- Section Cards Grid -->
+                  <template x-if="sec.cards && sec.cards.length > 0">
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                      <template x-for="(card, cIdx) in sec.cards" :key="cIdx">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                          <div class="space-y-2.5">
+                            <span x-show="card.badge"
+                                  class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold"
+                                  :class="currentChapter.track === 'law' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'"
+                                  x-text="card.badge"></span>
+                            <h4 class="font-extrabold text-base text-slate-900 dark:text-white" x-text="card.title"></h4>
+                            <p x-show="card.subtitle" class="text-xs font-semibold text-blue-600 dark:text-blue-400" x-text="card.subtitle"></p>
+                            <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                              <template x-for="(pt, pIdx) in (card.points || [])" :key="pIdx">
+                                <li class="flex items-start gap-2">
+                                  <i class="fa-solid fa-check text-emerald-500 mt-1 text-[10px] shrink-0"></i>
+                                  <span x-text="pt"></span>
+                                </li>
+                              </template>
+                            </ul>
+                          </div>
+                          <div x-show="card.highlight"
+                               class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-900/50 text-xs text-amber-900 dark:text-amber-200 font-medium leading-relaxed">
+                            <i class="fa-solid fa-star text-amber-500 mr-1"></i>
+                            <span x-text="card.highlight"></span>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+
+                  <!-- Section Comparative Tables -->
+                  <template x-if="sec.tables && sec.tables.length > 0">
+                    <div class="space-y-5">
+                      <template x-for="(tbl, tIdx) in sec.tables" :key="tIdx">
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+                          <div x-show="tbl.caption" class="px-4 py-3 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-table text-blue-500"></i>
+                            <span x-text="tbl.caption"></span>
+                          </div>
+                          <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-700">
+                              <tr>
+                                <template x-for="(h, hIdx) in (tbl.headers || [])" :key="hIdx">
+                                  <th class="p-3.5 whitespace-nowrap" x-text="h"></th>
+                                </template>
+                              </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                              <template x-for="(row, rIdx) in (tbl.rows || [])" :key="rIdx">
+                                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                                  <template x-for="(cell, clIdx) in row" :key="clIdx">
+                                    <td class="p-3.5 leading-relaxed"
+                                        :class="clIdx === 0 ? 'font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap' : 'text-slate-600 dark:text-slate-300'"
+                                        x-text="cell"></td>
+                                  </template>
+                                </tr>
+                              </template>
+                            </tbody>
+                          </table>
+                        </div>
+                      </template>
+                    </div>
+                  </template>
+                </section>
               </template>
             </div>
 
-            <!-- Question Stem -->
-            <p class="text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed" x-text="q.stem"></p>
-
-            <!-- Options Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-              <template x-for="(opt, oIdx) in q.opts" :key="oIdx">
-                <button @click="answer(q.id, oIdx)"
-                        :disabled="userAnswers[q.id] !== undefined"
-                        :class="getOptionClass(q, oIdx)"
-                        class="p-3 rounded-xl border text-left transition flex items-start gap-2.5">
-                  <span class="font-bold text-xs mt-0.5 uppercase" x-text="['A', 'B', 'C', 'D'][oIdx] + '.'"></span>
-                  <span class="text-xs sm:text-sm" x-text="opt"></span>
-                </button>
-              </template>
-            </div>
-
-            <!-- Explanation Box (Appears after answer) -->
-            <div x-show="userAnswers[q.id] !== undefined" x-transition class="p-4 rounded-xl bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 text-xs sm:text-sm space-y-1.5">
-              <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <i class="fa-solid fa-lightbulb text-amber-500"></i> 正解：<span class="text-blue-600 dark:text-blue-400 font-black" x-text="['A', 'B', 'C', 'D'][q.ans]"></span>
+            <!-- Interactive Diagnostic Checker (Every Chapter) -->
+            <section id="ch-checker" class="p-6 rounded-3xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5 scroll-mt-20">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-extrabold text-lg flex items-center gap-2">
+                  <i class="fa-solid fa-filter text-indigo-600 dark:text-indigo-400"></i>
+                  <span x-text="currentChapter.checker.title"></span>
+                </h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400" x-text="currentChapter.checker.subtitle"></span>
               </div>
-              <p class="text-slate-600 dark:text-slate-300 leading-relaxed" x-text="q.explain"></p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+                <template x-for="(item, idx) in currentChapter.checker.items" :key="item.id || idx">
+                  <button @click="activeCheckerIndex = idx"
+                          :class="getCheckerButtonClass(item, idx)"
+                          class="p-3 rounded-xl border transition text-center font-semibold leading-snug">
+                    <span x-text="item.label"></span>
+                  </button>
+                </template>
+              </div>
+
+              <template x-if="activeCheckerItem">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/90 border-2 transition space-y-2"
+                     :class="activeCheckerItem.status === 'invalid'
+                       ? 'border-rose-400 dark:border-rose-700'
+                       : (activeCheckerItem.status === 'valid'
+                         ? 'border-emerald-400 dark:border-emerald-700'
+                         : 'border-blue-400 dark:border-blue-700')">
+                  <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base"
+                       :class="activeCheckerItem.status === 'invalid'
+                         ? 'text-rose-600 dark:text-rose-400'
+                         : (activeCheckerItem.status === 'valid'
+                           ? 'text-emerald-600 dark:text-emerald-400'
+                           : 'text-blue-600 dark:text-blue-400')">
+                    <i :class="activeCheckerItem.status === 'invalid' ? 'fa-solid fa-circle-xmark' : (activeCheckerItem.status === 'valid' ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-info')"></i>
+                    <span x-text="activeCheckerItem.verdict"></span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" x-text="activeCheckerItem.detail"></p>
+                </div>
+              </template>
+            </section>
+
+            <!-- SPECIAL SIMULATOR 1: Law Ch01 Four-Quadrant Matrix Simulator -->
+            <section id="sim-law-ch01" x-show="currentChapter.id === 'law-ch01'" class="space-y-4 scroll-mt-20">
+              <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-blue-900 via-indigo-950 to-slate-900 text-white shadow-xl border border-blue-800/40">
+                <div class="max-w-3xl space-y-2 mb-7">
+                  <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Interactive Trust Matrix Simulator</span>
+                  <h3 class="text-xl sm:text-3xl font-extrabold">資金管理運用四象限矩陣・互動判定模擬器</h3>
+                  <p class="text-xs sm:text-sm text-slate-300">切換下方三個判斷條件，即時推導法定業務名稱、實務情境與歷屆考題秒殺公式！</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div class="lg:col-span-6 space-y-5 bg-white/5 p-5 rounded-2xl border border-white/10">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-300 mb-2">1. 受託人對信託財產是否具有運用決定權？</label>
+                      <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <button @click="simHasPower = true" :class="simHasPower ? 'bg-blue-600 text-white font-bold ring-2 ring-blue-300' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition">
+                          <i class="fa-solid fa-user-gear mr-1"></i> 是（受託人有權）
+                        </button>
+                        <button @click="simHasPower = false" :class="!simHasPower ? 'bg-blue-600 text-white font-bold ring-2 ring-blue-300' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition">
+                          <i class="fa-solid fa-lock mr-1"></i> 否（委託人保留/指定標的）
+                        </button>
+                      </div>
+                    </div>
+
+                    <div x-show="simHasPower" x-transition>
+                      <label class="block text-xs font-bold text-slate-300 mb-2">2. 委託人是否概括指定營運範圍或方法？</label>
+                      <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <button @click="simSpecifiedScope = true" :class="simSpecifiedScope ? 'bg-indigo-600 text-white font-bold ring-2 ring-indigo-300' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition">
+                          指定範圍（如上市股票/債券）
+                        </button>
+                        <button @click="simSpecifiedScope = false" :class="!simSpecifiedScope ? 'bg-indigo-600 text-white font-bold ring-2 ring-indigo-300' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition">
+                          不指定範圍（受託人全權）
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-300 mb-2">3. 資金是否與他人資金集合運用？</label>
+                      <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <button @click="simIsPooled = false" :class="!simIsPooled ? 'bg-emerald-600 text-white font-bold ring-2 ring-emerald-300' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition">
+                          <i class="fa-solid fa-user mr-1"></i> 單獨管理運用（獨立設帳）
+                        </button>
+                        <button @click="simIsPooled = true" :class="simIsPooled ? 'bg-emerald-600 text-white font-bold ring-2 ring-emerald-300' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="p-3 rounded-xl transition">
+                          <i class="fa-solid fa-users mr-1"></i> 集合管理運用（共同帳戶）
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-6 bg-slate-900/90 p-6 rounded-2xl border-2 border-teal-500/50 space-y-4">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30">
+                      <i class="fa-solid fa-bullseye mr-1"></i> 模擬推導結果
+                    </span>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                      <div class="text-xs text-slate-400 mb-1">法定信託業務類型：</div>
+                      <h4 class="text-xl sm:text-2xl font-black text-amber-400" x-text="getSimResult().name"></h4>
+                    </div>
+                    <div class="space-y-2.5 text-xs sm:text-sm">
+                      <div><span class="font-bold text-teal-400">💡 實務情境：</span><span class="text-slate-300" x-text="getSimResult().scenario"></span></div>
+                      <div><span class="font-bold text-blue-400">🎯 考題特徵：</span><span class="text-slate-300" x-text="getSimResult().examHint"></span></div>
+                      <div class="p-3 rounded-xl bg-blue-950/60 border border-blue-800/50 text-xs text-blue-200">
+                        <i class="fa-solid fa-key text-amber-400 mr-1"></i> <strong>秒殺解法：</strong><span x-text="getSimResult().rule"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SPECIAL SIMULATOR 2: Law Ch08 Trust Gift Tax Present Value Calculator -->
+            <section id="sim-law-ch08" x-show="currentChapter.id === 'law-ch08'" class="space-y-4 scroll-mt-20">
+              <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-rose-950 via-slate-900 to-indigo-950 text-white shadow-xl border border-rose-800/40">
+                <div class="max-w-3xl space-y-2 mb-7">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Trust Gift Tax Discounting Simulator</span>
+                  <h3 class="text-xl sm:text-3xl font-extrabold">他益信託贈與價值・複利折現互動試算器</h3>
+                  <p class="text-xs sm:text-sm text-slate-300">依遺產及贈與稅法第 10-2 條：採「郵政儲金匯業局一年期定期儲金固定利率」複利折算現值。即時演練本金他益、孳息他益與全部他益之贈與價額！</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div class="lg:col-span-6 space-y-4 bg-white/5 p-5 rounded-2xl border border-white/10 text-xs sm:text-sm">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-300 mb-2">1. 他益信託型態</label>
+                      <div class="grid grid-cols-3 gap-2 text-xs">
+                        <button @click="taxType = 'principal'" :class="taxType === 'principal' ? 'bg-rose-600 text-white font-bold ring-2 ring-rose-300' : 'bg-slate-800 text-slate-300'" class="p-2.5 rounded-xl transition">本金他益<br><span class="text-[10px] opacity-80">孳息自益</span></button>
+                        <button @click="taxType = 'income'" :class="taxType === 'income' ? 'bg-rose-600 text-white font-bold ring-2 ring-rose-300' : 'bg-slate-800 text-slate-300'" class="p-2.5 rounded-xl transition">孳息他益<br><span class="text-[10px] opacity-80">本金自益</span></button>
+                        <button @click="taxType = 'all'" :class="taxType === 'all' ? 'bg-rose-600 text-white font-bold ring-2 ring-rose-300' : 'bg-slate-800 text-slate-300'" class="p-2.5 rounded-xl transition">全部他益<br><span class="text-[10px] opacity-80">本金＋孳息</span></button>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label class="block text-xs text-slate-300 mb-1">信託財產時價 (萬元)</label>
+                        <input type="number" min="1" step="100" x-model.number="taxAmount"
+                               class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold">
+                      </div>
+                      <div>
+                        <label class="block text-xs text-slate-300 mb-1">信託期間 n (年)</label>
+                        <input type="number" min="1" max="50" step="1" x-model.number="taxYears"
+                               class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold">
+                      </div>
+                      <div>
+                        <label class="block text-xs text-slate-300 mb-1">郵儲一年定存率 (%)</label>
+                        <input type="number" min="0.1" max="15" step="0.1" x-model.number="taxRate"
+                               class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold">
+                      </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-white/5 text-[11px] text-slate-300 leading-relaxed">
+                      <strong>法定估價時價基準：</strong>上市櫃股票＝贈與日收盤價；未上市股票＝公司資產淨值；土地＝公告土地現值；房屋＝評定標準價格。
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-6 bg-slate-900/90 p-6 rounded-2xl border-2 border-amber-500/40 space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300">即時折現計算結果</span>
+                      <span class="text-xs text-slate-400">複利現值因子：<strong class="text-white" x-text="getTaxCalc().pvFactor"></strong></span>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                      <div class="text-xs text-slate-400">計入贈與總額之權利價值：</div>
+                      <div class="text-2xl sm:text-3xl font-black text-amber-400 mt-1" x-text="getTaxCalc().giftValue.toLocaleString() + ' 萬元'"></div>
+                      <div class="text-xs text-teal-300 mt-1 font-mono" x-text="getTaxCalc().formulaText"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-slate-400">本金折現現值</div>
+                        <div class="font-bold text-white text-sm mt-0.5" x-text="getTaxCalc().principalPV.toLocaleString() + ' 萬元'"></div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-slate-400">孳息折現現值</div>
+                        <div class="font-bold text-white text-sm mt-0.5" x-text="getTaxCalc().incomePV.toLocaleString() + ' 萬元'"></div>
+                      </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-800/50 text-xs text-rose-200 leading-relaxed">
+                      <i class="fa-solid fa-clock text-amber-400 mr-1"></i>
+                      <strong>課稅時點與義務人：</strong>自然人委託人應於訂定或變更信託契約之日起 <strong>30 日內</strong>向國稅局申報贈與稅（若委託人為營利事業，則不課贈與稅，改由受益人併入成立年度課徵所得稅！）。
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Chapter Interactive Quiz -->
+            <section id="ch-quiz" class="space-y-6 scroll-mt-20">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                  <span class="w-2.5 h-8 bg-emerald-600 rounded-full"></span>
+                  <div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">歷屆高頻考題・本章互動測驗</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">點選選項立即核對解析，答錯題目將自動收錄至「錯題複習本」</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+                    已作答：<span class="text-blue-600 dark:text-blue-400" x-text="getChapterAnsweredCount(currentChapter)"></span> / <span x-text="currentChapter.quiz.length"></span> 題
+                  </span>
+                  <button x-show="getChapterAnsweredCount(currentChapter) > 0"
+                          @click="resetChapterQuiz(currentChapter)"
+                          class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200 dark:border-rose-800 transition">
+                    <i class="fa-solid fa-arrows-rotate mr-1"></i> 重測本章
+                  </button>
+                </div>
+              </div>
+
+              <!-- Chapter Score Banner -->
+              <div x-show="getChapterAnsweredCount(currentChapter) > 0"
+                   class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-5">
+                  <div class="text-sm font-bold">
+                    本章得分：<span class="text-2xl font-black text-emerald-600 dark:text-emerald-400" x-text="getChapterScore(currentChapter)"></span> 分
+                  </div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">
+                    作答正確率：<strong class="text-slate-800 dark:text-slate-200" x-text="getChapterAccuracy(currentChapter) + '%'"></strong>
+                  </div>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full"
+                      :class="getChapterAccuracy(currentChapter) >= 70 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'"
+                      x-text="getChapterAccuracy(currentChapter) >= 70 ? '✅ 達合格標準 (≥70%)' : '⚠️ 建議複習解析與口訣卡'"></span>
+              </div>
+
+              <!-- Question Cards -->
+              <div class="space-y-5">
+                <template x-for="(q, idx) in currentChapter.quiz" :key="q.id">
+                  <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-extrabold text-xs flex items-center justify-center" x-text="idx + 1"></span>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="q.tag"></span>
+                      </div>
+                      <template x-if="userAnswers[q.id] !== undefined">
+                        <span :class="userAnswers[q.id] === q.ans ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300' : 'text-rose-700 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300'"
+                              class="px-2.5 py-0.5 rounded-full text-xs font-bold flex items-center gap-1">
+                          <i :class="userAnswers[q.id] === q.ans ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-xmark'"></i>
+                          <span x-text="userAnswers[q.id] === q.ans ? '答對' : '答錯'"></span>
+                        </span>
+                      </template>
+                    </div>
+
+                    <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-relaxed" x-text="q.stem"></p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <template x-for="(opt, oIdx) in q.opts" :key="oIdx">
+                        <button @click="answerChapterQ(q, oIdx)"
+                                :disabled="userAnswers[q.id] !== undefined"
+                                :class="getOptionClass(q, oIdx, userAnswers[q.id])"
+                                class="p-3.5 rounded-xl border text-left transition flex items-start gap-2.5 text-xs sm:text-sm">
+                          <span class="font-extrabold text-xs mt-0.5 uppercase shrink-0" x-text="['A', 'B', 'C', 'D'][oIdx] + '.'"></span>
+                          <span class="leading-snug" x-text="opt"></span>
+                        </button>
+                      </template>
+                    </div>
+
+                    <div x-show="userAnswers[q.id] !== undefined" x-transition
+                         class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5">
+                      <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        正解：<span class="text-blue-600 dark:text-blue-400" x-text="['A', 'B', 'C', 'D'][q.ans]"></span>
+                      </div>
+                      <p class="text-slate-600 dark:text-slate-300 leading-relaxed" x-text="q.explain"></p>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </section>
+
+            <!-- Chapter 6 Flashcard Mnemonics -->
+            <section id="ch-mnemonics" class="space-y-5 scroll-mt-20">
+              <div class="flex items-center space-x-3">
+                <span class="w-2.5 h-8 bg-amber-500 rounded-full"></span>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">考前 3 分鐘衝刺・本章必背口訣卡</h3>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <template x-for="(m, mIdx) in currentChapter.mnemonics" :key="mIdx">
+                  <div class="p-5 rounded-2xl border space-y-2 bg-gradient-to-br from-amber-500/10 via-transparent to-transparent border-amber-500/30 dark:border-amber-500/25">
+                    <div class="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400" x-text="m.code"></div>
+                    <h4 class="font-extrabold text-base text-slate-900 dark:text-white" x-text="m.title"></h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" x-text="m.body"></p>
+                  </div>
+                </template>
+              </div>
+            </section>
+
+            <!-- Prev / Next Chapter Navigation Bar -->
+            <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+              <button x-show="prevChapter" @click="selectChapter(prevChapter.id)"
+                      class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-xs sm:text-sm font-bold transition">
+                <i class="fa-solid fa-arrow-left text-blue-600"></i>
+                <div class="text-left">
+                  <div class="text-[10px] text-slate-400">上一章</div>
+                  <div x-text="prevChapter ? (prevChapter.trackLabel.replace('篇','') + ' ' + prevChapter.chapterNum + ' ' + prevChapter.shortTitle) : ''"></div>
+                </div>
+              </button>
+              <div x-show="!prevChapter"></div>
+
+              <button x-show="nextChapter" @click="selectChapter(nextChapter.id)"
+                      class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-md">
+                <div class="text-right">
+                  <div class="text-[10px] text-blue-200">下一章</div>
+                  <div x-text="nextChapter ? (nextChapter.trackLabel.replace('篇','') + ' ' + nextChapter.chapterNum + ' ' + nextChapter.shortTitle) : ''"></div>
+                </div>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
+
           </div>
         </template>
       </div>
-    </section>
 
-    <!-- SECTION 6: 考前衝刺速記卡片 -->
-    <section id="mnemonics" class="space-y-8 scroll-mt-20">
-      <div class="flex items-center space-x-3">
-        <span class="w-2.5 h-8 bg-amber-500 rounded-full"></span>
-        <h3 class="text-2xl font-bold tracking-tight">陸、考前 3 分鐘衝刺・必記口訣卡</h3>
+      <!-- ================================================================ -->
+      <!-- VIEW 3: CROSS-CHAPTER MOCK EXAM & WRONG-ANSWER CENTER            -->
+      <!-- ================================================================ -->
+      <div x-show="viewMode === 'mock'" x-cloak class="space-y-8">
+
+        <!-- Mock Mode Selector (When no exam active) -->
+        <div x-show="!mockSession.active" class="space-y-8">
+          <div class="p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-indigo-950 text-white shadow-xl border border-emerald-800/40 space-y-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <i class="fa-solid fa-stopwatch mr-1"></i> 全真考場模擬系統
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold">跨章節模擬測驗與錯題複習中心</h2>
+            <p class="text-sm text-slate-300 max-w-2xl leading-relaxed">
+              從全套 16 章（共 <span class="font-bold text-white" x-text="totalQuizCount"></span> 題）中隨機抽題組卷，可選擇「考後統一交卷計分」或「逐題即時顯示解析」模式！
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2 text-xs">
+              <span class="text-slate-400 font-bold">作答回饋模式：</span>
+              <button @click="mockInstantMode = true"
+                      :class="mockInstantMode ? 'bg-emerald-500 text-white font-bold' : 'bg-white/10 text-slate-300'"
+                      class="px-3.5 py-1.5 rounded-xl transition">逐題即時看解析（練習模式）</button>
+              <button @click="mockInstantMode = false"
+                      :class="!mockInstantMode ? 'bg-blue-500 text-white font-bold' : 'bg-white/10 text-slate-300'"
+                      class="px-3.5 py-1.5 rounded-xl transition">交卷統一計分（實戰考場模式）</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">第一科全真</span>
+                <h3 class="text-lg font-extrabold">信託法規模擬考（50 題）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">自法規篇 Ch1–Ch8 隨機抽選 50 題・限時 60 分鐘，貼近金研院正式考試配置。</p>
+              </div>
+              <button @click="startMockExam('law50')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                開始法規 50 題模擬考
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">第二科全真</span>
+                <h3 class="text-lg font-extrabold">信託實務模擬考（80 題）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">涵蓋實務篇 Ch1–Ch8 全 80 題隨機打亂・限時 90 分鐘，完整覆蓋實務高頻考點。</p>
+              </div>
+              <button @click="startMockExam('prac80')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                開始實務 80 題模擬考
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">精簡衝刺</span>
+                <h3 class="text-lg font-extrabold">跨科綜合快測（20 題）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">跨法規與實務 16 章隨機抽 20 題・限時 20 分鐘，適合通勤或考前快速熱身。</p>
+              </div>
+              <button @click="startMockExam('quick20')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                開始 20 題快速衝刺
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">終極挑戰</span>
+                <h3 class="text-lg font-extrabold">全題庫馬拉松（<span x-text="totalQuizCount"></span> 題）</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">不限時一次刷完 16 章全部歷屆高頻題，考前地毯式掃描盲點！</p>
+              </div>
+              <button @click="startMockExam('all')" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition">
+                挑戰全題庫馬拉松
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-rose-300 dark:border-rose-800 shadow-xs space-y-4 flex flex-col justify-between md:col-span-2">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">弱點專攻</span>
+                  <span class="text-xs font-extrabold text-rose-600 dark:text-rose-400" x-text="'目前收錄 ' + wrongQuestionIds.length + ' 題'"></span>
+                </div>
+                <h3 class="text-lg font-extrabold">我的錯題複習本</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">系統自動彙整您在各章測驗或模擬考中答錯的題目；於錯題本中重新答對即可自動移出錯題清單！</p>
+              </div>
+              <button @click="startMockExam('wrong')"
+                      :disabled="wrongQuestionIds.length === 0"
+                      :class="wrongQuestionIds.length === 0 ? 'opacity-50 cursor-not-allowed bg-slate-400' : 'bg-rose-600 hover:bg-rose-700'"
+                      class="w-full py-2.5 rounded-xl text-white text-xs font-bold transition">
+                <span x-text="wrongQuestionIds.length === 0 ? '目前尚無錯題（太強了！先去練題吧）' : ('進入錯題複習本 (' + wrongQuestionIds.length + ' 題)')"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Mock Exam Arena -->
+        <div x-show="mockSession.active" class="space-y-6">
+          <!-- Sticky Exam Status Bar -->
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button @click="exitMockExam()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">
+                <i class="fa-solid fa-arrow-left mr-1"></i> 返回選單
+              </button>
+              <div>
+                <div class="font-extrabold text-sm" x-text="mockSession.title"></div>
+                <div class="text-[11px] text-slate-500">
+                  已答 <strong class="text-blue-600 dark:text-blue-400" x-text="Object.keys(mockSession.answers).length"></strong> / <span x-text="mockSession.questions.length"></span> 題
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div x-show="mockSession.timeLimitSec > 0 && !mockSession.submitted"
+                   class="px-3.5 py-1.5 rounded-xl font-mono text-sm font-extrabold"
+                   :class="mockSession.remainingSec < 300 ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'">
+                <i class="fa-solid fa-clock mr-1.5"></i>
+                <span x-text="formatSeconds(mockSession.remainingSec)"></span>
+              </div>
+              <button x-show="!mockSession.submitted" @click="submitMockExam()"
+                      class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
+                <i class="fa-solid fa-paper-plane mr-1"></i> 交卷看成績
+              </button>
+              <button x-show="mockSession.submitted" @click="startMockExam(mockSession.preset)"
+                      class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-rotate-right mr-1"></i> 再考一次
+              </button>
+            </div>
+          </div>
+
+          <!-- Final Submitted Score Summary -->
+          <div x-show="mockSession.submitted"
+               class="p-6 rounded-3xl border-2 flex flex-wrap items-center justify-between gap-4"
+               :class="getMockScore() >= 70
+                 ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-700'
+                 : (getMockScore() >= 60
+                   ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-400 dark:border-amber-700'
+                   : 'bg-rose-50 dark:bg-rose-950/40 border-rose-400 dark:border-rose-700')">
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider opacity-75">模擬考成績報告</div>
+              <div class="text-3xl sm:text-4xl font-black">
+                <span x-text="getMockScore()"></span> <span class="text-base font-bold">分</span>
+                <span class="text-sm font-bold ml-2" x-text="'（答對 ' + getMockCorrectCount() + ' / ' + mockSession.questions.length + ' 題）'"></span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold"
+                 x-text="getMockScore() >= 70 ? '🎉 恭喜通過！已達平均 70 分合格水準，保持手感！' : (getMockScore() >= 60 ? '⚠️ 達單科 60 分低標，但需另一科補足至總分 140 分，建議複習錯題！' : '❗ 低於 60 分門檻，請逐題檢視下方解析並利用錯題本加強！')"></p>
+            </div>
+            <div class="text-xs space-y-1 text-right">
+              <div class="font-bold">錯題已自動同步至錯題複習本</div>
+              <button @click="mockOnlyWrong = !mockOnlyWrong"
+                      class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-50">
+                <span x-text="mockOnlyWrong ? '顯示全部試題' : '僅檢視答錯題目'"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mock Question List -->
+          <div class="space-y-5">
+            <template x-for="(q, idx) in mockSession.questions" :key="q.id">
+              <div x-show="!mockOnlyWrong || !mockSession.submitted || mockSession.answers[q.id] !== q.ans"
+                   class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-extrabold text-xs flex items-center justify-center" x-text="idx + 1"></span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300" x-text="q._chapterLabel"></span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="q.tag"></span>
+                  </div>
+                  <template x-if="(mockInstantMode || mockSession.submitted) && mockSession.answers[q.id] !== undefined">
+                    <span :class="mockSession.answers[q.id] === q.ans ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300' : 'text-rose-700 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300'"
+                          class="px-2.5 py-0.5 rounded-full text-xs font-bold">
+                      <span x-text="mockSession.answers[q.id] === q.ans ? '✓ 答對' : '✗ 答錯'"></span>
+                    </span>
+                  </template>
+                </div>
+
+                <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-relaxed" x-text="q.stem"></p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <template x-for="(opt, oIdx) in q.opts" :key="oIdx">
+                    <button @click="answerMockQ(q, oIdx)"
+                            :disabled="mockSession.submitted || (mockInstantMode && mockSession.answers[q.id] !== undefined)"
+                            :class="getMockOptionClass(q, oIdx)"
+                            class="p-3.5 rounded-xl border text-left transition flex items-start gap-2.5 text-xs sm:text-sm">
+                      <span class="font-extrabold text-xs mt-0.5 uppercase shrink-0" x-text="['A', 'B', 'C', 'D'][oIdx] + '.'"></span>
+                      <span class="leading-snug" x-text="opt"></span>
+                    </button>
+                  </template>
+                </div>
+
+                <div x-show="mockSession.submitted || (mockInstantMode && mockSession.answers[q.id] !== undefined)"
+                     class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5">
+                  <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                    正解：<span class="text-blue-600 dark:text-blue-400" x-text="['A', 'B', 'C', 'D'][q.ans]"></span>
+                  </div>
+                  <p class="text-slate-600 dark:text-slate-300 leading-relaxed" x-text="q.explain"></p>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-transparent border border-amber-500/30 dark:border-amber-500/30 space-y-2">
-          <div class="text-2xl font-black text-amber-600 dark:text-amber-400">口訣 01</div>
-          <h4 class="font-bold text-base">出名 vs 獲利</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            委託人出錢出資，受託人<strong>以自己名義</strong>對外管理，<strong>受益人實質權利最大</strong>！
-          </p>
+      <!-- Footer -->
+      <footer class="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="space-y-1 text-center sm:text-left">
+          <p class="font-bold text-slate-700 dark:text-slate-300 text-sm">11502 學期專業證照微課程・信託業務全套數位教學庫</p>
+          <p>依據《JY電子檔筆記-信託業務-V8.6.0》全 149 頁編制・供自主研究、教學與證照應試使用</p>
         </div>
-
-        <div class="p-6 rounded-2xl bg-gradient-to-br from-blue-500/10 to-transparent border border-blue-500/30 dark:border-blue-500/30 space-y-2">
-          <div class="text-2xl font-black text-blue-600 dark:text-blue-400">口訣 02</div>
-          <h4 class="font-bold text-base">營業要書面・民事可口頭</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            銀行營業信託是<strong>要式行為</strong>（必須書面契約）；一般自然人親友間之民事信託<strong>口頭即可生效</strong>。
-          </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="../index.html" class="hover:underline font-bold text-blue-600 dark:text-blue-400">
+            <i class="fa-solid fa-house mr-1"></i>Master Portal
+          </a>
+          <span>•</span>
+          <a href="README.md" target="_blank" class="hover:underline">README</a>
+          <span>•</span>
+          <a href="PROJECT_STATUS.md" target="_blank" class="hover:underline">PROJECT_STATUS</a>
+          <span>•</span>
+          <button @click="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-blue-600">
+            <i class="fa-solid fa-arrow-up mr-1"></i>回頂部
+          </button>
         </div>
+      </footer>
+    </main>
+  </div>
 
-        <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-transparent border border-indigo-500/30 dark:border-indigo-500/30 space-y-2">
-          <div class="text-2xl font-black text-indigo-600 dark:text-indigo-400">口訣 03</div>
-          <h4 class="font-bold text-base">法人＋公益＝宣言信託</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            宣言信託<strong>限法人</strong>設立、<strong>限公益目的</strong>、須<strong>主管機關許可</strong>、為單獨要式行為（自然人不得為之）。
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-gradient-to-br from-purple-500/10 to-transparent border border-purple-500/30 dark:border-purple-500/30 space-y-2">
-          <div class="text-2xl font-black text-purple-600 dark:text-purple-400">口訣 04</div>
-          <h4 class="font-bold text-base">遺囑成立與生效</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            遺囑作成時即<strong>成立</strong>；但必須等到立遺囑人<strong>死亡且受益人存活時</strong>方才<strong>生效</strong>。
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-gradient-to-br from-teal-500/10 to-transparent border border-teal-500/30 dark:border-teal-500/30 space-y-2">
-          <div class="text-2xl font-black text-teal-600 dark:text-teal-400">口訣 05</div>
-          <h4 class="font-bold text-base">保留決定權＝特定</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            委託人只要保留投資決定權，或具體指定投資某一標的，受託人就無決定權 ➔ 一律判定為<strong>「特定」金錢信託</strong>！
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-gradient-to-br from-rose-500/10 to-transparent border border-rose-500/30 dark:border-rose-500/30 space-y-2">
-          <div class="text-2xl font-black text-rose-600 dark:text-rose-400">口訣 06</div>
-          <h4 class="font-bold text-base">房子信託收租金＝不動產</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            信託標的看「委託人移轉交付之原始財產」！交付不動產即屬<strong>物權信託</strong>，後續收取的租金收益不影響信託本質。
-          </p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-10 text-xs text-slate-500 dark:text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <div class="space-y-1 text-center sm:text-left">
-        <p class="font-bold text-slate-700 dark:text-slate-300 text-sm">11502 學期專業證照微課程・信託業務重點教學庫</p>
-        <p>依據《JY電子檔筆記-信託業務-V8.6.0》授權編制・供學術研究與證照應試學習使用</p>
-      </div>
-      <div class="flex items-center space-x-4">
-        <a href="../index.html" class="hover:underline font-bold text-blue-600 dark:text-blue-400"><i class="fa-solid fa-house mr-1"></i>Master Portal 總門戶</a>
-        <span>•</span>
-        <a href="README.md" class="hover:underline">專案 README</a>
-        <span>•</span>
-        <a href="PROJECT_STATUS.md" class="hover:underline">進度看板</a>
-        <span>•</span>
-        <a href="docs/law/ch01-trust-overview.md" class="hover:underline">章節 Markdown</a>
-        <span>•</span>
-        <a href="#structure" class="hover:text-blue-600 dark:hover:text-blue-400"><i class="fa-solid fa-arrow-up"></i> 回頂部</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Alpine.js Application Logic -->
+  <!-- Alpine.js Hub Controller -->
   <script>
-    function trustApp() {
-      return {
-        darkMode: false,
-        mobileMenuOpen: false,
-        selectedAsset: 'cash',
+    function trustHub() {
+      const STORAGE_KEY = 'trust_exam_v860_progress_v2';
 
-        // Simulator parameters
+      return {
+        chapters: window.TRUST_CHAPTERS || [],
+        darkMode: false,
+        mobileSidebarOpen: false,
+        searchQuery: '',
+
+        // View states: 'overview' | 'chapter' | 'mock'
+        viewMode: 'overview',
+        activeChapterId: 'law-ch01',
+        activeCheckerIndex: 0,
+
+        // Chapter 1 Four-Quadrant Simulator state
         simHasPower: true,
         simSpecifiedScope: true,
         simIsPooled: false,
 
-        // User Quiz State
+        // Chapter 8 Gift Tax Present Value Simulator state
+        taxType: 'principal',
+        taxAmount: 1000,
+        taxYears: 5,
+        taxRate: 1.725,
+
+        // Persisted Quiz State
         userAnswers: {},
+        wrongQuestionIds: [],
+
+        // Mock Exam State
+        mockInstantMode: true,
+        mockOnlyWrong: false,
+        mockTimerId: null,
+        mockSession: {
+          active: false,
+          preset: '',
+          title: '',
+          questions: [],
+          answers: {},
+          submitted: false,
+          timeLimitSec: 0,
+          remainingSec: 0
+        },
 
         init() {
-          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          // Theme setup
+          const savedTheme = localStorage.getItem('trust_theme');
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             this.darkMode = true;
             document.documentElement.classList.add('dark');
+          }
+
+          // Load persisted progress
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              this.userAnswers = parsed.userAnswers || {};
+              this.wrongQuestionIds = Array.isArray(parsed.wrongQuestionIds) ? parsed.wrongQuestionIds : [];
+            }
+          } catch (e) {
+            console.warn('Could not load saved progress:', e);
+          }
+
+          // Deep-link hash routing (e.g. #law-ch05, #prac-ch02, #mock, #simulator, #tax-sim)
+          this.applyHashRoute();
+          window.addEventListener('hashchange', () => this.applyHashRoute());
+        },
+
+        applyHashRoute() {
+          const hash = (window.location.hash || '').replace('#', '').trim();
+          if (hash === 'mock') {
+            this.viewMode = 'mock';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (hash === 'overview' || hash === '') {
+            this.viewMode = 'overview';
+          } else if (hash === 'simulator') {
+            this.selectChapter('law-ch01', 'sim-law-ch01');
+          } else if (hash === 'tax-sim') {
+            this.selectChapter('law-ch08', 'sim-law-ch08');
+          } else if (this.chapters.some(c => c.id === hash)) {
+            this.activeChapterId = hash;
+            this.activeCheckerIndex = 0;
+            this.viewMode = 'chapter';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        },
+
+        saveProgress() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              userAnswers: this.userAnswers,
+              wrongQuestionIds: this.wrongQuestionIds
+            }));
+          } catch (e) {
+            console.warn('Could not save progress:', e);
           }
         },
 
         toggleTheme() {
           this.darkMode = !this.darkMode;
-          if (this.darkMode) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
+          document.documentElement.classList.toggle('dark', this.darkMode);
+          try {
+            localStorage.setItem('trust_theme', this.darkMode ? 'dark' : 'light');
+          } catch (e) {}
         },
 
+        // Computed Getters
+        get currentChapter() {
+          return this.chapters.find(c => c.id === this.activeChapterId) || this.chapters[0] || null;
+        },
+
+        get currentChapterIndex() {
+          return this.chapters.findIndex(c => c.id === this.activeChapterId);
+        },
+
+        get prevChapter() {
+          const i = this.currentChapterIndex;
+          return i > 0 ? this.chapters[i - 1] : null;
+        },
+
+        get nextChapter() {
+          const i = this.currentChapterIndex;
+          return i >= 0 && i < this.chapters.length - 1 ? this.chapters[i + 1] : null;
+        },
+
+        get activeCheckerItem() {
+          if (!this.currentChapter || !this.currentChapter.checker || !this.currentChapter.checker.items) return null;
+          return this.currentChapter.checker.items[this.activeCheckerIndex] || this.currentChapter.checker.items[0];
+        },
+
+        get totalQuizCount() {
+          return this.chapters.reduce((sum, c) => sum + (c.quiz ? c.quiz.length : 0), 0);
+        },
+
+        get totalCheckerCount() {
+          return this.chapters.reduce((sum, c) => sum + (c.checker && c.checker.items ? c.checker.items.length : 0), 0);
+        },
+
+        get totalMnemonicCount() {
+          return this.chapters.reduce((sum, c) => sum + (c.mnemonics ? c.mnemonics.length : 0), 0);
+        },
+
+        get totalAnsweredCount() {
+          return Object.keys(this.userAnswers).length;
+        },
+
+        get globalAccuracy() {
+          if (this.totalAnsweredCount === 0) return 0;
+          let correct = 0;
+          for (const c of this.chapters) {
+            for (const q of c.quiz) {
+              if (this.userAnswers[q.id] !== undefined && this.userAnswers[q.id] === q.ans) {
+                correct++;
+              }
+            }
+          }
+          return Math.round((correct / this.totalAnsweredCount) * 100);
+        },
+
+        // Navigation
+        openOverview() {
+          this.stopMockTimer();
+          this.viewMode = 'overview';
+          history.replaceState(null, '', '#overview');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        openMockCenter() {
+          this.viewMode = 'mock';
+          history.replaceState(null, '', '#mock');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        selectChapter(chId, scrollTargetId) {
+          this.stopMockTimer();
+          this.activeChapterId = chId;
+          this.activeCheckerIndex = 0;
+          this.viewMode = 'chapter';
+          history.replaceState(null, '', '#' + chId);
+          this.$nextTick(() => {
+            if (scrollTargetId) {
+              const el = document.getElementById(scrollTargetId);
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                return;
+              }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        },
+
+        getTrackChapters(track) {
+          return this.chapters.filter(c => c.track === track);
+        },
+
+        filteredChapters(track) {
+          const q = (this.searchQuery || '').trim().toLowerCase();
+          return this.chapters.filter(c => {
+            if (c.track !== track) return false;
+            if (!q) return true;
+            return (c.title + ' ' + c.subtitle + ' ' + c.chapterNum + ' ' + c.heroSummary).toLowerCase().includes(q);
+          });
+        },
+
+        // Progress Helpers
+        getChapterAnsweredCount(ch) {
+          if (!ch || !ch.quiz) return 0;
+          return ch.quiz.filter(q => this.userAnswers[q.id] !== undefined).length;
+        },
+
+        getChapterCorrectCount(ch) {
+          if (!ch || !ch.quiz) return 0;
+          return ch.quiz.filter(q => this.userAnswers[q.id] === q.ans).length;
+        },
+
+        getChapterScore(ch) {
+          if (!ch || !ch.quiz || ch.quiz.length === 0) return 0;
+          return Math.round((this.getChapterCorrectCount(ch) / ch.quiz.length) * 100);
+        },
+
+        getChapterAccuracy(ch) {
+          const ans = this.getChapterAnsweredCount(ch);
+          if (ans === 0) return 0;
+          return Math.round((this.getChapterCorrectCount(ch) / ans) * 100);
+        },
+
+        getChapterProgressLabel(ch) {
+          const ans = this.getChapterAnsweredCount(ch);
+          if (ans === 0) return ch.quiz.length + '題';
+          return this.getChapterCorrectCount(ch) + '/' + ch.quiz.length;
+        },
+
+        getChapterBadgeClass(ch) {
+          const ans = this.getChapterAnsweredCount(ch);
+          if (ans === 0) return 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+          const acc = this.getChapterAccuracy(ch);
+          if (ans === ch.quiz.length && acc >= 70) {
+            return 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+          }
+          return 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300';
+        },
+
+        getTrackAnswered(track) {
+          return this.getTrackChapters(track).reduce((sum, c) => sum + this.getChapterAnsweredCount(c), 0);
+        },
+
+        getTrackTotal(track) {
+          return this.getTrackChapters(track).reduce((sum, c) => sum + c.quiz.length, 0);
+        },
+
+        // Checker Styles
+        getCheckerButtonClass(item, idx) {
+          const isSelected = this.activeCheckerIndex === idx;
+          if (item.status === 'invalid') {
+            return isSelected
+              ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+              : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900 hover:bg-rose-100';
+          }
+          if (item.status === 'valid') {
+            return isSelected
+              ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400';
+          }
+          return isSelected
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400';
+        },
+
+        // Chapter Quiz Actions
+        answerChapterQ(q, oIdx) {
+          if (this.userAnswers[q.id] !== undefined) return;
+          this.userAnswers[q.id] = oIdx;
+          if (oIdx !== q.ans) {
+            if (!this.wrongQuestionIds.includes(q.id)) {
+              this.wrongQuestionIds.push(q.id);
+            }
+          } else {
+            this.wrongQuestionIds = this.wrongQuestionIds.filter(id => id !== q.id);
+          }
+          this.saveProgress();
+        },
+
+        resetChapterQuiz(ch) {
+          for (const q of ch.quiz) {
+            delete this.userAnswers[q.id];
+          }
+          this.saveProgress();
+        },
+
+        clearAllProgress() {
+          if (!confirm('確定要清除所有章節的作答紀錄與錯題複習本嗎？')) return;
+          this.userAnswers = {};
+          this.wrongQuestionIds = [];
+          this.saveProgress();
+        },
+
+        getOptionClass(q, oIdx, chosen) {
+          if (chosen === undefined) {
+            return 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+          }
+          if (oIdx === q.ans) {
+            return 'bg-emerald-100 dark:bg-emerald-950/70 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+          }
+          if (chosen === oIdx && chosen !== q.ans) {
+            return 'bg-rose-100 dark:bg-rose-950/70 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
+          }
+          return 'opacity-50 border-slate-200 dark:border-slate-800 text-slate-500';
+        },
+
+        // Special Simulator 1: Law Ch01 Four-Quadrant Matrix
         getSimResult() {
           if (!this.simHasPower) {
-            // 受託人無運用決定權 (特定)
             if (!this.simIsPooled) {
               return {
                 name: '特定單獨管理運用金錢信託',
-                scenario: '王先生交給銀行 1000 萬元，指示全部購買指定之台積電股票，銀行僅依指示執行下單。',
+                scenario: '王先生交給銀行 1,000 萬元，指明全部購買特定股票或基金，銀行僅依指示執行下單並獨立設帳。',
                 examHint: '歷屆常考「委託人保留對信託資金之運用決定權」或「指明購買特定標的」。',
-                rule: '委託人保留決定權 ➔ 受託人無權 ➔ 特定；單獨設帳 ➔ 單獨。'
+                rule: '委託人保留決定權 ➔ 受託人無權 ➔ 特定；獨立設帳 ➔ 單獨。'
               };
-            } else {
+            }
+            return {
+              name: '特定集合管理運用金錢信託',
+              scenario: '王小姐交付 500 萬保留運用決定權，限購特定國內固定收益基金，並同意與其他相同目的資金併設集合帳戶。',
+              examHint: '關鍵字：「保留運用決定權／限購特定標的」＋「設置集合管理運用帳戶」（不適用集合管理辦法）。',
+              rule: '保留決定權＝特定；併同集合帳戶＝集合。'
+            };
+          }
+          if (this.simSpecifiedScope) {
+            if (!this.simIsPooled) {
               return {
-                name: '特定集合管理運用金錢信託',
-                scenario: '王小姐交付 500 萬指定限購買特定國內固定收益型基金，並同意與其他相同目的資金於相同部分設集合帳戶。',
-                examHint: '關鍵字：「保留運用決定權 / 限購特定標的」＋「設置集合管理運用帳戶」。',
-                rule: '保留決定權＝特定；設集合帳戶＝集合。'
+                name: '指定營運範圍或方法之單獨管理運用金錢信託',
+                scenario: '錢先生交付 1,000 萬元，概括指定投資國內上市股票型標的，具體選股由銀行專業決策並單獨設帳。',
+                examHint: '委託人僅「概括指定營運範圍」，受託人享有具體投資標的決定權。',
+                rule: '有決定權＋概括指定範圍＝指定；獨立設帳＝單獨。'
               };
+            }
+            return {
+              name: '指定營運範圍或方法之集合管理運用金錢信託',
+              scenario: '柯先生交付 100 萬元，指定銀行將資金與他人信託資金集合投資國內上市股票，由銀行具運用決定權。',
+              examHint: '歷屆常考：「概括指定範圍」＋「與他人之信託資金集合管理運用」。',
+              rule: '有決定權＋指定範圍＝指定；與他人集合＝集合。'
+            };
+          }
+          if (!this.simIsPooled) {
+            return {
+              name: '不指定營運範圍或方法之單獨管理運用金錢信託',
+              scenario: '委託人不限制營運範圍，由銀行於信託業法第 32 條正面表列安全標的（禁上市櫃股票與不動產）內全權單獨操作。',
+              examHint: '受託人具決定權但「未指定任何營運範圍」；單獨操作禁投上市櫃股、受益憑證與不動產。',
+              rule: '有決定權＋未指定範圍＝不指定；獨立設帳＝單獨。'
+            };
+          }
+          return {
+            name: '不指定營運範圍或方法之集合管理運用金錢信託',
+            scenario: '委託人未指定營運範圍，同意由銀行集合多方資金運用管理（如不指定集合管理運用帳戶）。',
+            examHint: '無指定範圍＋集合帳戶（注意：不指定集合帳戶依法亦禁止投資上市櫃股票與不動產）。',
+            rule: '無指定範圍＝不指定；多方資金合併＝集合。'
+          };
+        },
+
+        // Special Simulator 2: Law Ch08 Gift Tax Present Value Calculator
+        getTaxCalc() {
+          const V = Math.max(0, Number(this.taxAmount) || 0);
+          const n = Math.max(1, Number(this.taxYears) || 1);
+          const r = Math.max(0, Number(this.taxRate) || 0) / 100;
+          const factor = 1 / Math.pow(1 + r, n);
+          const principalPV = Math.round(V * factor * 100) / 100;
+          const incomePV = Math.round((V - principalPV) * 100) / 100;
+
+          if (this.taxType === 'principal') {
+            return {
+              pvFactor: factor.toFixed(6),
+              principalPV,
+              incomePV,
+              giftValue: principalPV,
+              formulaText: `贈與價值 = ${V} ÷ (1 + ${(r * 100).toFixed(3)}%)^${n}`
+            };
+          }
+          if (this.taxType === 'income') {
+            return {
+              pvFactor: factor.toFixed(6),
+              principalPV,
+              incomePV,
+              giftValue: incomePV,
+              formulaText: `贈與價值 = ${V} − [${V} ÷ (1 + ${(r * 100).toFixed(3)}%)^${n}]`
+            };
+          }
+          return {
+            pvFactor: factor.toFixed(6),
+            principalPV,
+            incomePV,
+            giftValue: V,
+            formulaText: `全部他益贈與價值 = 贈與日信託財產時價 = ${V} 萬元`
+          };
+        },
+
+        // Mock Exam Engine
+        shuffleArray(arr) {
+          const copy = arr.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        },
+
+        getAllTaggedQuestions(trackFilter) {
+          const pool = [];
+          for (const ch of this.chapters) {
+            if (trackFilter && ch.track !== trackFilter) continue;
+            for (const q of ch.quiz) {
+              pool.push({
+                ...q,
+                _chapterLabel: ch.trackLabel.replace('篇', '') + '・' + ch.chapterNum + ' ' + ch.shortTitle
+              });
+            }
+          }
+          return pool;
+        },
+
+        startMockExam(preset) {
+          this.stopMockTimer();
+          let pool = [];
+          let title = '';
+          let limit = 0;
+
+          if (preset === 'law50') {
+            pool = this.shuffleArray(this.getAllTaggedQuestions('law')).slice(0, 50);
+            title = '信託法規全真模擬考（50 題）';
+            limit = 60 * 60;
+          } else if (preset === 'prac80') {
+            pool = this.shuffleArray(this.getAllTaggedQuestions('practice')).slice(0, 80);
+            title = '信託實務全真模擬考（80 題）';
+            limit = 90 * 60;
+          } else if (preset === 'quick20') {
+            pool = this.shuffleArray(this.getAllTaggedQuestions(null)).slice(0, 20);
+            title = '跨科綜合快速衝刺（20 題）';
+            limit = 20 * 60;
+          } else if (preset === 'wrong') {
+            const allQ = this.getAllTaggedQuestions(null);
+            pool = this.shuffleArray(allQ.filter(q => this.wrongQuestionIds.includes(q.id)));
+            if (pool.length === 0) return;
+            title = '錯題複習本專攻測驗（' + pool.length + ' 題）';
+            limit = 0;
+          } else {
+            pool = this.shuffleArray(this.getAllTaggedQuestions(null));
+            title = '全套 16 章題庫馬拉松（' + pool.length + ' 題）';
+            limit = 0;
+          }
+
+          this.viewMode = 'mock';
+          this.mockOnlyWrong = false;
+          this.mockSession = {
+            active: true,
+            preset,
+            title,
+            questions: pool,
+            answers: {},
+            submitted: false,
+            timeLimitSec: limit,
+            remainingSec: limit
+          };
+
+          if (limit > 0) {
+            this.mockTimerId = setInterval(() => {
+              if (this.mockSession.remainingSec > 0) {
+                this.mockSession.remainingSec--;
+              } else {
+                this.submitMockExam();
+              }
+            }, 1000);
+          }
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        stopMockTimer() {
+          if (this.mockTimerId) {
+            clearInterval(this.mockTimerId);
+            this.mockTimerId = null;
+          }
+        },
+
+        exitMockExam() {
+          this.stopMockTimer();
+          this.mockSession.active = false;
+        },
+
+        answerMockQ(q, oIdx) {
+          if (this.mockSession.submitted) return;
+          if (this.mockInstantMode && this.mockSession.answers[q.id] !== undefined) return;
+          this.mockSession.answers[q.id] = oIdx;
+
+          if (this.mockInstantMode) {
+            this.syncWrongRecord(q, oIdx);
+          }
+        },
+
+        syncWrongRecord(q, oIdx) {
+          if (oIdx !== q.ans) {
+            if (!this.wrongQuestionIds.includes(q.id)) {
+              this.wrongQuestionIds.push(q.id);
             }
           } else {
-            // 受託人有運用決定權 (指定 or 不指定)
-            if (this.simSpecifiedScope) {
-              if (!this.simIsPooled) {
-                return {
-                  name: '指定營運範圍或方法之單獨管理運用金錢信託',
-                  scenario: '錢先生交付一千萬元，約定僅限投資於國內上市股票型基金，具體挑選哪幾檔股票由銀行專業代為操作，獨立單獨設帳。',
-                  examHint: '委託人僅「概括指定營運範圍（上市股票）」，受託人享有具體投資決策標的決定權。',
-                  rule: '有決定權＋概括指定範圍＝指定；獨立設帳＝單獨。'
-                };
-              } else {
-                return {
-                  name: '指定營運範圍或方法之集合管理運用金錢信託',
-                  scenario: '柯先生交付一百萬元，指定銀行得將資金與其他人之信託資金集合投資於國內上市公司股票，銀行具運用決定權。',
-                  examHint: '歷屆常考：「概括指定範圍」＋「與他人之信託資金集合管理運用」。',
-                  rule: '有決定權＋指定範圍＝指定；與他人集合＝集合。'
-                };
-              }
-            } else {
-              // 不指定
-              if (!this.simIsPooled) {
-                return {
-                  name: '不指定營運範圍或方法之單獨管理運用金錢信託',
-                  scenario: '委託人不限制投資範圍，由銀行全權決定投資工具與標的，獨立設帳管理。',
-                  examHint: '受託人於信託目的範圍內對信託資金全權具決定權，委託人未指定任何營運範圍。',
-                  rule: '有決定權＋未指定任何營運範圍＝不指定。'
-                };
-              } else {
-                return {
-                  name: '不指定營運範圍或方法之集合管理運用金錢信託',
-                  scenario: '委託人未指定營運範圍，同意由受託人集合運用並全權代為操作各類金融工具。',
-                  examHint: '受託人全權運用決定＋集合管理帳戶。',
-                  rule: '無指定範圍＝不指定；多方資金合併＝集合。'
-                };
-              }
+            this.wrongQuestionIds = this.wrongQuestionIds.filter(id => id !== q.id);
+          }
+          this.saveProgress();
+        },
+
+        submitMockExam() {
+          this.stopMockTimer();
+          this.mockSession.submitted = true;
+          for (const q of this.mockSession.questions) {
+            const ans = this.mockSession.answers[q.id];
+            if (ans !== undefined) {
+              this.syncWrongRecord(q, ans);
+            } else if (!this.wrongQuestionIds.includes(q.id)) {
+              this.wrongQuestionIds.push(q.id);
             }
           }
+          this.saveProgress();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         },
 
-        // Quiz Questions Data (10 High-Yield Exam Questions from JY PDF)
-        quizQuestions: [
-          {
-            id: 'q1',
-            tag: '信託法規優先適用',
-            stem: '銀行辦理信託業務時，依我國法制規範，必須優先適用下列何種法律？',
-            opts: ['信託投資公司管理規則', '銀行法', '信託業法', '證券投資信託事業管理規則'],
-            ans: 2,
-            explain: '《信託業法》為規範營業信託機構之特別法，依特別法優於普通法原則，信託業辦理業務優先適用信託業法，次為銀行法與信託法。'
-          },
-          {
-            id: 'q2',
-            tag: '信託成立三大確定性',
-            stem: '黃小姐交付一筆金錢予其債權人楊先生，欲成立以清償該債務為目的之信託。此舉不符合信託成立法則中之何者？',
-            opts: ['受託人確定性', '信託設立意圖確定性', '信託標的確定性', '受益人確定性'],
-            ans: 1,
-            explain: '以清償債務為目的將財產移轉於債權人者，係屬債務清償履行行為，欠缺明確成立信託之法效意思，不符「信託設立意圖確定性」。'
-          },
-          {
-            id: 'q3',
-            tag: '信託標的認定',
-            stem: '下列何者依法「不得」為信託標的之財產權？',
-            opts: ['建築改良物', '金錢債權及其擔保物權', '專利著作權', '純消極債務及商譽'],
-            ans: 3,
-            explain: '信託財產標的必須是委託人有權處分之積極財產權。純消極債務不能信託；商譽與事業經營權缺乏獨立財產權實體，依法亦不得信託。'
-          },
-          {
-            id: 'q4',
-            tag: '契約形式要式性',
-            stem: '依信託法與信託業法之規定，有關信託契約形式之敘述，下列何者正確？',
-            opts: ['營業信託得隨意以口頭為之', '一般民事信託為要式行為，未訂書面者無效', '一般民事信託可以口頭為之，屬不要式行為', '所有信託一律必須至法院公證始得成立'],
-            ans: 2,
-            explain: '營業信託（信託業法）為要式行為，必須以書面契約為之；而一般民事信託（信託法）為不要式行為，當事人間口頭合意即可成立。'
-          },
-          {
-            id: 'q5',
-            tag: '移轉標的判別',
-            stem: '大明將一棟商業大樓交付甲銀行信託管理出租，並約定每年將扣除管理費後之租金收益全數給予其子小明。請問此信託屬於何種信託？',
-            opts: ['金錢信託', '不動產（物權）信託', '有價證券信託', '其他權利信託'],
-            ans: 1,
-            explain: '信託財產之種類係以「委託人原始移轉交付之財產標的」為認定標準。大明交付的是不動產房屋，故為不動產（物權）信託，租金僅是後續衍生收益。'
-          },
-          {
-            id: 'q6',
-            tag: '宣言信託核心要件',
-            stem: '依信託法第 71 條規定，有關「宣言信託」之法定要件，下列敘述何者錯誤？',
-            opts: ['委託人應為法人', '得以私益家族傳承為目的設立', '應經目的事業主管機關許可', '為單獨要式行為，對外宣言自為受託人'],
-            ans: 1,
-            explain: '宣言信託之法定要件極為嚴格：①委託人限於「法人」、②必須以「增進公共利益（公益）」為目的、③須經主管機關許可。絕不能以私益為目的！'
-          },
-          {
-            id: 'q7',
-            tag: '遺囑信託生效時點',
-            stem: '有關遺囑信託之成立與生效時點，下列敘述何者正確？',
-            opts: ['遺囑書寫完成當日即生效', '於立遺囑人死亡且受益人存活時生效', '於立遺囑人死亡滿一年後始生效', '受託人同意前即生效力'],
-            ans: 1,
-            explain: '遺囑信託成立於遺囑行為依法完成時；但遺囑係於立遺囑人死亡時發生效力，故遺囑信託於遺囑人死亡且受益人尚存活時方才生效。'
-          },
-          {
-            id: 'q8',
-            tag: '管理運用四象限',
-            stem: '王小姐交付新臺幣五百萬元予銀行，指明「保留對信託資金之運用決定權」，並限購買特定國內基金，約定與他人相同部分設置集合帳戶。此信託屬何者？',
-            opts: ['特定單獨管理運用金錢信託', '特定集合管理運用金錢信託', '指定集合管理運用金錢信託', '不指定集合管理運用金錢信託'],
-            ans: 1,
-            explain: '「委託人保留運用決定權」或「指明購買特定標的」＝受託人無決定權＝「特定」；「設置集合管理帳戶」＝「集合」，故為特定集合管理運用金錢信託。'
-          },
-          {
-            id: 'q9',
-            tag: '管理運用四象限',
-            stem: '柯先生與銀行簽訂信託契約交付 100 萬元，委託人概括指定營運範圍為上市股票，由受託銀行具運用決定權，並與他人資金併同運用。此屬何者？',
-            opts: ['特定單獨管理運用金錢信託', '指定營運範圍或方法之集合管理運用金錢信託', '不指定單獨管理運用金錢信託', '特定集合管理運用金錢信託'],
-            ans: 1,
-            explain: '「受託人具運用決定權」＋「委託人概括指定範圍（上市股票）」＝「指定」；「與他人資金集合」＝「集合管理運用」。'
-          },
-          {
-            id: 'q10',
-            tag: '金融資產證券化本質',
-            stem: '依金融資產證券化條例規定，創始機構將其房貸債權移轉予受託機構發行受益證券，該案例在信託法理上屬於下列何種信託？',
-            opts: ['有價證券信託', '物權信託', '金錢債權及其擔保物權之信託', '動產投資信託'],
-            ans: 2,
-            explain: '金融資產證券化之特殊目的信託（SPT），其信託財產為創始機構擁有之放款債權及其抵押權等擔保物權，故本質上屬於「金錢債權及其擔保物權之信託」。'
-          }
-        ],
-
-        answer(qId, oIdx) {
-          if (this.userAnswers[qId] !== undefined) return;
-          this.userAnswers[qId] = oIdx;
-        },
-
-        getOptionClass(q, oIdx) {
-          const userAns = this.userAnswers[q.id];
-          if (userAns === undefined) {
-            return 'bg-slate-50 dark:bg-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600';
-          }
-          if (oIdx === q.ans) {
-            return 'bg-emerald-100 dark:bg-emerald-950/70 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold';
-          }
-          if (userAns === oIdx && userAns !== q.ans) {
-            return 'bg-rose-100 dark:bg-rose-950/70 border-rose-500 text-rose-800 dark:text-rose-200';
-          }
-          return 'opacity-50 border-slate-200 dark:border-slate-600 text-slate-500';
-        },
-
-        getScore() {
-          let correct = 0;
-          for (let q of this.quizQuestions) {
-            if (this.userAnswers[q.id] === q.ans) {
-              correct++;
+        getMockOptionClass(q, oIdx) {
+          const chosen = this.mockSession.answers[q.id];
+          const reveal = this.mockSession.submitted || (this.mockInstantMode && chosen !== undefined);
+          if (!reveal) {
+            if (chosen === oIdx) {
+              return 'bg-blue-100 dark:bg-blue-950/70 border-blue-500 text-blue-900 dark:text-blue-200 font-bold';
             }
+            return 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
           }
-          return Math.round((correct / this.quizQuestions.length) * 100);
+          return this.getOptionClass(q, oIdx, chosen);
         },
 
-        getAccuracy() {
-          const totalAnswered = Object.keys(this.userAnswers).length;
-          if (totalAnswered === 0) return 0;
-          let correct = 0;
-          for (let q of this.quizQuestions) {
-            if (this.userAnswers[q.id] === q.ans) {
-              correct++;
-            }
-          }
-          return Math.round((correct / totalAnswered) * 100);
+        getMockCorrectCount() {
+          return this.mockSession.questions.filter(q => this.mockSession.answers[q.id] === q.ans).length;
         },
 
-        resetQuiz() {
-          this.userAnswers = {};
+        getMockScore() {
+          if (!this.mockSession.questions.length) return 0;
+          return Math.round((this.getMockCorrectCount() / this.mockSession.questions.length) * 100);
+        },
+
+        formatSeconds(sec) {
+          const m = Math.floor(sec / 60);
+          const s = sec % 60;
+          return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
         }
-      }
+      };
     }
   </script>
 </body>
